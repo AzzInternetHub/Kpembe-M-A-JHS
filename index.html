@@ -2,282 +2,1231 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  >
+
   <title>Kpembe M/A Junior High School</title>
-  
-  <!-- Preconnect & External Resources -->
+
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="dns-prefetch" href="https://script.google.com">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  
+
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
+
 <body>
 
-  <!-- FLOATING SIDE INSTALL WIDGET -->
-  <div id="pwaBanner" class="pwa-floating-widget" style="display: none;">
+  <!-- ================================================================
+       FLOATING PWA INSTALL WIDGET
+       ================================================================ -->
+
+  <div
+    id="pwaBanner"
+    class="pwa-floating-widget"
+    style="display:none;"
+  >
     <div class="pwa-widget-content">
+
       <span class="pwa-widget-icon">📱</span>
+
       <div class="pwa-widget-text">
         <strong>Install App</strong>
         <p id="pwaInstruction">Fast access</p>
       </div>
-      <button id="pwaInstallBtn" class="btn btn-sm pwa-widget-btn">Install</button>
-      <button id="pwaCloseBtn" class="pwa-widget-close">&times;</button>
+
+      <button
+        id="pwaInstallBtn"
+        class="btn btn-sm pwa-widget-btn"
+      >
+        Install
+      </button>
+
+      <button
+        id="pwaCloseBtn"
+        class="pwa-widget-close"
+      >
+        &times;
+      </button>
+
     </div>
   </div>
 
-  <!-- MAIN HEADER -->
+
+  <!-- ================================================================
+       HEADER
+       ================================================================ -->
+
   <header>
+
     <div class="brand">
-      <img src="logo.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM';" alt="Kpembe Logo" class="zoomable school-logo" title="Click image to enlarge">
-      
+
+      <img
+        src="logo.png"
+        onerror="this.onerror=null; this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM';"
+        alt="Kpembe Logo"
+        class="zoomable school-logo"
+        title="Click image to enlarge"
+      >
+
       <div class="brand-text">
+
         <h1>Kpembe M/A JHS</h1>
-        <p>Education and Culture for Development</p>
+
+        <p>
+          Education and Culture for Development
+        </p>
+
       </div>
+
     </div>
+
 
     <div class="header-right">
+
       <nav class="desktop-nav">
+
         <ul>
-          <li><button class="nav-tab active" data-target="homeTab">Home</button></li>
-          <li><button class="nav-tab" data-target="resultsTab">Results Portal</button></li>
-          <li><button class="nav-tab" data-target="newsTab">News</button></li>
-          <li><button class="nav-tab" data-target="staffTab">Staff</button></li>
-          <li><button class="nav-tab" data-target="aboutTab">About</button></li>
-          <li><button class="nav-tab" data-target="feedbackTab">Feedback</button></li>
+
+          <li>
+            <button
+              class="nav-tab active"
+              data-target="homeTab"
+            >
+              Home
+            </button>
+          </li>
+
+          <li>
+            <button
+              class="nav-tab"
+              data-target="resultsTab"
+            >
+              Results Portal
+            </button>
+          </li>
+
+          <li>
+            <button
+              class="nav-tab"
+              data-target="newsTab"
+            >
+              News
+            </button>
+          </li>
+
+          <li>
+            <button
+              class="nav-tab"
+              data-target="staffTab"
+            >
+              Staff
+            </button>
+          </li>
+
+          <li>
+            <button
+              class="nav-tab"
+              data-target="smsTab"
+            >
+              SMS Updates
+            </button>
+          </li>
+
+          <li>
+            <button
+              class="nav-tab"
+              data-target="aboutTab"
+            >
+              About
+            </button>
+          </li>
+
+          <li>
+            <button
+              class="nav-tab"
+              data-target="feedbackTab"
+            >
+              Feedback
+            </button>
+          </li>
+
         </ul>
+
       </nav>
 
-      <!-- Theme Switcher Toggle -->
-      <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Mode">
+
+      <button
+        id="themeToggleBtn"
+        class="theme-toggle-btn"
+        aria-label="Toggle Mode"
+      >
         <span class="theme-icon">🌙</span>
       </button>
+
     </div>
+
   </header>
+
+
+  <!-- ================================================================
+       MAIN CONTENT
+       ================================================================ -->
 
   <main class="container">
 
-    <!-- TAB 1: HOME -->
-    <div id="homeTab" class="tab-content active">
+
+    <!-- ==============================================================
+         HOME
+         ============================================================== -->
+
+    <div
+      id="homeTab"
+      class="tab-content active"
+    >
+
       <section class="hero">
+
         <div class="hero-overlay">
-          <h2>Welcome to KPEMBE M/A JHS</h2>
-          <p>Education and Culture for Development</p>
-          <button class="btn switch-tab-btn" data-target="resultsTab">Check Results Now</button>
+
+          <h2>
+            Welcome to KPEMBE M/A JHS
+          </h2>
+
+          <p>
+            Education and Culture for Development
+          </p>
+
+          <button
+            class="btn switch-tab-btn"
+            data-target="resultsTab"
+          >
+            Check Results Now
+          </button>
+
         </div>
+
       </section>
 
-      <section class="grid" style="margin-top: 2rem;">
-        <div class="card interactive-card switch-tab-btn" data-target="resultsTab">
-          <h3>Check Results</h3>
-          <p>Fast and secure online access to official student terminal examination scores.</p>
-          <span class="card-link">Go to Portal &rarr;</span>
+
+      <section
+        class="grid"
+        style="margin-top:2rem;"
+      >
+
+        <div
+          class="card interactive-card switch-tab-btn"
+          data-target="resultsTab"
+        >
+
+          <h3>
+            Check Results
+          </h3>
+
+          <p>
+            Fast and secure online access to official
+            student terminal examination scores.
+          </p>
+
+          <span class="card-link">
+            Go to Portal &rarr;
+          </span>
+
         </div>
-        <div class="card interactive-card switch-tab-btn" data-target="newsTab">
-          <h3>Latest News</h3>
-          <p>Stay updated with key announcements and events from Salaga & East Gonja Municipal.</p>
-          <span class="card-link">View Updates &rarr;</span>
+
+
+        <div
+          class="card interactive-card switch-tab-btn"
+          data-target="newsTab"
+        >
+
+          <h3>
+            Latest News
+          </h3>
+
+          <p>
+            Stay updated with key announcements and
+            events from Salaga & East Gonja Municipal.
+          </p>
+
+          <span class="card-link">
+            View Updates &rarr;
+          </span>
+
         </div>
-        <div class="card interactive-card switch-tab-btn" data-target="aboutTab">
-          <h3>Our Heritage</h3>
-          <p>Discover our rich academic history, vision, and facilities since 1987.</p>
-          <span class="card-link">Read History &rarr;</span>
+
+
+        <div
+          class="card interactive-card switch-tab-btn"
+          data-target="smsTab"
+        >
+
+          <h3>
+            School SMS Updates
+          </h3>
+
+          <p>
+            Subscribe to receive important school
+            announcements and updates by SMS.
+          </p>
+
+          <span class="card-link">
+            Subscribe &rarr;
+          </span>
+
         </div>
+
+
+        <div
+          class="card interactive-card switch-tab-btn"
+          data-target="aboutTab"
+        >
+
+          <h3>
+            Our Heritage
+          </h3>
+
+          <p>
+            Discover our rich academic history, vision,
+            and facilities since 1987.
+          </p>
+
+          <span class="card-link">
+            Read History &rarr;
+          </span>
+
+        </div>
+
       </section>
+
     </div>
 
-    <!-- TAB 2: RESULTS PORTAL -->
-    <div id="resultsTab" class="tab-content">
+
+    <!-- ==============================================================
+         RESULTS PORTAL
+         ============================================================== -->
+
+    <div
+      id="resultsTab"
+      class="tab-content"
+    >
+
       <section class="card">
+
         <div class="section-header">
-          <h3>Student Results Checker</h3>
-          <p>Enter your student criteria below to generate your official terminal report card.</p>
+
+          <h3>
+            Student Results Checker
+          </h3>
+
+          <p>
+            Enter your student criteria below to generate
+            your official terminal report card.
+          </p>
+
         </div>
+
 
         <form id="resultForm">
+
           <div class="grid">
+
             <div class="form-group">
-              <label for="resName">Student Full Name</label>
-              <input type="text" id="resName" required placeholder="e.g. Alhassan Abdul">
+
+              <label for="resName">
+                Student Full Name
+              </label>
+
+              <input
+                type="text"
+                id="resName"
+                required
+                placeholder="e.g. Alhassan Abdul"
+              >
+
             </div>
+
+
             <div class="form-group">
-              <label for="resDob">Date of Birth</label>
-              <input type="date" id="resDob" required>
+
+              <label for="resDob">
+                Date of Birth
+              </label>
+
+              <input
+                type="date"
+                id="resDob"
+                required
+              >
+
             </div>
+
+
             <div class="form-group">
-              <label for="resClass">Class / Level</label>
-              <select id="resClass" required>
-                <option value="JHS 1">JHS 1</option>
-                <option value="JHS 2">JHS 2</option>
-                <option value="JHS 3">JHS 3</option>
-                <option value="Mock Examinations">Mock Examinations</option>
+
+              <label for="resClass">
+                Class / Level
+              </label>
+
+              <select
+                id="resClass"
+                required
+              >
+
+                <option value="JHS 1">
+                  JHS 1
+                </option>
+
+                <option value="JHS 2">
+                  JHS 2
+                </option>
+
+                <option value="JHS 3">
+                  JHS 3
+                </option>
+
+                <option value="Mock Examinations">
+                  Mock Examinations
+                </option>
+
               </select>
+
             </div>
+
+
             <div class="form-group">
-              <label for="resSerial">Unique Serial Number</label>
-              <input type="text" id="resSerial" required placeholder="e.g. KPM-JHS1-4821">
+
+              <label for="resSerial">
+                Admission Number / Serial Number
+              </label>
+
+              <input
+                type="text"
+                id="resSerial"
+                required
+                placeholder="Enter your admission number"
+              >
+
             </div>
+
           </div>
-          <button type="submit" id="searchSubmitBtn" class="btn" style="margin-top: 1.5rem; width: 100%;">
-            <span class="btn-text">Check Results</span>
-            <span class="spinner" style="display:none;"></span>
+
+
+          <button
+            type="submit"
+            id="searchSubmitBtn"
+            class="btn"
+            style="margin-top:1.5rem;width:100%;"
+          >
+
+            <span class="btn-text">
+              Check Results
+            </span>
+
+            <span
+              class="spinner"
+              style="display:none;"
+            ></span>
+
           </button>
+
         </form>
 
-        <!-- Dynamic Report Container -->
-        <div id="reportContainer" style="display:none;" class="results-card">
+
+        <!-- Dynamic Report -->
+
+        <div
+          id="reportContainer"
+          style="display:none;"
+          class="results-card"
+        >
+
           <div id="pdfContent">
+
             <div class="results-header">
-              <img src="logo.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM';" alt="School Logo" class="report-logo zoomable" title="Click image to enlarge">
-              
-              <h2>KPEMBE M/A JUNIOR HIGH SCHOOL</h2>
-              <p>Salaga - East Gonja Municipal | Motto: Education and Culture for Development</p>
-              <h3>TERMINAL ACADEMIC REPORT</h3>
+
+              <img
+                src="logo.png"
+                onerror="this.onerror=null; this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM';"
+                alt="School Logo"
+                class="report-logo zoomable"
+              >
+
+              <h2>
+                KPEMBE M/A JUNIOR HIGH SCHOOL
+              </h2>
+
+              <p>
+                Salaga - East Gonja Municipal |
+                Motto: Education and Culture for Development
+              </p>
+
+              <h3>
+                TERMINAL ACADEMIC REPORT
+              </h3>
+
             </div>
-            
+
+
             <div id="studentDetails"></div>
-            
-            <p style="font-size:0.78rem; color:var(--muted-text); text-align:right; margin-bottom:0.4rem;">Swipe/Scroll sideways to view full table</p>
+
+
+            <p
+              style="
+                font-size:0.78rem;
+                color:var(--muted-text);
+                text-align:right;
+                margin-bottom:0.4rem;
+              "
+            >
+              Swipe/Scroll sideways to view full table
+            </p>
+
+
             <div class="table-responsive">
+
               <table id="resultsTable">
+
                 <thead>
+
                   <tr>
-                    <th>Subject</th>
-                    <th>Class score (30%)</th>
-                    <th>Exams (70%)</th>
-                    <th>Total (100%)</th>
-                    <th>Grade</th>
-                    <th>Remarks</th>
+
+                    <th>
+                      Subject
+                    </th>
+
+                    <th>
+                      Class score (30%)
+                    </th>
+
+                    <th>
+                      Exams (70%)
+                    </th>
+
+                    <th>
+                      Total (100%)
+                    </th>
+
+                    <th>
+                      Grade
+                    </th>
+
+                    <th>
+                      Remarks
+                    </th>
+
                   </tr>
+
                 </thead>
+
                 <tbody></tbody>
+
               </table>
+
             </div>
+
+
             <div id="summaryDetails"></div>
+
           </div>
-          <button id="downloadPdfBtn" class="btn" style="margin-top: 1.5rem; width: 100%;">Download Results</button>
+
+
+          <button
+            id="downloadPdfBtn"
+            class="btn"
+            style="margin-top:1.5rem;width:100%;"
+          >
+            Download Results
+          </button>
+
         </div>
+
       </section>
+
     </div>
 
-    <!-- TAB 3: NEWS SECTION -->
-    <div id="newsTab" class="tab-content">
+
+    <!-- ==============================================================
+         NEWS
+         ============================================================== -->
+
+    <div
+      id="newsTab"
+      class="tab-content"
+    >
+
       <section>
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 1rem;">
-          <h3 style="color: var(--primary-orange);">Latest School News</h3>
-          <p class="click-hint-banner">💡 <em>Click any news photo to view full size</em></p>
+
+        <div
+          style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            margin-bottom:1rem;
+          "
+        >
+
+          <h3
+            style="color:var(--primary-orange);"
+          >
+            Latest School News
+          </h3>
+
+          <p class="click-hint-banner">
+            💡
+            <em>
+              Click any news photo to view full size
+            </em>
+          </p>
+
         </div>
-        <div id="newsGrid" class="grid">
+
+
+        <div
+          id="newsGrid"
+          class="grid"
+        >
+
           <div class="skeleton-card"></div>
           <div class="skeleton-card"></div>
+
         </div>
+
       </section>
+
     </div>
 
-    <!-- TAB 4: STAFF DIRECTORY -->
-    <div id="staffTab" class="tab-content">
+
+    <!-- ==============================================================
+         STAFF
+         ============================================================== -->
+
+    <div
+      id="staffTab"
+      class="tab-content"
+    >
+
       <section>
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 1rem;">
-          <h3 style="color: var(--primary-orange);">School Staff & Faculty</h3>
-          <p class="click-hint-banner">💡 <em>Tap or click photo to view full image</em></p>
+
+        <div
+          style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            margin-bottom:1rem;
+          "
+        >
+
+          <h3
+            style="color:var(--primary-orange);"
+          >
+            School Staff & Faculty
+          </h3>
+
+          <p class="click-hint-banner">
+            💡
+            <em>
+              Tap or click photo to view full image
+            </em>
+          </p>
+
         </div>
-        <div id="staffGrid" class="grid">
+
+
+        <div
+          id="staffGrid"
+          class="grid"
+        >
+
           <div class="skeleton-card"></div>
           <div class="skeleton-card"></div>
+
         </div>
+
       </section>
+
     </div>
 
-    <!-- TAB 5: ABOUT SCHOOL -->
-    <div id="aboutTab" class="tab-content">
-      <section class="card">
-        <h3>About Our School</h3>
-        <p style="margin-top:0.5rem;"><strong>Location:</strong> Kpembe (Salaga - East Gonja Municipal), Savannah Region.</p>
-        <hr class="divider">
-        
-        <div class="about-grid">
-          <div>
-            <h4>Our History</h4>
-            <p>KPEMBE M/A Junior High School was established in 1987 with the mission to provide quality education to the children of Kpembe and surrounding communities. Over the years, we have grown to become one of the most respected educational institutions in the region.</p>
-          </div>
-          <div>
-            <h4>Our Mission</h4>
-            <p>To provide holistic education that develops students academically, morally, and socially, preparing them to become responsible citizens and leaders of tomorrow.</p>
-          </div>
-          <div>
-            <h4>Our Vision</h4>
-            <p>To be a center of academic excellence that nurtures talents and potentials of students for national and global impact.</p>
-          </div>
-          <div>
-            <h4>Our Facilities</h4>
-            <ul class="styled-list">
-              <li>Standard green field for athletics and sports</li>
-              <li>ICT laboratory</li>
-              <li>Spacious classrooms</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </div>
 
-    <!-- TAB 6: FEEDBACK & COMPLAINTS -->
-    <div id="feedbackTab" class="tab-content">
-      <section class="card">
-        <h3>Anonymous Suggestion & Complaint Box</h3>
-        <p style="margin-bottom: 1rem;">Your feedback is completely confidential. Help us make Kpembe M/A JHS better.</p>
-        
-        <form id="complaintForm">
-          <div class="form-group">
-            <textarea id="complaintMsg" rows="5" placeholder="Write your anonymous suggestions or concerns here..." required></textarea>
+    <!-- ==============================================================
+         SMS SIGNUP
+         ============================================================== -->
+
+    <div
+      id="smsTab"
+      class="tab-content"
+    >
+
+      <section class="sms-signup-hero">
+
+        <div>
+
+          <span class="sms-badge">
+            SCHOOL SMS UPDATES
+          </span>
+
+          <h2>
+            Stay Connected With Kpembe M/A JHS
+          </h2>
+
+          <p>
+            Sign up to receive important school
+            announcements, reminders and updates
+            directly on your phone.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <section
+        class="card sms-signup-card"
+        style="margin-top:1.5rem;"
+      >
+
+        <div class="section-header">
+
+          <h3>
+            Subscribe for SMS Updates
+          </h3>
+
+          <p>
+            Enter your details below. Your number will
+            only be used for school SMS communication.
+          </p>
+
+        </div>
+
+
+        <form id="smsSignupForm">
+
+          <div class="grid">
+
+            <div class="form-group">
+
+              <label for="smsSignupName">
+                Full Name
+              </label>
+
+              <input
+                type="text"
+                id="smsSignupName"
+                required
+                placeholder="e.g. Abdul Aziz"
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="smsSignupRole">
+                I am a
+              </label>
+
+              <select
+                id="smsSignupRole"
+                required
+              >
+
+                <option value="">
+                  Select your role
+                </option>
+
+                <option value="Student">
+                  Student
+                </option>
+
+                <option value="Parent">
+                  Parent / Guardian
+                </option>
+
+                <option value="General">
+                  General Subscriber
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="smsSignupPhone">
+                Phone Number
+              </label>
+
+              <input
+                type="tel"
+                id="smsSignupPhone"
+                required
+                inputmode="tel"
+                placeholder="e.g. 0241234567"
+              >
+
+            </div>
+
           </div>
-          <button type="submit" class="btn" style="margin-top: 1rem;">Submit Feedback</button>
+
+
+          <div class="sms-consent-box">
+
+            <span>🔔</span>
+
+            <p>
+              By signing up, you agree to receive
+              relevant school SMS updates on the
+              phone number provided.
+            </p>
+
+          </div>
+
+
+          <button
+            type="submit"
+            id="smsSignupBtn"
+            class="btn"
+            style="width:100%;margin-top:1rem;"
+          >
+
+            <span class="btn-text">
+              Sign Up for SMS Updates
+            </span>
+
+            <span
+              class="spinner"
+              style="display:none;"
+            ></span>
+
+          </button>
+
         </form>
+
       </section>
+
+
+      <!-- ============================================================
+           ANONYMOUS COMPLAINTS / SUGGESTION BOX
+           ADDED DIRECTLY BELOW SMS SIGNUP
+           ============================================================ -->
+
+      <section
+        class="card"
+        id="complaintsSection"
+        style="margin-top:1.5rem;"
+      >
+
+        <div class="section-header">
+
+          <h3>
+            Anonymous Suggestion & Complaint Box
+          </h3>
+
+          <p>
+            Your feedback is completely confidential.
+            Help us make Kpembe M/A JHS better.
+          </p>
+
+        </div>
+
+
+        <form id="complaintForm">
+
+          <div class="form-group">
+
+            <label for="complaintMsg">
+              Your Message
+            </label>
+
+            <textarea
+              id="complaintMsg"
+              rows="6"
+              placeholder="Write your anonymous suggestion, concern or complaint here..."
+              required
+            ></textarea>
+
+          </div>
+
+
+          <button
+            type="submit"
+            id="complaintSubmitBtn"
+            class="btn"
+            style="margin-top:0.5rem;width:100%;"
+          >
+
+            <span class="btn-text">
+              Submit Anonymous Feedback
+            </span>
+
+            <span
+              class="spinner"
+              style="display:none;"
+            ></span>
+
+          </button>
+
+        </form>
+
+      </section>
+
+
+      <!-- ============================================================
+           SMS BENEFITS
+           ============================================================ -->
+
+      <section class="grid sms-benefits-grid">
+
+        <div class="card">
+
+          <div class="sms-feature-icon">
+            📢
+          </div>
+
+          <h3>
+            School Announcements
+          </h3>
+
+          <p>
+            Receive important announcements
+            without needing to check the website.
+          </p>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="sms-feature-icon">
+            👨‍👩‍👧
+          </div>
+
+          <h3>
+            Parent Updates
+          </h3>
+
+          <p>
+            Parents and guardians can receive
+            important school communication.
+          </p>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="sms-feature-icon">
+            📱
+          </div>
+
+          <h3>
+            Direct to Your Phone
+          </h3>
+
+          <p>
+            Messages are delivered directly
+            through SMS.
+          </p>
+
+        </div>
+
+      </section>
+
+    </div>
+
+
+    <!-- ==============================================================
+         ABOUT
+         ============================================================== -->
+
+    <div
+      id="aboutTab"
+      class="tab-content"
+    >
+
+      <section class="card">
+
+        <h3>
+          About Our School
+        </h3>
+
+        <p style="margin-top:0.5rem;">
+
+          <strong>
+            Location:
+          </strong>
+
+          Kpembe
+          (Salaga - East Gonja Municipal),
+          Savannah Region.
+
+        </p>
+
+
+        <hr class="divider">
+
+
+        <div class="about-grid">
+
+          <div>
+
+            <h4>
+              Our History
+            </h4>
+
+            <p>
+              KPEMBE M/A Junior High School was
+              established in 1987 with the mission
+              to provide quality education to the
+              children of Kpembe and surrounding
+              communities.
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <h4>
+              Our Mission
+            </h4>
+
+            <p>
+              To provide holistic education that
+              develops students academically,
+              morally, and socially, preparing them
+              to become responsible citizens and
+              leaders of tomorrow.
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <h4>
+              Our Vision
+            </h4>
+
+            <p>
+              To be a center of academic excellence
+              that nurtures talents and potentials
+              of students for national and global
+              impact.
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <h4>
+              Our Facilities
+            </h4>
+
+            <ul class="styled-list">
+
+              <li>
+                Standard green field for athletics
+                and sports
+              </li>
+
+              <li>
+                ICT laboratory
+              </li>
+
+              <li>
+                Spacious classrooms
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+
+    <!-- ==============================================================
+         FEEDBACK
+         ============================================================== -->
+
+    <div
+      id="feedbackTab"
+      class="tab-content"
+    >
+
+      <section class="card">
+
+        <h3>
+          Anonymous Suggestion & Complaint Box
+        </h3>
+
+        <p style="margin-bottom:1rem;">
+
+          Your feedback is completely confidential.
+          Help us make Kpembe M/A JHS better.
+
+        </p>
+
+
+        <form id="complaintForm">
+
+          <div class="form-group">
+
+            <textarea
+              id="complaintMsg"
+              rows="5"
+              placeholder="Write your anonymous suggestions or concerns here..."
+              required
+            ></textarea>
+
+          </div>
+
+
+          <button
+            type="submit"
+            class="btn"
+            style="margin-top:1rem;"
+          >
+            Submit Feedback
+          </button>
+
+        </form>
+
+      </section>
+
     </div>
 
   </main>
 
-  <!-- Mobile Bottom Navigation Bar -->
+
+  <!-- ================================================================
+       MOBILE NAVIGATION
+       ================================================================ -->
+
   <div class="mobile-nav">
-    <button class="mobile-tab-btn active" data-target="homeTab">
-      <span class="nav-label">Home</span>
+
+    <button
+      class="mobile-tab-btn active"
+      data-target="homeTab"
+    >
+      <span class="nav-label">
+        Home
+      </span>
     </button>
-    <button class="mobile-tab-btn" data-target="resultsTab">
-      <span class="nav-label">Results</span>
+
+
+    <button
+      class="mobile-tab-btn"
+      data-target="resultsTab"
+    >
+      <span class="nav-label">
+        Results
+      </span>
     </button>
-    <button class="mobile-tab-btn" data-target="newsTab">
-      <span class="nav-label">News</span>
+
+
+    <button
+      class="mobile-tab-btn"
+      data-target="newsTab"
+    >
+      <span class="nav-label">
+        News
+      </span>
     </button>
-    <button class="mobile-tab-btn" data-target="staffTab">
-      <span class="nav-label">Staff</span>
+
+
+    <button
+      class="mobile-tab-btn"
+      data-target="smsTab"
+    >
+      <span class="nav-label">
+        SMS
+      </span>
     </button>
-    <button class="mobile-tab-btn" data-target="feedbackTab">
-      <span class="nav-label">Feedback</span>
+
+
+    <button
+      class="mobile-tab-btn"
+      data-target="staffTab"
+    >
+      <span class="nav-label">
+        Staff
+      </span>
     </button>
+
   </div>
 
-  <!-- Fullscreen Lightbox Modal for Zooming Images -->
-  <div id="lightbox" class="lightbox">
+
+  <!-- ================================================================
+       LIGHTBOX
+       ================================================================ -->
+
+  <div
+    id="lightbox"
+    class="lightbox"
+  >
+
     <div class="lightbox-wrapper">
-      <img id="lightboxImg" src="" alt="Zoomed View">
-      <p class="lightbox-hint">Tap anywhere to close</p>
+
+      <img
+        id="lightboxImg"
+        src=""
+        alt="Zoomed View"
+      >
+
+      <p class="lightbox-hint">
+        Tap anywhere to close
+      </p>
+
     </div>
+
   </div>
 
-  <!-- FOOTER SECTION -->
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+
   <footer>
+
     <div class="footer-content">
-      <p>&copy; 2026 KPEMBE M/A Junior High School. All rights reserved.</p>
-      <p class="developer-credit">
-        Developed by <strong>Universal Class of 2020</strong> & <strong>Azz Internet Hub</strong>
+
+      <p>
+        &copy; 2026 KPEMBE M/A Junior High School.
+        All rights reserved.
       </p>
+
+      <p class="developer-credit">
+
+        Developed by
+        <strong>
+          Universal Class of 2020
+        </strong>
+        &
+        <strong>
+          Azz Internet Hub
+        </strong>
+
+      </p>
+
     </div>
+
   </footer>
 
+
   <script src="app.js"></script>
+
 </body>
 </html>

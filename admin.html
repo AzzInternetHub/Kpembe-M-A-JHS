@@ -1,1091 +1,6704 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Admin Dashboard | Kpembe M/A JHS</title>
-  <link rel="stylesheet" href="style.css">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  >
+
+  <title>
+    Admin Dashboard | Kpembe M/A JHS
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
+
   <style>
-    /* ==========================================================================
-       ADMIN PORTAL ENHANCED MODERN DESIGN SYSTEM
-       ========================================================================== */
+
+    /* ================================================================
+       ADMIN DESIGN SYSTEM
+       ================================================================ */
+
     :root {
-      --primary-orange: #e65100;
-      --primary-orange-hover: #c63f00;
-      --primary-orange-light: rgba(230, 81, 0, 0.08);
-      --admin-bg: #f1f5f9;
-      --admin-card-bg: #ffffff;
-      --admin-border: #e2e8f0;
-      --admin-text-main: #0f172a;
-      --admin-text-muted: #64748b;
-      --admin-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
-      --admin-shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
-      --admin-radius: 14px;
-      --admin-radius-inner: 10px;
-      --admin-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+      --primary-orange:
+        #e65100;
+
+      --primary-orange-hover:
+        #c63f00;
+
+      --primary-orange-light:
+        rgba(230,81,0,0.08);
+
+      --admin-bg:
+        #f1f5f9;
+
+      --admin-card-bg:
+        #ffffff;
+
+      --admin-border:
+        #e2e8f0;
+
+      --admin-text-main:
+        #0f172a;
+
+      --admin-text-muted:
+        #64748b;
+
+      --admin-shadow-sm:
+        0 1px 3px rgba(0,0,0,0.05),
+        0 1px 2px rgba(0,0,0,0.03);
+
+      --admin-shadow-md:
+        0 10px 25px -5px rgba(15,23,42,0.05),
+        0 8px 10px -6px rgba(15,23,42,0.03);
+
+      --admin-radius:
+        14px;
+
+      --admin-radius-inner:
+        10px;
+
+      --admin-transition:
+        all 0.25s
+        cubic-bezier(0.4,0,0.2,1);
+
     }
+
 
     * {
-      box-sizing: border-box;
+      box-sizing:
+        border-box;
     }
+
+
+    html {
+
+      scroll-behavior:
+        smooth;
+
+      -webkit-font-smoothing:
+        antialiased;
+
+      text-rendering:
+        optimizeLegibility;
+
+    }
+
 
     body {
-      background-color: var(--admin-bg);
-      color: var(--admin-text-main);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      margin: 0;
-      padding: 0;
-      line-height: 1.5;
+
+      background-color:
+        var(--admin-bg);
+
+      color:
+        var(--admin-text-main);
+
+      font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+
+      margin:
+        0;
+
+      padding:
+        0;
+
+      line-height:
+        1.5;
+
     }
 
-    /* Container Utility */
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem;
+
+    button,
+    input,
+    select,
+    textarea {
+
+      -webkit-tap-highlight-color:
+        transparent;
+
     }
 
-    /* Top Navigation Header Bar */
+
+    /* ================================================================
+       HEADER
+       ================================================================ */
+
     header {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--admin-border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 1rem 1.5rem;
+
+      background:
+        rgba(255,255,255,0.9);
+
+      backdrop-filter:
+        blur(12px);
+
+      -webkit-backdrop-filter:
+        blur(12px);
+
+      border-bottom:
+        1px solid
+        var(--admin-border);
+
+      position:
+        sticky;
+
+      top:
+        0;
+
+      z-index:
+        100;
+
+      padding:
+        1rem 1.5rem;
+
     }
+
 
     .admin-nav-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 1100px;
-      margin: 0 auto;
-      width: 100%;
+
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      align-items:
+        center;
+
+      max-width:
+        1100px;
+
+      margin:
+        0 auto;
+
+      width:
+        100%;
+
     }
+
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      gap:
+        1.2rem;
+
     }
+
 
     .school-logo {
-      width: 52px;
-      height: 52px;
-      object-fit: contain;
-      border-radius: 12px;
-      background: #ffffff;
-      padding: 4px;
-      border: 1px solid var(--admin-border);
-      box-shadow: var(--admin-shadow-sm);
+
+      width:
+        52px;
+
+      height:
+        52px;
+
+      object-fit:
+        contain;
+
+      border-radius:
+        12px;
+
+      background:
+        #ffffff;
+
+      padding:
+        4px;
+
+      border:
+        1px solid
+        var(--admin-border);
+
+      box-shadow:
+        var(--admin-shadow-sm);
+
     }
+
 
     .brand-text h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--admin-text-main);
-      letter-spacing: -0.02em;
+
+      margin:
+        0;
+
+      font-size:
+        1.25rem;
+
+      font-weight:
+        800;
+
     }
+
 
     .brand-text p {
-      margin: 0.15rem 0 0 0;
-      font-size: 0.825rem;
-      color: var(--admin-text-muted);
-      font-weight: 500;
+
+      margin:
+        0.15rem 0 0;
+
+      font-size:
+        0.825rem;
+
+      color:
+        var(--admin-text-muted);
+
     }
 
-    /* Buttons Modern Styling */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--primary-orange);
-      color: #ffffff;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 0.75rem 1.4rem;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      transition: var(--admin-transition);
-      box-shadow: 0 2px 4px rgba(230, 81, 0, 0.2);
+
+    /* ================================================================
+       CONTAINER
+       ================================================================ */
+
+    .container {
+
+      max-width:
+        1100px;
+
+      margin:
+        0 auto;
+
+      padding:
+        2rem 1.25rem;
+
     }
+
+
+    /* ================================================================
+       BUTTONS
+       ================================================================ */
+
+    .btn {
+
+      display:
+        inline-flex;
+
+      align-items:
+        center;
+
+      justify-content:
+        center;
+
+      gap:
+        0.45rem;
+
+      background-color:
+        var(--primary-orange);
+
+      color:
+        #ffffff;
+
+      font-size:
+        0.9rem;
+
+      font-weight:
+        600;
+
+      padding:
+        0.75rem 1.4rem;
+
+      border-radius:
+        10px;
+
+      border:
+        none;
+
+      cursor:
+        pointer;
+
+      text-decoration:
+        none;
+
+      transition:
+        var(--admin-transition);
+
+      box-shadow:
+        0 2px 4px
+        rgba(230,81,0,0.2);
+
+      position:
+        relative;
+
+      overflow:
+        hidden;
+
+    }
+
 
     .btn:hover {
-      background-color: var(--primary-orange-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(230, 81, 0, 0.3);
+
+      background-color:
+        var(--primary-orange-hover);
+
+      transform:
+        translateY(-1px);
+
+      box-shadow:
+        0 4px 12px
+        rgba(230,81,0,0.3);
+
     }
+
 
     .btn:active {
-      transform: translateY(0);
+
+      transform:
+        translateY(0)
+        scale(0.985);
+
     }
+
+
+    .btn:disabled {
+
+      opacity:
+        0.65;
+
+      cursor:
+        not-allowed;
+
+      transform:
+        none;
+
+    }
+
 
     .btn-sm {
-      padding: 0.5rem 1rem;
-      font-size: 0.85rem;
-      border-radius: 8px;
+
+      padding:
+        0.5rem 1rem;
+
+      font-size:
+        0.85rem;
+
+      border-radius:
+        8px;
+
     }
 
-    /* Modern Navigation Tabs Holder */
-    .admin-tabs-nav {
-      display: flex;
-      gap: 0.5rem;
-      background: #ffffff;
-      padding: 0.5rem;
-      border-radius: 16px;
-      border: 1px solid var(--admin-border);
-      margin: 0 0 2rem 0;
-      box-shadow: var(--admin-shadow-sm);
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
+
+    /* ================================================================
+       BUTTON LOADING STATE
+       ================================================================ */
+
+    .btn.is-loading {
+
+      pointer-events:
+        none;
+
+      opacity:
+        0.8;
+
     }
+
+
+    .btn.is-loading::after {
+
+      content:
+        "";
+
+      width:
+        15px;
+
+      height:
+        15px;
+
+      border:
+        2px solid
+        rgba(255,255,255,0.45);
+
+      border-top-color:
+        #ffffff;
+
+      border-radius:
+        50%;
+
+      animation:
+        adminSpin 0.7s linear infinite;
+
+    }
+
+
+    @keyframes adminSpin {
+
+      to {
+        transform:
+          rotate(360deg);
+      }
+
+    }
+
+
+    /* ================================================================
+       ADMIN TABS
+       ================================================================ */
+
+    .admin-tabs-nav {
+
+      display:
+        flex;
+
+      gap:
+        0.5rem;
+
+      background:
+        #ffffff;
+
+      padding:
+        0.5rem;
+
+      border-radius:
+        16px;
+
+      border:
+        1px solid
+        var(--admin-border);
+
+      margin:
+        0 0 2rem;
+
+      box-shadow:
+        var(--admin-shadow-sm);
+
+      overflow-x:
+        auto;
+
+      scrollbar-width:
+        none;
+
+    }
+
 
     .admin-tabs-nav::-webkit-scrollbar {
-      display: none;
+      display:
+        none;
     }
+
 
     .admin-tab-btn {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      padding: 0.85rem 1.2rem;
-      font-size: 0.925rem;
-      font-weight: 600;
-      color: var(--admin-text-muted);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: var(--admin-transition);
-      white-space: nowrap;
-      text-align: center;
+
+      flex:
+        1;
+
+      background:
+        transparent;
+
+      border:
+        none;
+
+      padding:
+        0.85rem 1.2rem;
+
+      font-size:
+        0.925rem;
+
+      font-weight:
+        600;
+
+      color:
+        var(--admin-text-muted);
+
+      border-radius:
+        10px;
+
+      cursor:
+        pointer;
+
+      white-space:
+        nowrap;
+
+      transition:
+        var(--admin-transition);
+
     }
+
 
     .admin-tab-btn:hover {
-      color: var(--admin-text-main);
-      background-color: var(--admin-bg);
+
+      color:
+        var(--primary-orange);
+
+      background:
+        rgba(230,81,0,0.04);
+
     }
+
+
+    .admin-tab-btn:active {
+
+      transform:
+        scale(0.98);
+
+    }
+
 
     .admin-tab-btn.active {
-      color: var(--primary-orange);
-      background-color: var(--primary-orange-light);
-      font-weight: 700;
+
+      color:
+        var(--primary-orange);
+
+      background:
+        var(--primary-orange-light);
+
+      font-weight:
+        700;
+
     }
+
 
     .tab-content {
-      display: none;
-      animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+      display:
+        none;
+
+      animation:
+        fadeIn 0.25s ease;
+
     }
+
 
     .tab-content.active {
-      display: block;
+      display:
+        block;
     }
+
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+
+      from {
+
+        opacity:
+          0;
+
+        transform:
+          translateY(5px);
+
+      }
+
+      to {
+
+        opacity:
+          1;
+
+        transform:
+          translateY(0);
+
+      }
+
     }
 
-    /* Main Cards Framework */
+
+    /* ================================================================
+       CARDS
+       ================================================================ */
+
     .admin-card {
-      background: var(--admin-card-bg);
-      border: 1px solid var(--admin-border);
-      border-radius: var(--admin-radius);
-      padding: 2rem;
-      box-shadow: var(--admin-shadow-md);
-      margin-bottom: 2rem;
+
+      background:
+        var(--admin-card-bg);
+
+      border:
+        1px solid
+        var(--admin-border);
+
+      border-radius:
+        var(--admin-radius);
+
+      padding:
+        2rem;
+
+      box-shadow:
+        var(--admin-shadow-md);
+
+      margin-bottom:
+        2rem;
+
+      transition:
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+
     }
+
+
+    .admin-card:hover {
+
+      box-shadow:
+        0 12px 30px -8px
+        rgba(15,23,42,0.08);
+
+    }
+
 
     .admin-card h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--admin-text-main);
-      letter-spacing: -0.01em;
+
+      font-size:
+        1.2rem;
+
+      font-weight:
+        700;
+
+      margin:
+        0 0 0.3rem;
+
     }
 
-    /* Grid layout */
+
     .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
+
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(
+          auto-fit,
+          minmax(220px,1fr)
+        );
+
+      gap:
+        1.25rem;
+
     }
+
+
+    /* ================================================================
+       FORMS
+       ================================================================ */
 
     .form-group {
-      display: flex;
-      flex-direction: column;
+
+      display:
+        flex;
+
+      flex-direction:
+        column;
+
     }
+
 
     .form-group label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--admin-text-muted);
-      margin-bottom: 0.5rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+
+      font-size:
+        0.8rem;
+
+      font-weight:
+        700;
+
+      color:
+        var(--admin-text-muted);
+
+      margin-bottom:
+        0.5rem;
+
+      text-transform:
+        uppercase;
+
+      letter-spacing:
+        0.04em;
+
     }
 
-    /* Form Fields Styling */
-    .admin-card input[type="text"],
-    .admin-card input[type="date"],
-    .admin-card input[type="number"],
-    .admin-card input[type="url"],
-    .admin-card input[type="email"],
+
+    .admin-card input,
     .admin-card select,
     .admin-card textarea,
     #manageSearchInput {
-      width: 100%;
-      padding: 0.8rem 1rem;
-      border: 1.5px solid var(--admin-border);
-      border-radius: var(--admin-radius-inner);
-      background-color: #f8fafc;
-      color: var(--admin-text-main);
-      font-size: 0.95rem;
-      outline: none;
-      transition: var(--admin-transition);
-      box-sizing: border-box;
-      font-family: inherit;
+
+      width:
+        100%;
+
+      padding:
+        0.8rem 1rem;
+
+      border:
+        1.5px solid
+        var(--admin-border);
+
+      border-radius:
+        var(--admin-radius-inner);
+
+      background:
+        #f8fafc;
+
+      color:
+        var(--admin-text-main);
+
+      font-size:
+        0.95rem;
+
+      outline:
+        none;
+
+      transition:
+        var(--admin-transition);
+
+      font-family:
+        inherit;
+
     }
 
-    .admin-card input:hover,
-    .admin-card select:hover,
-    .admin-card textarea:hover,
-    #manageSearchInput:hover {
-      border-color: #cbd5e1;
-    }
 
     .admin-card input:focus,
     .admin-card select:focus,
     .admin-card textarea:focus,
     #manageSearchInput:focus {
-      background-color: #ffffff;
-      border-color: var(--primary-orange);
-      box-shadow: 0 0 0 4px var(--primary-orange-light);
+
+      background:
+        #ffffff;
+
+      border-color:
+        var(--primary-orange);
+
+      box-shadow:
+        0 0 0 4px
+        var(--primary-orange-light);
+
     }
 
-    /* Subject Rows Styling */
+
+    /* ================================================================
+       SUBJECT ROWS
+       ================================================================ */
+
     .subject-rows-header {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 48px;
-      gap: 1rem;
-      padding: 0.6rem 1rem;
-      font-weight: 700;
-      font-size: 0.775rem;
-      color: var(--admin-text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-bottom: 2px solid var(--admin-bg);
-      margin-bottom: 0.75rem;
+
+      display:
+        grid;
+
+      grid-template-columns:
+        2fr 1fr 1fr 48px;
+
+      gap:
+        1rem;
+
+      padding:
+        0.6rem 1rem;
+
+      font-weight:
+        700;
+
+      font-size:
+        0.775rem;
+
+      color:
+        var(--admin-text-muted);
+
+      text-transform:
+        uppercase;
+
+      border-bottom:
+        2px solid
+        var(--admin-bg);
+
+      margin-bottom:
+        0.75rem;
+
     }
+
 
     .subject-row {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 48px;
-      gap: 1rem;
-      align-items: center;
-      margin-bottom: 0.75rem;
-      background: #f8fafc;
-      padding: 0.75rem;
-      border-radius: var(--admin-radius-inner);
-      border: 1px solid var(--admin-border);
-      transition: var(--admin-transition);
+
+      display:
+        grid;
+
+      grid-template-columns:
+        2fr 1fr 1fr 48px;
+
+      gap:
+        1rem;
+
+      align-items:
+        center;
+
+      margin-bottom:
+        0.75rem;
+
+      background:
+        #f8fafc;
+
+      padding:
+        0.75rem;
+
+      border-radius:
+        var(--admin-radius-inner);
+
+      border:
+        1px solid
+        var(--admin-border);
+
+      transition:
+        var(--admin-transition);
+
     }
 
-    .subject-row:focus-within {
-      border-color: rgba(230, 81, 0, 0.4);
-      background: #ffffff;
+
+    .subject-row:hover {
+
+      border-color:
+        #cbd5e1;
+
+      background:
+        #f9fafb;
+
     }
+
 
     .subject-row input {
-      background: #ffffff !important;
+      background:
+        #ffffff !important;
     }
 
-    /* Action & Remove Buttons */
+
     .remove-btn {
-      background: #fef2f2;
-      color: #ef4444;
-      border: 1px solid #fecaca;
-      height: 42px;
-      width: 48px;
-      border-radius: var(--admin-radius-inner);
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 1.2rem;
-      transition: var(--admin-transition);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
+
+      background:
+        #fef2f2;
+
+      color:
+        #ef4444;
+
+      border:
+        1px solid
+        #fecaca;
+
+      min-height:
+        42px;
+
+      border-radius:
+        var(--admin-radius-inner);
+
+      cursor:
+        pointer;
+
+      font-weight:
+        bold;
+
+      transition:
+        var(--admin-transition);
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      justify-content:
+        center;
+
+      padding:
+        0.5rem 1rem;
+
     }
+
 
     .remove-btn:hover {
-      background: #ef4444;
-      color: #ffffff;
-      border-color: #ef4444;
+
+      background:
+        #ef4444;
+
+      color:
+        #ffffff;
+
     }
 
-    /* Item Card for Dynamic Lists */
-    .manage-item-card {
-      background: #f8fafc;
-      border: 1px solid var(--admin-border);
-      border-radius: 12px;
-      padding: 1.2rem;
-      margin-bottom: 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
+
+    .remove-btn:active {
+
+      transform:
+        scale(0.97);
+
     }
+
+
+    /* ================================================================
+       MANAGE CARDS
+       ================================================================ */
+
+    .manage-item-card {
+
+      background:
+        #f8fafc;
+
+      border:
+        1px solid
+        var(--admin-border);
+
+      border-radius:
+        12px;
+
+      padding:
+        1.2rem;
+
+      margin-bottom:
+        1rem;
+
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      align-items:
+        center;
+
+      gap:
+        1rem;
+
+      flex-wrap:
+        wrap;
+
+      transition:
+        var(--admin-transition);
+
+    }
+
+
+    .manage-item-card:hover {
+
+      background:
+        #ffffff;
+
+      border-color:
+        #cbd5e1;
+
+      transform:
+        translateY(-1px);
+
+      box-shadow:
+        var(--admin-shadow-sm);
+
+    }
+
 
     .manage-item-info {
-      flex: 1;
-      min-width: 250px;
+
+      flex:
+        1;
+
+      min-width:
+        250px;
+
     }
 
-    /* Footer styling */
+
+    /* ================================================================
+       TABLE HOVER POLISH
+       ================================================================ */
+
+    .subscriber-table tbody tr {
+
+      transition:
+        background 0.18s ease;
+
+    }
+
+
+    .subscriber-table tbody tr:hover {
+
+      background:
+        #f8fafc;
+
+    }
+
+
+    /* ================================================================
+       SMS DASHBOARD
+       ================================================================ */
+
+    .sms-admin-hero {
+
+      background:
+        linear-gradient(
+          135deg,
+          #e65100,
+          #0f172a
+        );
+
+      color:
+        #ffffff;
+
+      border-radius:
+        var(--admin-radius);
+
+      padding:
+        2rem;
+
+      margin-bottom:
+        1.5rem;
+
+      box-shadow:
+        0 12px 30px
+        rgba(15,23,42,0.12);
+
+    }
+
+
+    .sms-admin-hero h2 {
+
+      margin:
+        0 0 0.35rem;
+
+      font-size:
+        1.65rem;
+
+    }
+
+
+    .sms-admin-hero p {
+
+      margin:
+        0;
+
+      opacity:
+        0.85;
+
+    }
+
+
+    .sms-stat-grid {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(
+          4,
+          1fr
+        );
+
+      gap:
+        1rem;
+
+      margin-bottom:
+        1.5rem;
+
+    }
+
+
+    .sms-stat {
+
+      background:
+        #ffffff;
+
+      border:
+        1px solid
+        var(--admin-border);
+
+      border-radius:
+        12px;
+
+      padding:
+        1rem;
+
+      transition:
+        var(--admin-transition);
+
+    }
+
+
+    .sms-stat:hover {
+
+      transform:
+        translateY(-2px);
+
+      box-shadow:
+        var(--admin-shadow-sm);
+
+    }
+
+
+    .sms-stat strong {
+
+      display:
+        block;
+
+      font-size:
+        1.45rem;
+
+      color:
+        var(--primary-orange);
+
+    }
+
+
+    .sms-stat span {
+
+      color:
+        var(--admin-text-muted);
+
+      font-size:
+        0.8rem;
+
+    }
+
+
+    .sms-template-help {
+
+      padding:
+        0.8rem 1rem;
+
+      border-radius:
+        10px;
+
+      background:
+        #fff7ed;
+
+      border:
+        1px solid
+        #fed7aa;
+
+      color:
+        #9a3412;
+
+      font-size:
+        0.82rem;
+
+      margin-top:
+        0.8rem;
+
+    }
+
+
+    .sms-template-help code {
+
+      background:
+        rgba(154,52,18,0.08);
+
+      padding:
+        0.1rem 0.3rem;
+
+      border-radius:
+        4px;
+
+    }
+
+
+    .sms-preview {
+
+      margin-top:
+        1rem;
+
+      padding:
+        1rem;
+
+      background:
+        #f8fafc;
+
+      border:
+        1px dashed
+        var(--admin-border);
+
+      border-radius:
+        10px;
+
+      font-size:
+        0.85rem;
+
+      white-space:
+        pre-wrap;
+
+    }
+
+
+    .sms-status-success {
+
+      color:
+        #15803d;
+
+      font-weight:
+        700;
+
+    }
+
+
+    .sms-status-failed {
+
+      color:
+        #dc2626;
+
+      font-weight:
+        700;
+
+    }
+
+
+    .subscriber-table-wrapper {
+
+      overflow-x:
+        auto;
+
+    }
+
+
+    .subscriber-table {
+
+      width:
+        100%;
+
+      border-collapse:
+        collapse;
+
+      min-width:
+        650px;
+
+    }
+
+
+    .subscriber-table th,
+    .subscriber-table td {
+
+      padding:
+        0.75rem;
+
+      border-bottom:
+        1px solid
+        var(--admin-border);
+
+      text-align:
+        left;
+
+      font-size:
+        0.85rem;
+
+    }
+
+
+    .subscriber-table th {
+
+      background:
+        #f8fafc;
+
+      color:
+        var(--admin-text-muted);
+
+      font-size:
+        0.75rem;
+
+      text-transform:
+        uppercase;
+
+    }
+
+
+    .badge {
+
+      display:
+        inline-flex;
+
+      align-items:
+        center;
+
+      padding:
+        0.25rem 0.6rem;
+
+      border-radius:
+        999px;
+
+      font-size:
+        0.72rem;
+
+      font-weight:
+        700;
+
+    }
+
+
+    .badge-active {
+
+      background:
+        #dcfce7;
+
+      color:
+        #166534;
+
+    }
+
+
+    .badge-student {
+
+      background:
+        #dbeafe;
+
+      color:
+        #1d4ed8;
+
+    }
+
+
+    .badge-parent {
+
+      background:
+        #fef3c7;
+
+      color:
+        #92400e;
+
+    }
+
+
+    .badge-general {
+
+      background:
+        #f1f5f9;
+
+      color:
+        #475569;
+
+    }
+
+
+    /* ================================================================
+       FOOTER
+       ================================================================ */
+
     footer {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      color: var(--admin-text-muted);
-      font-size: 0.875rem;
-      border-top: 1px solid var(--admin-border);
-      background: #ffffff;
-      margin-top: 3rem;
+
+      text-align:
+        center;
+
+      padding:
+        2.5rem 1rem;
+
+      color:
+        var(--admin-text-muted);
+
+      font-size:
+        0.875rem;
+
+      border-top:
+        1px solid
+        var(--admin-border);
+
+      background:
+        #ffffff;
+
+      margin-top:
+        3rem;
+
     }
 
-    /* Responsive Tweaks */
+
+    /* ================================================================
+       RESPONSIVE
+       ================================================================ */
+
+    @media (max-width: 800px) {
+
+      .sms-stat-grid {
+
+        grid-template-columns:
+          repeat(2,1fr);
+
+      }
+
+    }
+
+
     @media (max-width: 768px) {
+
+      .container {
+
+        padding:
+          1rem 0.75rem;
+
+      }
+
+
       .admin-card {
-        padding: 1.25rem;
+
+        padding:
+          1.25rem;
+
       }
-      
+
+
       .subject-rows-header {
-        display: none;
+
+        display:
+          none;
+
       }
+
 
       .subject-row {
-        grid-template-columns: 1fr;
-        gap: 0.6rem;
-        padding: 1rem;
+
+        grid-template-columns:
+          1fr;
+
+        gap:
+          0.6rem;
+
+        padding:
+          1rem;
+
       }
 
-      /* Fixed: Target ONLY subject row remove buttons so other delete buttons don't get appended text */
+
       .subject-row .remove-btn {
-        width: 100%;
-        height: 38px;
-        font-size: 0.9rem;
+
+        width:
+          100%;
+
       }
-      
+
+
       .subject-row .remove-btn::after {
-        content: " Remove Subject";
+
+        content:
+          " Remove Subject";
+
       }
+
 
       .admin-tabs-nav {
-        border-radius: 12px;
+
+        border-radius:
+          12px;
+
       }
+
 
       .manage-item-card {
-        flex-direction: column;
-        align-items: flex-start;
+
+        flex-direction:
+          column;
+
+        align-items:
+          flex-start;
+
       }
+
+
+      .brand {
+
+        gap:
+          0.75rem;
+
+      }
+
+
+      .school-logo {
+
+        width:
+          44px;
+
+        height:
+          44px;
+
+      }
+
+
+      .brand-text h1 {
+
+        font-size:
+          1.05rem;
+
+      }
+
+
+      .brand-text p {
+
+        font-size:
+          0.75rem;
+
+      }
+
     }
+
+
+    @media (max-width: 480px) {
+
+      header {
+
+        padding:
+          0.75rem;
+
+      }
+
+
+      .container {
+
+        padding:
+          0.85rem 0.6rem;
+
+      }
+
+
+      .sms-stat-grid {
+
+        grid-template-columns:
+          1fr 1fr;
+
+        gap:
+          0.6rem;
+
+      }
+
+
+      .sms-stat {
+
+        padding:
+          0.75rem;
+
+      }
+
+
+      .sms-stat strong {
+
+        font-size:
+          1.2rem;
+
+      }
+
+
+      .admin-card {
+
+        border-radius:
+          12px;
+
+      }
+
+
+      .admin-nav-bar > .btn {
+
+        padding:
+          0.5rem 0.7rem;
+
+        font-size:
+          0.75rem;
+
+      }
+
+    }
+
+
+    /* ================================================================
+       REDUCED MOTION
+       ================================================================ */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+
+        animation-duration:
+          0.01ms !important;
+
+        animation-iteration-count:
+          1 !important;
+
+        scroll-behavior:
+          auto !important;
+
+        transition-duration:
+          0.01ms !important;
+
+      }
+
+    }
+
   </style>
+
 </head>
+
+
 <body>
 
-  <!-- Glass Header -->
-  <header>
-    <div class="admin-nav-bar">
-      <div class="brand">
-        <img src="logo.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM';" alt="Kpembe Logo" class="school-logo">
-        
-        <div class="brand-text">
-          <h1>Admin Control Panel</h1>
-          <p>Administrative Management Portal</p>
-        </div>
+
+<!-- ================================================================
+     HEADER
+     ================================================================ -->
+
+<header>
+
+  <div class="admin-nav-bar">
+
+    <div class="brand">
+
+      <img
+        src="logo.png"
+        onerror="this.onerror=null; this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM';"
+        alt="Kpembe Logo"
+        class="school-logo"
+      >
+
+      <div class="brand-text">
+
+        <h1>
+          Admin Control Panel
+        </h1>
+
+        <p>
+          Administrative Management Portal
+        </p>
+
       </div>
-      <a href="index.html" class="btn btn-sm">Main Website &rarr;</a>
-    </div>
-  </header>
 
-  <main class="container">
-
-    <!-- Modern Tab Bar -->
-    <div class="admin-tabs-nav">
-      <button class="admin-tab-btn active" onclick="switchTab('tab-results', this)">Student Results</button>
-      <button class="admin-tab-btn" onclick="switchTab('tab-staff', this)">Staff Management</button>
-      <button class="admin-tab-btn" onclick="switchTab('tab-news', this)">News & Announcements</button>
-      <button class="admin-tab-btn" onclick="switchTab('tab-feedback', this)">Feedback Portal</button>
     </div>
 
-    <!-- TAB 1: STUDENT RESULTS MANAGEMENT -->
-    <div id="tab-results" class="tab-content active">
-      
-      <!-- Upload / Edit Results Module -->
-      <section class="admin-card">
-        <div class="section-header" style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--admin-border); padding-bottom: 0.85rem;">
-          <h3 id="formSectionTitle" style="margin: 0; font-size: 1.25rem;">Upload Student Examination Results</h3>
-          <p style="color: var(--admin-text-muted); font-size: 0.9rem; margin-top: 0.3rem;">Record class score and exam scores using the official BECE 1–9 grading system.</p>
-        </div>
 
-        <form id="uploadResultsForm">
-          <input type="hidden" id="editSerial" value="">
+    <a
+      href="index.html"
+      class="btn btn-sm"
+    >
+      Main Website &rarr;
+    </a>
 
-          <div class="grid">
-            <div class="form-group">
-              <label for="adminName">Student Full Name</label>
-              <input type="text" id="adminName" required placeholder="e.g. Alhassan Abdul">
-            </div>
-            <div class="form-group">
-              <label for="adminDob">Date of Birth</label>
-              <input type="date" id="adminDob" required>
-            </div>
-            <div class="form-group">
-              <label for="adminClass">Class Category</label>
-              <select id="adminClass" required>
-                <option value="JHS 1">JHS 1</option>
-                <option value="JHS 2">JHS 2</option>
-                <option value="JHS 3">JHS 3</option>
-                <option value="Mock Examinations">Mock Examinations</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="adminYear">Academic Year</label>
-              <input type="text" id="adminYear" placeholder="2025/2026" required>
-            </div>
-          </div>
+  </div>
 
-          <h4 style="margin: 2rem 0 0.75rem 0; color: var(--primary-orange); font-size: 1rem; font-weight: 700;">Subject Scores Breakdown</h4>
-          
-          <!-- Column Labels -->
-          <div class="subject-rows-header">
-            <div>Subject Name</div>
-            <div>Class Score (30)</div>
-            <div>Exam Score (70)</div>
-            <div></div>
-          </div>
+</header>
 
-          <div id="subjectRows">
-            <div class="subject-row">
-              <input type="text" class="sub-title" placeholder="e.g. English Language" required>
-              <input type="number" class="sub-ca" placeholder="Score (0-30)" max="30" min="0" required>
-              <input type="number" class="sub-exam" placeholder="Score (0-70)" max="70" min="0" required>
-              <div></div>
-            </div>
-          </div>
 
-          <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
-            <button type="button" id="addSubjectBtn" class="btn" style="background: #475569; box-shadow: none;">+ Add Subject Field</button>
-            <button type="submit" id="submitResultsBtn" class="btn">
-              <span class="btn-text">Submit & Calculate Results</span>
-            </button>
-            <button type="button" id="cancelEditBtn" class="btn" style="background: #64748b; display: none; box-shadow: none;">Cancel Edit</button>
-          </div>
-        </form>
-      </section>
+<main class="container">
 
-      <!-- Manage Existing Results Module -->
-      <section class="admin-card">
-        <h3 style="margin-top: 0;">Manage Student Results Records</h3>
-        <p style="color: var(--admin-text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">Search for existing records by Serial Number or Name to edit scores or remove errors.</p>
-        
-        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-          <input type="text" id="manageSearchInput" placeholder="Enter Serial No. (e.g. KPM-JHS1-1234) or Name..." style="flex: 2; min-width: 220px;">
-          <select id="manageSearchClass" style="flex: 1; min-width: 140px;">
-            <option value="JHS 1">JHS 1</option>
-            <option value="JHS 2">JHS 2</option>
-            <option value="JHS 3">JHS 3</option>
-            <option value="Mock Examinations">Mock Examinations</option>
-          </select>
-          <button type="button" id="searchRecordBtn" class="btn">Search Record</button>
-        </div>
 
-        <div id="searchRecordResult"></div>
-      </section>
+<!-- ================================================================
+     ADMIN NAVIGATION
+     ================================================================ -->
+
+<div class="admin-tabs-nav">
+
+  <button
+    class="admin-tab-btn active"
+    onclick="switchTab('tab-results', this)"
+  >
+    Student Results
+  </button>
+
+
+  <button
+    class="admin-tab-btn"
+    onclick="switchTab('tab-staff', this)"
+  >
+    Staff Management
+  </button>
+
+
+  <button
+    class="admin-tab-btn"
+    onclick="switchTab('tab-news', this)"
+  >
+    News & Announcements
+  </button>
+
+
+  <button
+    class="admin-tab-btn"
+    onclick="switchTab('tab-sms', this)"
+  >
+    SMS Management
+  </button>
+
+
+  <button
+    class="admin-tab-btn"
+    onclick="switchTab('tab-feedback', this)"
+  >
+    Feedback Portal
+  </button>
+
+</div>
+
+
+<!-- ================================================================
+     TAB 1 - RESULTS
+     ================================================================ -->
+
+<div
+  id="tab-results"
+  class="tab-content active"
+>
+
+
+<section class="admin-card">
+
+  <div
+    class="section-header"
+    style="
+      margin-bottom:1.5rem;
+      border-bottom:1px solid var(--admin-border);
+      padding-bottom:0.85rem;
+    "
+  >
+
+    <h3
+      id="formSectionTitle"
+    >
+      Upload Student Examination Results
+    </h3>
+
+    <p
+      style="
+        color:var(--admin-text-muted);
+        font-size:0.9rem;
+        margin-top:0.3rem;
+      "
+    >
+      Record class score and exam scores using the
+      official BECE 1–9 grading system.
+    </p>
+
+  </div>
+
+
+  <form
+    id="uploadResultsForm"
+  >
+
+    <input
+      type="hidden"
+      id="editSerial"
+      value=""
+    >
+
+
+    <div class="grid">
+
+
+      <div class="form-group">
+
+        <label for="adminSerial">
+          Student Admission Number / Serial
+        </label>
+
+        <input
+          type="text"
+          id="adminSerial"
+          required
+          placeholder="e.g. KPM20260001"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="adminName">
+          Student Full Name
+        </label>
+
+        <input
+          type="text"
+          id="adminName"
+          required
+          placeholder="e.g. Alhassan Abdul"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="adminDob">
+          Date of Birth
+        </label>
+
+        <input
+          type="date"
+          id="adminDob"
+          required
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="adminClass">
+          Class Category
+        </label>
+
+        <select
+          id="adminClass"
+          required
+        >
+
+          <option value="JHS 1">
+            JHS 1
+          </option>
+
+          <option value="JHS 2">
+            JHS 2
+          </option>
+
+          <option value="JHS 3">
+            JHS 3
+          </option>
+
+          <option value="Mock Examinations">
+            Mock Examinations
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="adminYear">
+          Academic Year
+        </label>
+
+        <input
+          type="text"
+          id="adminYear"
+          placeholder="2025/2026"
+          required
+        >
+
+      </div>
+
     </div>
 
-    <!-- TAB 2: STAFF MANAGEMENT -->
-    <div id="tab-staff" class="tab-content">
-      <section class="admin-card">
-        <div class="section-header" style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--admin-border); padding-bottom: 0.85rem;">
-          <h3 id="staffFormTitle" style="margin: 0;">Add Staff Member</h3>
-          <p style="color: var(--admin-text-muted); font-size: 0.9rem; margin-top: 0.3rem;">Add teachers and administration personnel to the public website directory.</p>
-        </div>
-        
-        <form id="addStaffForm">
-          <input type="hidden" id="editStaffId" value="">
 
-          <div class="grid">
-            <div class="form-group">
-              <label for="stfName">Full Name</label>
-              <input type="text" id="stfName" required placeholder="e.g. Mr. Ibrahim Musah">
-            </div>
-            <div class="form-group">
-              <label for="stfEmail">Email Address</label>
-              <input type="email" id="stfEmail" required placeholder="teacher@kpembejhs.edu.gh">
-            </div>
-            <div class="form-group">
-              <label for="stfPhoto">Photo Direct URL</label>
-              <input type="url" id="stfPhoto" required placeholder="https://images.unsplash.com/...">
-            </div>
-          </div>
-          <div class="form-group" style="margin-top: 1.25rem;">
-            <label for="stfBio">Short Profile / Bio</label>
-            <textarea id="stfBio" rows="3" placeholder="Subject teacher / Head of Department..." required></textarea>
-          </div>
+    <div
+      style="
+        margin-top:1rem;
+        padding:0.85rem 1rem;
+        background:#fff7ed;
+        border:1px solid #fed7aa;
+        border-radius:10px;
+        color:#9a3412;
+        font-size:0.82rem;
+      "
+    >
+      <strong>
+        Important:
+      </strong>
 
-          <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
-            <button type="submit" id="submitStaffBtn" class="btn">Save Staff Member</button>
-            <button type="button" id="cancelStaffEditBtn" class="btn" style="background: #64748b; display: none; box-shadow: none;">Cancel Edit</button>
-          </div>
-        </form>
-      </section>
+      Enter the student's actual
+      <strong>
+        admission number
+      </strong>
+      here. The system no longer generates
+      artificial serial numbers.
 
-      <!-- All Staff Directory List -->
-      <section class="admin-card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-          <div>
-            <h3 style="margin: 0;">Current Staff Directory</h3>
-            <p style="color: var(--admin-text-muted); font-size: 0.9rem; margin: 0.2rem 0 0 0;">All existing staff entries listed below. Click edit to modify details or delete to remove.</p>
-          </div>
-          <button type="button" onclick="fetchStaffList()" class="btn btn-sm" style="background: #475569; box-shadow: none;">Refresh List</button>
-        </div>
-
-        <div id="staffListResult"></div>
-      </section>
     </div>
 
-    <!-- TAB 3: NEWS UPDATES -->
-    <div id="tab-news" class="tab-content">
-      <section class="admin-card">
-        <div class="section-header" style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--admin-border); padding-bottom: 0.85rem;">
-          <h3 id="newsFormTitle" style="margin: 0;">Publish Announcement / News</h3>
-          <p style="color: var(--admin-text-muted); font-size: 0.9rem; margin-top: 0.3rem;">Post latest announcements for parents and students.</p>
-        </div>
-        
-        <form id="addNewsForm">
-          <input type="hidden" id="editNewsId" value="">
 
-          <div class="grid">
-            <div class="form-group">
-              <label for="newsTitle">Announcement Title</label>
-              <input type="text" id="newsTitle" required placeholder="e.g. End of Term PTA Meeting">
-            </div>
-            <div class="form-group">
-              <label for="newsImg">Feature Image URL (Optional)</label>
-              <input type="url" id="newsImg" placeholder="https://images.unsplash.com/... (optional)">
-            </div>
-          </div>
-          <div class="form-group" style="margin-top: 1.25rem;">
-            <label for="newsContent">Announcement Content</label>
-            <textarea id="newsContent" rows="4" placeholder="Write the full details here..." required></textarea>
-          </div>
+    <h4
+      style="
+        margin:2rem 0 0.75rem;
+        color:var(--primary-orange);
+        font-size:1rem;
+        font-weight:700;
+      "
+    >
+      Subject Scores Breakdown
+    </h4>
 
-          <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
-            <button type="submit" id="submitNewsBtn" class="btn">Publish Announcement</button>
-            <button type="button" id="cancelNewsEditBtn" class="btn" style="background: #64748b; display: none; box-shadow: none;">Cancel Edit</button>
-          </div>
-        </form>
-      </section>
 
-      <!-- All News & Announcements List -->
-      <section class="admin-card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-          <div>
-            <h3 style="margin: 0;">Published News & Announcements</h3>
-            <p style="color: var(--admin-text-muted); font-size: 0.9rem; margin: 0.2rem 0 0 0;">All published articles listed below. Click edit to make revisions or delete to purge.</p>
-          </div>
-          <button type="button" onclick="fetchNewsList()" class="btn btn-sm" style="background: #475569; box-shadow: none;">Refresh List</button>
-        </div>
+    <div class="subject-rows-header">
 
-        <div id="newsListResult"></div>
-      </section>
+      <div>
+        Subject Name
+      </div>
+
+      <div>
+        Class Score (30)
+      </div>
+
+      <div>
+        Exam Score (70)
+      </div>
+
+      <div></div>
+
     </div>
 
-    <!-- TAB 4: READ ANONYMOUS FEEDBACK -->
-    <div id="tab-feedback" class="tab-content">
-      <section class="admin-card">
-        <h3 style="margin-top: 0;">Submitted Feedback & Complaints</h3>
-        <p style="color: var(--admin-text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">Review anonymous messages submitted via the online feedback portal.</p>
-        
-        <button id="loadComplaintsBtn" class="btn" style="background: #475569; margin-bottom: 1.5rem; box-shadow: none;">
-          Refresh Feedback List
-        </button>
 
-        <div id="complaintsList"></div>
-      </section>
+    <div id="subjectRows">
+
+      <div class="subject-row">
+
+        <input
+          type="text"
+          class="sub-title"
+          placeholder="e.g. English Language"
+          required
+        >
+
+        <input
+          type="number"
+          class="sub-ca"
+          placeholder="Score (0-30)"
+          max="30"
+          min="0"
+          required
+        >
+
+        <input
+          type="number"
+          class="sub-exam"
+          placeholder="Score (0-70)"
+          max="70"
+          min="0"
+          required
+        >
+
+        <div></div>
+
+      </div>
+
     </div>
 
-  </main>
 
-  <footer>
-    <p>&copy; 2026 KPEMBE M/A Junior High School Administrative Panel.</p>
-  </footer>
+    <div
+      style="
+        display:flex;
+        gap:1rem;
+        margin-top:1.5rem;
+        flex-wrap:wrap;
+      "
+    >
 
-  <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxGnfXB2r_MFJJEpHN9I8PWETb9EW57Y954WYmNMsJ5Bttn-EPuzgvYjGoIeA-Kt5xC/exec';
+      <button
+        type="button"
+        id="addSubjectBtn"
+        class="btn"
+        style="
+          background:#475569;
+          box-shadow:none;
+        "
+      >
+        + Add Subject Field
+      </button>
 
-    let currentSearchedRecord = null;
-    let loadedStaffData = [];
-    let loadedNewsData = [];
 
-    // Tab Switching Functionality
-    function switchTab(tabId, btnElement) {
-      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-      document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active'));
+      <button
+        type="submit"
+        id="submitResultsBtn"
+        class="btn"
+      >
 
-      document.getElementById(tabId).classList.add('active');
-      btnElement.classList.add('active');
+        <span class="btn-text">
+          Submit & Calculate Results
+        </span>
 
-      // Auto-load data when clicking into staff or news tabs
-      if (tabId === 'tab-staff') fetchStaffList();
-      if (tabId === 'tab-news') fetchNewsList();
+      </button>
+
+
+      <button
+        type="button"
+        id="cancelEditBtn"
+        class="btn"
+        style="
+          background:#64748b;
+          display:none;
+          box-shadow:none;
+        "
+      >
+        Cancel Edit
+      </button>
+
+    </div>
+
+  </form>
+
+</section>
+
+
+<section class="admin-card">
+
+  <h3>
+    Manage Student Results Records
+  </h3>
+
+  <p
+    style="
+      color:var(--admin-text-muted);
+      font-size:0.9rem;
+      margin-bottom:1.25rem;
+    "
+  >
+    Search existing records by Admission Number
+    or student name.
+  </p>
+
+
+  <div
+    style="
+      display:flex;
+      gap:0.75rem;
+      flex-wrap:wrap;
+    "
+  >
+
+    <input
+      type="text"
+      id="manageSearchInput"
+      placeholder="Admission Number or Name..."
+      style="
+        flex:2;
+        min-width:220px;
+      "
+    >
+
+
+    <select
+      id="manageSearchClass"
+      style="
+        flex:1;
+        min-width:140px;
+      "
+    >
+
+      <option value="JHS 1">
+        JHS 1
+      </option>
+
+      <option value="JHS 2">
+        JHS 2
+      </option>
+
+      <option value="JHS 3">
+        JHS 3
+      </option>
+
+      <option value="Mock Examinations">
+        Mock Examinations
+      </option>
+
+    </select>
+
+
+    <button
+      type="button"
+      id="searchRecordBtn"
+      class="btn"
+    >
+      Search Record
+    </button>
+
+  </div>
+
+
+  <div
+    id="searchRecordResult"
+  ></div>
+
+</section>
+
+</div>
+
+
+<!-- ================================================================
+     TAB 2 - STAFF
+     ================================================================ -->
+
+<div
+  id="tab-staff"
+  class="tab-content"
+>
+
+
+<section class="admin-card">
+
+  <div
+    style="
+      margin-bottom:1.5rem;
+      border-bottom:1px solid var(--admin-border);
+      padding-bottom:0.85rem;
+    "
+  >
+
+    <h3 id="staffFormTitle">
+      Add Staff Member
+    </h3>
+
+    <p
+      style="
+        color:var(--admin-text-muted);
+        font-size:0.9rem;
+        margin-top:0.3rem;
+      "
+    >
+      Add teachers and administration personnel
+      to the public website directory.
+    </p>
+
+  </div>
+
+
+  <form id="addStaffForm">
+
+    <input
+      type="hidden"
+      id="editStaffId"
+      value=""
+    >
+
+
+    <div class="grid">
+
+      <div class="form-group">
+
+        <label for="stfName">
+          Full Name
+        </label>
+
+        <input
+          type="text"
+          id="stfName"
+          required
+          placeholder="e.g. Mr. Ibrahim Musah"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="stfEmail">
+          Email Address
+        </label>
+
+        <input
+          type="email"
+          id="stfEmail"
+          required
+          placeholder="teacher@example.com"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="stfPhoto">
+          Photo Direct URL
+        </label>
+
+        <input
+          type="url"
+          id="stfPhoto"
+          required
+          placeholder="https://..."
+        >
+
+      </div>
+
+    </div>
+
+
+    <div
+      class="form-group"
+      style="margin-top:1.25rem;"
+    >
+
+      <label for="stfBio">
+        Short Profile / Bio
+      </label>
+
+      <textarea
+        id="stfBio"
+        rows="3"
+        required
+        placeholder="Subject teacher / Head of Department..."
+      ></textarea>
+
+    </div>
+
+
+    <div
+      style="
+        display:flex;
+        gap:1rem;
+        margin-top:1.5rem;
+      "
+    >
+
+      <button
+        type="submit"
+        id="submitStaffBtn"
+        class="btn"
+      >
+        Save Staff Member
+      </button>
+
+
+      <button
+        type="button"
+        id="cancelStaffEditBtn"
+        class="btn"
+        style="
+          background:#64748b;
+          display:none;
+          box-shadow:none;
+        "
+      >
+        Cancel Edit
+      </button>
+
+    </div>
+
+  </form>
+
+</section>
+
+
+<section class="admin-card">
+
+  <div
+    style="
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:1.25rem;
+      gap:1rem;
+      flex-wrap:wrap;
+    "
+  >
+
+    <div>
+
+      <h3>
+        Current Staff Directory
+      </h3>
+
+      <p
+        style="
+          color:var(--admin-text-muted);
+          font-size:0.9rem;
+        "
+      >
+        All existing staff entries.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      id="refreshStaffBtn"
+      onclick="fetchStaffList()"
+      class="btn btn-sm"
+      style="
+        background:#475569;
+        box-shadow:none;
+      "
+    >
+      Refresh List
+    </button>
+
+  </div>
+
+
+  <div id="staffListResult"></div>
+
+</section>
+
+</div>
+
+
+<!-- ================================================================
+     TAB 3 - NEWS
+     ================================================================ -->
+
+<div
+  id="tab-news"
+  class="tab-content"
+>
+
+
+<section class="admin-card">
+
+  <div
+    style="
+      margin-bottom:1.5rem;
+      border-bottom:1px solid var(--admin-border);
+      padding-bottom:0.85rem;
+    "
+  >
+
+    <h3 id="newsFormTitle">
+      Publish Announcement / News
+    </h3>
+
+    <p
+      style="
+        color:var(--admin-text-muted);
+        font-size:0.9rem;
+        margin-top:0.3rem;
+      "
+    >
+      Post latest announcements for parents and students.
+    </p>
+
+  </div>
+
+
+  <form id="addNewsForm">
+
+    <input
+      type="hidden"
+      id="editNewsId"
+      value=""
+    >
+
+
+    <div class="grid">
+
+      <div class="form-group">
+
+        <label for="newsTitle">
+          Announcement Title
+        </label>
+
+        <input
+          type="text"
+          id="newsTitle"
+          required
+          placeholder="e.g. End of Term PTA Meeting"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="newsImg">
+          Feature Image URL
+        </label>
+
+        <input
+          type="url"
+          id="newsImg"
+          placeholder="https://... optional"
+        >
+
+      </div>
+
+    </div>
+
+
+    <div
+      class="form-group"
+      style="margin-top:1.25rem;"
+    >
+
+      <label for="newsContent">
+        Announcement Content
+      </label>
+
+      <textarea
+        id="newsContent"
+        rows="4"
+        required
+        placeholder="Write the full details here..."
+      ></textarea>
+
+    </div>
+
+
+    <div
+      style="
+        display:flex;
+        gap:1rem;
+        margin-top:1.5rem;
+      "
+    >
+
+      <button
+        type="submit"
+        id="submitNewsBtn"
+        class="btn"
+      >
+        Publish Announcement
+      </button>
+
+
+      <button
+        type="button"
+        id="cancelNewsEditBtn"
+        class="btn"
+        style="
+          background:#64748b;
+          display:none;
+          box-shadow:none;
+        "
+      >
+        Cancel Edit
+      </button>
+
+    </div>
+
+  </form>
+
+</section>
+
+
+<section class="admin-card">
+
+  <div
+    style="
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:1.25rem;
+      gap:1rem;
+      flex-wrap:wrap;
+    "
+  >
+
+    <div>
+
+      <h3>
+        Published News & Announcements
+      </h3>
+
+    </div>
+
+
+    <button
+      type="button"
+      id="refreshNewsBtn"
+      onclick="fetchNewsList()"
+      class="btn btn-sm"
+      style="
+        background:#475569;
+        box-shadow:none;
+      "
+    >
+      Refresh List
+    </button>
+
+  </div>
+
+
+  <div id="newsListResult"></div>
+
+</section>
+
+</div>
+
+
+<!-- ================================================================
+     TAB 4 - SMS MANAGEMENT
+     ================================================================ -->
+
+<div
+  id="tab-sms"
+  class="tab-content"
+>
+
+
+<div class="sms-admin-hero">
+
+  <h2>
+    School SMS Management
+  </h2>
+
+  <p>
+    Send personalized individual or bulk SMS messages
+    to students, parents and registered subscribers.
+  </p>
+
+</div>
+
+
+<div class="sms-stat-grid">
+
+  <div class="sms-stat">
+
+    <strong
+      id="smsTotalSubscribers"
+    >
+      0
+    </strong>
+
+    <span>
+      Total Subscribers
+    </span>
+
+  </div>
+
+
+  <div class="sms-stat">
+
+    <strong
+      id="smsStudents"
+    >
+      0
+    </strong>
+
+    <span>
+      Students
+    </span>
+
+  </div>
+
+
+  <div class="sms-stat">
+
+    <strong
+      id="smsParents"
+    >
+      0
+    </strong>
+
+    <span>
+      Parents
+    </span>
+
+  </div>
+
+
+  <div class="sms-stat">
+
+    <strong
+      id="smsGeneral"
+    >
+      0
+    </strong>
+
+    <span>
+      General
+    </span>
+
+  </div>
+
+</div>
+
+
+<section class="admin-card">
+
+  <h3>
+    Hubtel SMS Configuration
+  </h3>
+
+  <p
+    style="
+      color:var(--admin-text-muted);
+      font-size:0.88rem;
+      margin-bottom:1.25rem;
+    "
+  >
+    Enter the Hubtel credentials and approved Sender ID
+    for this school's SMS service.
+  </p>
+
+
+  <form id="hubtelSettingsForm">
+
+    <div class="grid">
+
+
+      <div class="form-group">
+
+        <label for="hubtelClientId">
+          Client ID
+        </label>
+
+        <input
+          type="text"
+          id="hubtelClientId"
+          autocomplete="off"
+          placeholder="Hubtel Client ID"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="hubtelClientSecret">
+          Client Secret
+        </label>
+
+        <input
+          type="password"
+          id="hubtelClientSecret"
+          autocomplete="new-password"
+          placeholder="Hubtel Client Secret"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="hubtelSenderId">
+          Approved Sender ID
+        </label>
+
+        <input
+          type="text"
+          id="hubtelSenderId"
+          maxlength="16"
+          placeholder="Your approved sender name"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="hubtelEndpoint">
+          API Endpoint
+        </label>
+
+        <input
+          type="url"
+          id="hubtelEndpoint"
+          placeholder="https://smsc.hubtel.com/v1/messages/send"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="hubtelOrganization">
+          Organization Name
+        </label>
+
+        <input
+          type="text"
+          id="hubtelOrganization"
+          placeholder="Optional"
+        >
+
+      </div>
+
+    </div>
+
+
+    <div
+      style="
+        display:flex;
+        gap:0.75rem;
+        flex-wrap:wrap;
+        margin-top:1.25rem;
+      "
+    >
+
+      <button
+        type="submit"
+        class="btn"
+        id="saveHubtelBtn"
+      >
+        Save Hubtel Settings
+      </button>
+
+
+      <button
+        type="button"
+        class="btn"
+        id="testHubtelBtn"
+        style="
+          background:#475569;
+          box-shadow:none;
+        "
+      >
+        Test Configuration
+      </button>
+
+    </div>
+
+  </form>
+
+</section>
+
+
+<section class="admin-card">
+
+  <h3>
+    Send Bulk SMS
+  </h3>
+
+  <p
+    style="
+      color:var(--admin-text-muted);
+      font-size:0.88rem;
+      margin-bottom:1.25rem;
+    "
+  >
+    Send a personalized message to an audience.
+  </p>
+
+
+  <form id="bulkSMSForm">
+
+
+    <div class="grid">
+
+
+      <div class="form-group">
+
+        <label for="bulkAudience">
+          Audience
+        </label>
+
+        <select
+          id="bulkAudience"
+          required
+        >
+
+          <option value="All">
+            All Active Subscribers
+          </option>
+
+          <option value="Student">
+            Students
+          </option>
+
+          <option value="Parent">
+            Parents / Guardians
+          </option>
+
+          <option value="General">
+            General Subscribers
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="bulkSenderPreview">
+          Current Sender ID
+        </label>
+
+        <input
+          type="text"
+          id="bulkSenderPreview"
+          readonly
+          placeholder="Configure Hubtel first"
+        >
+
+      </div>
+
+    </div>
+
+
+    <div
+      class="form-group"
+      style="margin-top:1.25rem;"
+    >
+
+      <label for="bulkSMSMessage">
+        Message
+      </label>
+
+      <textarea
+        id="bulkSMSMessage"
+        rows="6"
+        maxlength="1000"
+        required
+        placeholder="Dear {{name}}, school will reopen on Monday. Thank you."
+      ></textarea>
+
+    </div>
+
+
+    <div class="sms-template-help">
+
+      Personalization available:
+
+      <code>{{name}}</code>
+      &nbsp;
+
+      <code>{{role}}</code>
+      &nbsp;
+
+      <code>{{phone}}</code>
+
+      <br>
+
+      Example:
+
+      <strong>
+        Dear {{name}}, your school meeting is tomorrow.
+      </strong>
+
+    </div>
+
+
+    <div
+      id="bulkSMSPreview"
+      class="sms-preview"
+    >
+      Message preview will appear here.
+    </div>
+
+
+    <button
+      type="submit"
+      id="sendBulkSMSBtn"
+      class="btn"
+      style="margin-top:1rem;"
+    >
+      Send Bulk SMS
+    </button>
+
+  </form>
+
+</section>
+
+
+<section class="admin-card">
+
+  <h3>
+    Send Individual SMS
+  </h3>
+
+  <p
+    style="
+      color:var(--admin-text-muted);
+      font-size:0.88rem;
+      margin-bottom:1.25rem;
+    "
+  >
+    Send a customized message to one recipient.
+  </p>
+
+
+  <form id="individualSMSForm">
+
+
+    <div class="grid">
+
+
+      <div class="form-group">
+
+        <label for="individualName">
+          Recipient Name
+        </label>
+
+        <input
+          type="text"
+          id="individualName"
+          placeholder="e.g. Abdul Aziz"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="individualRole">
+          Role
+        </label>
+
+        <select id="individualRole">
+
+          <option value="Student">
+            Student
+          </option>
+
+          <option value="Parent">
+            Parent / Guardian
+          </option>
+
+          <option value="General">
+            General Subscriber
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="individualPhone">
+          Phone Number
+        </label>
+
+        <input
+          type="tel"
+          id="individualPhone"
+          inputmode="tel"
+          required
+          placeholder="0241234567"
+        >
+
+      </div>
+
+    </div>
+
+
+    <div
+      class="form-group"
+      style="margin-top:1.25rem;"
+    >
+
+      <label for="individualSMSMessage">
+        Message
+      </label>
+
+      <textarea
+        id="individualSMSMessage"
+        rows="5"
+        maxlength="1000"
+        required
+        placeholder="Hello {{name}}, ..."
+      ></textarea>
+
+    </div>
+
+
+    <button
+      type="submit"
+      id="sendIndividualSMSBtn"
+      class="btn"
+      style="margin-top:1rem;"
+    >
+      Send Individual SMS
+    </button>
+
+  </form>
+
+</section>
+
+
+<section class="admin-card">
+
+  <div
+    style="
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      flex-wrap:wrap;
+      margin-bottom:1.25rem;
+    "
+  >
+
+    <div>
+
+      <h3>
+        SMS Subscribers
+      </h3>
+
+      <p
+        style="
+          color:var(--admin-text-muted);
+          font-size:0.85rem;
+        "
+      >
+        People who signed up for school SMS updates.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      id="refreshSubscribersBtn"
+      class="btn btn-sm"
+      style="
+        background:#475569;
+        box-shadow:none;
+      "
+    >
+      Refresh Subscribers
+    </button>
+
+  </div>
+
+
+  <div
+    class="subscriber-table-wrapper"
+  >
+
+    <div
+      id="smsSubscribersTable"
+    ></div>
+
+  </div>
+
+</section>
+
+
+<section class="admin-card">
+
+  <div
+    style="
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      flex-wrap:wrap;
+      margin-bottom:1.25rem;
+    "
+  >
+
+    <div>
+
+      <h3>
+        SMS Activity Log
+      </h3>
+
+      <p
+        style="
+          color:var(--admin-text-muted);
+          font-size:0.85rem;
+        "
+      >
+        Latest SMS submissions and statuses.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      id="refreshSMSLogsBtn"
+      class="btn btn-sm"
+      style="
+        background:#475569;
+        box-shadow:none;
+      "
+    >
+      Refresh Logs
+    </button>
+
+  </div>
+
+
+  <div
+    class="subscriber-table-wrapper"
+  >
+
+    <div
+      id="smsLogsTable"
+    ></div>
+
+  </div>
+
+</section>
+
+</div>
+
+
+<!-- ================================================================
+     TAB 5 - FEEDBACK
+     ================================================================ -->
+
+<div
+  id="tab-feedback"
+  class="tab-content"
+>
+
+<section class="admin-card">
+
+  <h3>
+    Submitted Feedback & Complaints
+  </h3>
+
+  <p
+    style="
+      color:var(--admin-text-muted);
+      font-size:0.9rem;
+      margin-bottom:1.25rem;
+    "
+  >
+    Review anonymous messages submitted via
+    the online feedback portal.
+  </p>
+
+
+  <button
+    id="loadComplaintsBtn"
+    class="btn"
+    style="
+      background:#475569;
+      margin-bottom:1.5rem;
+      box-shadow:none;
+    "
+  >
+    Refresh Feedback List
+  </button>
+
+
+  <div
+    id="complaintsList"
+  ></div>
+
+</section>
+
+</div>
+
+
+</main>
+
+
+<footer>
+
+  <p>
+    &copy; 2026 KPEMBE M/A Junior High School
+    Administrative Panel.
+  </p>
+
+</footer>
+
+
+<script>
+
+
+/* ==========================================================================
+   API
+   ========================================================================== */
+
+const API_URL =
+  'https://script.google.com/macros/s/AKfycbyt1DpRBeydHqc1pjXTTqEvTi-Hryzl7ijp1k9P1aSEWdWbP-LmBc2QeXrMjOki7el0rQ/exec';
+
+
+let currentSearchedRecord =
+  null;
+
+let loadedStaffData =
+  [];
+
+let loadedNewsData =
+  [];
+
+let loadedSubscribers =
+  [];
+
+
+/* ==========================================================================
+   TAB SWITCHING
+   ========================================================================== */
+
+function switchTab(
+  tabId,
+  btnElement
+) {
+
+  document
+    .querySelectorAll(
+      '.tab-content'
+    )
+    .forEach(
+      tab =>
+        tab.classList.remove(
+          'active'
+        )
+    );
+
+
+  document
+    .querySelectorAll(
+      '.admin-tab-btn'
+    )
+    .forEach(
+      btn =>
+        btn.classList.remove(
+          'active'
+        )
+    );
+
+
+  const selectedTab =
+    document.getElementById(
+      tabId
+    );
+
+
+  if (!selectedTab) {
+    return;
+  }
+
+
+  selectedTab.classList.add(
+    'active'
+  );
+
+
+  if (btnElement) {
+
+    btnElement.classList.add(
+      'active'
+    );
+
+  }
+
+
+  /*
+   * Always fetch fresh data when entering
+   * management tabs.
+   *
+   * No localStorage caching is used here.
+   */
+
+  if (
+    tabId ===
+    'tab-staff'
+  ) {
+
+    fetchStaffList();
+
+  }
+
+
+  if (
+    tabId ===
+    'tab-news'
+  ) {
+
+    fetchNewsList();
+
+  }
+
+
+  if (
+    tabId ===
+    'tab-sms'
+  ) {
+
+    initializeSMSAdmin();
+
+  }
+
+
+  if (
+    tabId ===
+    'tab-feedback'
+  ) {
+
+    loadComplaints();
+
+  }
+
+}
+
+
+/* ==========================================================================
+   SUBJECT ROWS
+   ========================================================================== */
+
+document
+  .getElementById(
+    'addSubjectBtn'
+  )
+  ?.addEventListener(
+    'click',
+    () => {
+
+      addSubjectRow();
+
+    }
+  );
+
+
+function addSubjectRow(
+  title = '',
+  ca = '',
+  exam = ''
+) {
+
+  const container =
+    document.getElementById(
+      'subjectRows'
+    );
+
+
+  const row =
+    document.createElement(
+      'div'
+    );
+
+
+  row.className =
+    'subject-row';
+
+
+  row.innerHTML = `
+
+    <input
+      type="text"
+      class="sub-title"
+      placeholder="Subject Title"
+      value="${escapeHTML(title)}"
+      required
+    >
+
+    <input
+      type="number"
+      class="sub-ca"
+      placeholder="Class score (30)"
+      max="30"
+      min="0"
+      value="${escapeHTML(ca)}"
+      required
+    >
+
+    <input
+      type="number"
+      class="sub-exam"
+      placeholder="Exam (70)"
+      max="70"
+      min="0"
+      value="${escapeHTML(exam)}"
+      required
+    >
+
+    <button
+      type="button"
+      class="remove-btn"
+      onclick="this.parentElement.remove()"
+      title="Remove row"
+    >
+      &times;
+    </button>
+
+  `;
+
+
+  container.appendChild(
+    row
+  );
+
+}
+
+
+/* ==========================================================================
+   RESULTS SEARCH
+   ========================================================================== */
+
+document
+  .getElementById(
+    'searchRecordBtn'
+  )
+  ?.addEventListener(
+    'click',
+    async () => {
+
+      const query =
+        document
+          .getElementById(
+            'manageSearchInput'
+          )
+          .value
+          .trim();
+
+
+      const className =
+        document
+          .getElementById(
+            'manageSearchClass'
+          )
+          .value;
+
+
+      const resContainer =
+        document
+          .getElementById(
+            'searchRecordResult'
+          );
+
+
+      const searchBtn =
+        document.getElementById(
+          'searchRecordBtn'
+        );
+
+
+      if (!query) {
+
+        alert(
+          'Please enter an Admission Number or Student Name.'
+        );
+
+        return;
+
+      }
+
+
+      setAdminLoading(
+        searchBtn,
+        true,
+        'Searching...'
+      );
+
+
+      resContainer.innerHTML =
+        '<p style="color:#64748b;margin-top:1rem;">Searching database...</p>';
+
+
+      const res =
+        await postData({
+
+          action:
+            'checkResult',
+
+          serial:
+            query,
+
+          name:
+            query,
+
+          className:
+            className
+
+        });
+
+
+      setAdminLoading(
+        searchBtn,
+        false,
+        'Search Record'
+      );
+
+
+      if (
+        res.status ===
+        'success'
+      ) {
+
+        currentSearchedRecord =
+          res.result;
+
+
+        resContainer.innerHTML = `
+
+          <div
+            class="manage-item-card"
+            style="
+              border-color:var(--primary-orange);
+              margin-top:1.25rem;
+            "
+          >
+
+            <div class="manage-item-info">
+
+              <p>
+                <strong>
+                  Student:
+                </strong>
+
+                ${escapeHTML(
+                  res.result.name
+                )}
+
+                |
+
+                <strong>
+                  Admission No:
+                </strong>
+
+                ${escapeHTML(
+                  res.result.serial
+                )}
+
+              </p>
+
+
+              <p>
+
+                <strong>
+                  Class:
+                </strong>
+
+                ${escapeHTML(
+                  res.result.className
+                )}
+
+                |
+
+                <strong>
+                  Year:
+                </strong>
+
+                ${escapeHTML(
+                  res.result.year ||
+                  '2025/2026'
+                )}
+
+              </p>
+
+
+              <p>
+
+                <strong>
+                  Total:
+                </strong>
+
+                ${escapeHTML(
+                  res.result.totalScore
+                )}
+
+                |
+
+                <strong>
+                  Rank:
+                </strong>
+
+                ${escapeHTML(
+                  res.result.position
+                )}
+
+              </p>
+
+            </div>
+
+
+            <div
+              style="
+                display:flex;
+                gap:0.5rem;
+                flex-wrap:wrap;
+              "
+            >
+
+              <button
+                type="button"
+                onclick="populateEditForm()"
+                class="btn btn-sm"
+              >
+                Edit Scores
+              </button>
+
+
+              <button
+                type="button"
+                onclick="deleteRecord(
+                  '${escapeAttribute(
+                    res.result.serial
+                  )}',
+                  '${escapeAttribute(
+                    res.result.className
+                  )}'
+                )"
+                class="remove-btn"
+              >
+                Delete Record
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+
+      } else {
+
+        resContainer.innerHTML = `
+
+          <p
+            style="
+              color:#ef4444;
+              margin-top:1rem;
+            "
+          >
+            ${escapeHTML(
+              res.message ||
+              'No record found.'
+            )}
+          </p>
+
+        `;
+
+      }
+
+    }
+  );
+
+
+/* ==========================================================================
+   POPULATE RESULT EDIT
+   ========================================================================== */
+
+window.populateEditForm =
+  function() {
+
+    if (
+      !currentSearchedRecord
+    ) {
+      return;
     }
 
-    // Dynamic Subject Rows Handler
-    document.getElementById('addSubjectBtn')?.addEventListener('click', () => {
+
+    document
+      .getElementById(
+        'editSerial'
+      )
+      .value =
+        currentSearchedRecord.serial;
+
+
+    document
+      .getElementById(
+        'adminSerial'
+      )
+      .value =
+        currentSearchedRecord.serial;
+
+
+    document
+      .getElementById(
+        'adminName'
+      )
+      .value =
+        currentSearchedRecord.name;
+
+
+    document
+      .getElementById(
+        'adminDob'
+      )
+      .value =
+        currentSearchedRecord.dob;
+
+
+    document
+      .getElementById(
+        'adminClass'
+      )
+      .value =
+        currentSearchedRecord.className;
+
+
+    document
+      .getElementById(
+        'adminYear'
+      )
+      .value =
+        currentSearchedRecord.year ||
+        '2025/2026';
+
+
+    const container =
+      document.getElementById(
+        'subjectRows'
+      );
+
+
+    container.innerHTML =
+      '';
+
+
+    if (
+      currentSearchedRecord.subjects &&
+      currentSearchedRecord.subjects.length
+    ) {
+
+      currentSearchedRecord.subjects
+        .forEach(
+          s =>
+            addSubjectRow(
+              s.title,
+              s.ca,
+              s.exam
+            )
+        );
+
+    } else {
+
       addSubjectRow();
+
+    }
+
+
+    document
+      .getElementById(
+        'formSectionTitle'
+      )
+      .innerText =
+        'Edit Student Examination Results (' +
+        currentSearchedRecord.serial +
+        ')';
+
+
+    document
+      .getElementById(
+        'submitResultsBtn'
+      )
+      .innerHTML =
+        '<span class="btn-text">Save Changes</span>';
+
+
+    document
+      .getElementById(
+        'cancelEditBtn'
+      )
+      .style.display =
+        'inline-block';
+
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
     });
 
-    function addSubjectRow(title = '', ca = '', exam = '') {
-      const container = document.getElementById('subjectRows');
-      const row = document.createElement('div');
-      row.className = 'subject-row';
-      row.innerHTML = `
-        <input type="text" class="sub-title" placeholder="Subject Title" value="${title}" required>
-        <input type="number" class="sub-ca" placeholder="Class score (30)" max="30" min="0" value="${ca}" required>
-        <input type="number" class="sub-exam" placeholder="Exam (70)" max="70" min="0" value="${exam}" required>
-        <button type="button" class="remove-btn" onclick="this.parentElement.remove()" title="Remove row">&times;</button>
-      `;
-      container.appendChild(row);
+  };
+
+
+/* ==========================================================================
+   RESET RESULTS
+   ========================================================================== */
+
+document
+  .getElementById(
+    'cancelEditBtn'
+  )
+  ?.addEventListener(
+    'click',
+    resetResultsForm
+  );
+
+
+function resetResultsForm() {
+
+  document
+    .getElementById(
+      'editSerial'
+    )
+    .value =
+      '';
+
+
+  document
+    .getElementById(
+      'uploadResultsForm'
+    )
+    .reset();
+
+
+  document
+    .getElementById(
+      'subjectRows'
+    )
+    .innerHTML =
+      '';
+
+
+  addSubjectRow();
+
+
+  document
+    .getElementById(
+      'formSectionTitle'
+    )
+    .innerText =
+      'Upload Student Examination Results';
+
+
+  document
+    .getElementById(
+      'submitResultsBtn'
+    )
+    .innerHTML =
+      '<span class="btn-text">Submit & Calculate Results</span>';
+
+
+  document
+    .getElementById(
+      'cancelEditBtn'
+    )
+    .style.display =
+      'none';
+
+
+  currentSearchedRecord =
+    null;
+
+}
+
+
+/* ==========================================================================
+   DELETE RESULT
+   ========================================================================== */
+
+window.deleteRecord =
+  async function(
+    serial,
+    className
+  ) {
+
+    if (
+      !confirm(
+        `Are you sure you want to permanently delete result record (${serial})?`
+      )
+    ) {
+      return;
     }
 
-    /* ==========================================================================
-       STUDENT RESULTS MANAGEMENT
-       ========================================================================== */
 
-    // Search Records Logic
-    document.getElementById('searchRecordBtn')?.addEventListener('click', async () => {
-      const query = document.getElementById('manageSearchInput').value.trim();
-      const className = document.getElementById('manageSearchClass').value;
-      const resContainer = document.getElementById('searchRecordResult');
+    const res =
+      await postData({
 
-      if(!query) {
-        alert('Please enter a Serial Number or Student Name to search.');
+        action:
+          'deleteResult',
+
+        serial:
+          serial,
+
+        className:
+          className
+
+      });
+
+
+    if (
+      res.status ===
+      'success'
+    ) {
+
+      alert(
+        'Record deleted successfully!'
+      );
+
+
+      document
+        .getElementById(
+          'searchRecordResult'
+        )
+        .innerHTML =
+          '';
+
+
+      resetResultsForm();
+
+    } else {
+
+      alert(
+        'Delete failed: ' +
+        res.message
+      );
+
+    }
+
+  };
+
+
+/* ==========================================================================
+   SAVE / EDIT RESULTS
+   ========================================================================== */
+
+document
+  .getElementById(
+    'uploadResultsForm'
+  )
+  ?.addEventListener(
+    'submit',
+    async (e) => {
+
+      e.preventDefault();
+
+
+      const submitBtn =
+        document.getElementById(
+          'submitResultsBtn'
+        );
+
+
+      const originalText =
+        document
+          .getElementById(
+            'editSerial'
+          )
+          .value
+          ? 'Save Changes'
+          : 'Submit & Calculate Results';
+
+
+      setAdminLoading(
+        submitBtn,
+        true,
+        'Publishing...'
+      );
+
+
+      const editSerial =
+        document
+          .getElementById(
+            'editSerial'
+          )
+          .value;
+
+
+      const serial =
+        document
+          .getElementById(
+            'adminSerial'
+          )
+          .value
+          .trim();
+
+
+      if (!serial) {
+
+        alert(
+          'Please enter the student admission number.'
+        );
+
+
+        setAdminLoading(
+          submitBtn,
+          false,
+          originalText
+        );
+
+        return;
+
+      }
+
+
+      const subjects = [];
+
+
+      document
+        .querySelectorAll(
+          '.subject-row'
+        )
+        .forEach(
+          row => {
+
+            subjects.push({
+
+              title:
+                row
+                  .querySelector(
+                    '.sub-title'
+                  )
+                  .value,
+
+              ca:
+                row
+                  .querySelector(
+                    '.sub-ca'
+                  )
+                  .value,
+
+              exam:
+                row
+                  .querySelector(
+                    '.sub-exam'
+                  )
+                  .value
+
+            });
+
+          }
+        );
+
+
+      const actionType =
+        editSerial
+          ? 'editResult'
+          : 'uploadResults';
+
+
+      const payload = {
+
+        action:
+          actionType,
+
+        serial:
+          serial,
+
+        studentName:
+          document
+            .getElementById(
+              'adminName'
+            )
+            .value,
+
+        dob:
+          document
+            .getElementById(
+              'adminDob'
+            )
+            .value,
+
+        className:
+          document
+            .getElementById(
+              'adminClass'
+            )
+            .value,
+
+        academicYear:
+          document
+            .getElementById(
+              'adminYear'
+            )
+            .value,
+
+        subjects:
+          subjects
+
+      };
+
+
+      const res =
+        await postData(
+          payload
+        );
+
+
+      setAdminLoading(
+        submitBtn,
+        false,
+        editSerial
+          ? 'Save Changes'
+          : 'Submit & Calculate Results'
+      );
+
+
+      if (
+        res.status ===
+        'success'
+      ) {
+
+        alert(
+
+          `Results ${
+            editSerial
+              ? 'updated'
+              : 'published'
+          } successfully!\n\nAdmission Number:\n${res.serial}`
+
+        );
+
+
+        resetResultsForm();
+
+
+        document
+          .getElementById(
+            'searchRecordResult'
+          )
+          .innerHTML =
+            '';
+
+      } else {
+
+        alert(
+          'Error: ' +
+          res.message
+        );
+
+      }
+
+    }
+  );
+
+
+/* ==========================================================================
+   STAFF
+   ========================================================================== */
+
+async function fetchStaffList() {
+
+  const container =
+    document.getElementById(
+      'staffListResult'
+    );
+
+
+  const refreshBtn =
+    document.getElementById(
+      'refreshStaffBtn'
+    );
+
+
+  container.innerHTML =
+    '<p style="color:#64748b;">Loading staff entries...</p>';
+
+
+  setAdminLoading(
+    refreshBtn,
+    true,
+    'Loading...'
+  );
+
+
+  const res =
+    await postData({
+      action:
+        'getStaff'
+    });
+
+
+  setAdminLoading(
+    refreshBtn,
+    false,
+    'Refresh List'
+  );
+
+
+  if (
+    res.status ===
+      'success' &&
+    Array.isArray(res.data)
+  ) {
+
+    loadedStaffData =
+      res.data;
+
+
+    if (
+      loadedStaffData.length ===
+      0
+    ) {
+
+      container.innerHTML =
+        '<p style="color:#64748b;">No staff entries recorded yet.</p>';
+
+      return;
+
+    }
+
+
+    container.innerHTML =
+      loadedStaffData
+        .map(
+          item => {
+
+            const name =
+              item.Name ||
+              'Unnamed';
+
+            const email =
+              item.Email ||
+              'N/A';
+
+            const bio =
+              item.Bio ||
+              'No bio provided';
+
+            const id =
+              item.ID ||
+              email;
+
+
+            return `
+
+              <div
+                class="manage-item-card"
+              >
+
+                <div
+                  class="manage-item-info"
+                >
+
+                  <p>
+
+                    <strong>
+                      ${escapeHTML(name)}
+                    </strong>
+
+                    |
+
+                    ${escapeHTML(email)}
+
+                  </p>
+
+                  <p
+                    style="
+                      margin:0;
+                      font-size:0.875rem;
+                      color:var(--admin-text-muted);
+                    "
+                  >
+                    ${escapeHTML(bio)}
+                  </p>
+
+                </div>
+
+
+                <div
+                  style="
+                    display:flex;
+                    gap:0.5rem;
+                  "
+                >
+
+                  <button
+                    type="button"
+                    onclick="populateStaffEdit(
+                      '${escapeAttribute(id)}'
+                    )"
+                    class="btn btn-sm"
+                  >
+                    Edit
+                  </button>
+
+
+                  <button
+                    type="button"
+                    onclick="deleteStaff(
+                      '${escapeAttribute(id)}'
+                    )"
+                    class="remove-btn"
+                  >
+                    Delete
+                  </button>
+
+                </div>
+
+              </div>
+
+            `;
+
+          }
+        )
+        .join('');
+
+  } else {
+
+    container.innerHTML =
+      `<p style="color:#ef4444;">
+        ${escapeHTML(
+          res.message ||
+          'Failed to load staff.'
+        )}
+      </p>`;
+
+  }
+
+}
+
+
+/* STAFF FORM */
+
+document
+  .getElementById(
+    'addStaffForm'
+  )
+  ?.addEventListener(
+    'submit',
+    async (e) => {
+
+      e.preventDefault();
+
+
+      const submitBtn =
+        document.getElementById(
+          'submitStaffBtn'
+        );
+
+
+      const editId =
+        document
+          .getElementById(
+            'editStaffId'
+          )
+          .value;
+
+
+      setAdminLoading(
+        submitBtn,
+        true,
+        editId
+          ? 'Saving Changes...'
+          : 'Saving...'
+      );
+
+
+      const payload = {
+
+        action:
+          editId
+            ? 'editStaff'
+            : 'addStaff',
+
+        id:
+          editId,
+
+        name:
+          document
+            .getElementById(
+              'stfName'
+            )
+            .value,
+
+        email:
+          document
+            .getElementById(
+              'stfEmail'
+            )
+            .value,
+
+        photoUrl:
+          document
+            .getElementById(
+              'stfPhoto'
+            )
+            .value,
+
+        bio:
+          document
+            .getElementById(
+              'stfBio'
+            )
+            .value
+
+      };
+
+
+      const res =
+        await postData(
+          payload
+        );
+
+
+      setAdminLoading(
+        submitBtn,
+        false,
+        editId
+          ? 'Save Changes'
+          : 'Save Staff Member'
+      );
+
+
+      if (
+        res.status ===
+        'success'
+      ) {
+
+        alert(
+          `Staff Member ${
+            editId
+              ? 'Updated'
+              : 'Saved'
+          }!`
+        );
+
+
+        resetStaffForm();
+
+        fetchStaffList();
+
+      } else {
+
+        alert(
+          'Error: ' +
+          res.message
+        );
+
+      }
+
+    }
+  );
+
+
+window.populateStaffEdit =
+  function(id) {
+
+    const item =
+      loadedStaffData.find(
+        s =>
+          (
+            s.ID ||
+            s.id
+          ) == id ||
+          (
+            s.Email ||
+            s.email
+          ) == id
+      );
+
+
+    if (!item) return;
+
+
+    document
+      .getElementById(
+        'editStaffId'
+      )
+      .value =
+        item.ID ||
+        item.Email;
+
+
+    document
+      .getElementById(
+        'stfName'
+      )
+      .value =
+        item.Name ||
+        '';
+
+
+    document
+      .getElementById(
+        'stfEmail'
+      )
+      .value =
+        item.Email ||
+        '';
+
+
+    document
+      .getElementById(
+        'stfPhoto'
+      )
+      .value =
+        item.PhotoURL ||
+        '';
+
+
+    document
+      .getElementById(
+        'stfBio'
+      )
+      .value =
+        item.Bio ||
+        '';
+
+
+    document
+      .getElementById(
+        'staffFormTitle'
+      )
+      .innerText =
+        'Edit Staff Member';
+
+
+    document
+      .getElementById(
+        'submitStaffBtn'
+      )
+      .innerText =
+        'Save Changes';
+
+
+    document
+      .getElementById(
+        'cancelStaffEditBtn'
+      )
+      .style.display =
+        'inline-block';
+
+
+    window.scrollTo({
+      top:0,
+      behavior:'smooth'
+    });
+
+  };
+
+
+document
+  .getElementById(
+    'cancelStaffEditBtn'
+  )
+  ?.addEventListener(
+    'click',
+    resetStaffForm
+  );
+
+
+function resetStaffForm() {
+
+  document
+    .getElementById(
+      'editStaffId'
+    )
+    .value =
+      '';
+
+
+  document
+    .getElementById(
+      'addStaffForm'
+    )
+    .reset();
+
+
+  document
+    .getElementById(
+      'staffFormTitle'
+    )
+    .innerText =
+      'Add Staff Member';
+
+
+  document
+    .getElementById(
+      'submitStaffBtn'
+    )
+    .innerText =
+      'Save Staff Member';
+
+
+  document
+    .getElementById(
+      'cancelStaffEditBtn'
+    )
+    .style.display =
+      'none';
+
+}
+
+
+window.deleteStaff =
+  async function(id) {
+
+    if (
+      !confirm(
+        'Are you sure you want to delete this staff member?'
+      )
+    ) {
+      return;
+    }
+
+
+    const res =
+      await postData({
+
+        action:
+          'deleteStaff',
+
+        id:
+          id
+
+      });
+
+
+    if (
+      res.status ===
+      'success'
+    ) {
+
+      alert(
+        'Staff deleted successfully!'
+      );
+
+
+      fetchStaffList();
+
+    } else {
+
+      alert(
+        'Delete failed: ' +
+        res.message
+      );
+
+    }
+
+  };
+
+
+/* ==========================================================================
+   NEWS
+   ========================================================================== */
+
+async function fetchNewsList() {
+
+  const container =
+    document.getElementById(
+      'newsListResult'
+    );
+
+
+  const refreshBtn =
+    document.getElementById(
+      'refreshNewsBtn'
+    );
+
+
+  container.innerHTML =
+    '<p style="color:#64748b;">Loading published announcements...</p>';
+
+
+  setAdminLoading(
+    refreshBtn,
+    true,
+    'Loading...'
+  );
+
+
+  const res =
+    await postData({
+      action:
+        'getNews'
+    });
+
+
+  setAdminLoading(
+    refreshBtn,
+    false,
+    'Refresh List'
+  );
+
+
+  if (
+    res.status ===
+      'success' &&
+    Array.isArray(res.data)
+  ) {
+
+    loadedNewsData =
+      res.data;
+
+
+    if (
+      loadedNewsData.length ===
+      0
+    ) {
+
+      container.innerHTML =
+        '<p style="color:#64748b;">No announcements published yet.</p>';
+
+      return;
+
+    }
+
+
+    container.innerHTML =
+      loadedNewsData
+        .map(
+          item => {
+
+            const title =
+              item.Title ||
+              'Untitled';
+
+            const content =
+              item.Content ||
+              '';
+
+            const id =
+              item.ID ||
+              title;
+
+
+            return `
+
+              <div
+                class="manage-item-card"
+              >
+
+                <div
+                  class="manage-item-info"
+                >
+
+                  <p>
+
+                    <strong>
+                      ${escapeHTML(title)}
+                    </strong>
+
+                  </p>
+
+                  <p
+                    style="
+                      font-size:0.875rem;
+                      color:var(--admin-text-muted);
+                    "
+                  >
+                    ${escapeHTML(
+                      content.substring(
+                        0,
+                        110
+                      )
+                    )}
+                    ${content.length > 110
+                      ? '...'
+                      : ''}
+                  </p>
+
+                </div>
+
+
+                <div
+                  style="
+                    display:flex;
+                    gap:0.5rem;
+                  "
+                >
+
+                  <button
+                    type="button"
+                    onclick="populateNewsEdit(
+                      '${escapeAttribute(id)}'
+                    )"
+                    class="btn btn-sm"
+                  >
+                    Edit
+                  </button>
+
+
+                  <button
+                    type="button"
+                    onclick="deleteNews(
+                      '${escapeAttribute(id)}'
+                    )"
+                    class="remove-btn"
+                  >
+                    Delete
+                  </button>
+
+                </div>
+
+              </div>
+
+            `;
+
+          }
+        )
+        .join('');
+
+  } else {
+
+    container.innerHTML =
+      `<p style="color:#ef4444;">
+        ${escapeHTML(
+          res.message ||
+          'Failed to load news.'
+        )}
+      </p>`;
+
+  }
+
+}
+
+
+/* NEWS FORM */
+
+document
+  .getElementById(
+    'addNewsForm'
+  )
+  ?.addEventListener(
+    'submit',
+    async (e) => {
+
+      e.preventDefault();
+
+
+      const submitBtn =
+        document.getElementById(
+          'submitNewsBtn'
+        );
+
+
+      const editId =
+        document
+          .getElementById(
+            'editNewsId'
+          )
+          .value;
+
+
+      setAdminLoading(
+        submitBtn,
+        true,
+        editId
+          ? 'Saving Changes...'
+          : 'Publishing...'
+      );
+
+
+      const payload = {
+
+        action:
+          editId
+            ? 'editNews'
+            : 'postNews',
+
+        id:
+          editId,
+
+        title:
+          document
+            .getElementById(
+              'newsTitle'
+            )
+            .value,
+
+        imageUrl:
+          document
+            .getElementById(
+              'newsImg'
+            )
+            .value,
+
+        content:
+          document
+            .getElementById(
+              'newsContent'
+            )
+            .value
+
+      };
+
+
+      const res =
+        await postData(
+          payload
+        );
+
+
+      setAdminLoading(
+        submitBtn,
+        false,
+        editId
+          ? 'Save Changes'
+          : 'Publish Announcement'
+      );
+
+
+      if (
+        res.status ===
+        'success'
+      ) {
+
+        alert(
+          `Announcement ${
+            editId
+              ? 'Updated'
+              : 'Published'
+          }!`
+        );
+
+
+        resetNewsForm();
+
+        fetchNewsList();
+
+      } else {
+
+        alert(
+          'Error: ' +
+          res.message
+        );
+
+      }
+
+    }
+  );
+
+
+window.populateNewsEdit =
+  function(id) {
+
+    const item =
+      loadedNewsData.find(
+        n =>
+          (
+            n.ID ||
+            n.id
+          ) == id ||
+          (
+            n.Title ||
+            n.title
+          ) == id
+      );
+
+
+    if (!item) return;
+
+
+    document
+      .getElementById(
+        'editNewsId'
+      )
+      .value =
+        item.ID ||
+        item.Title;
+
+
+    document
+      .getElementById(
+        'newsTitle'
+      )
+      .value =
+        item.Title ||
+        '';
+
+
+    document
+      .getElementById(
+        'newsImg'
+      )
+      .value =
+        item.ImageURL ||
+        '';
+
+
+    document
+      .getElementById(
+        'newsContent'
+      )
+      .value =
+        item.Content ||
+        '';
+
+
+    document
+      .getElementById(
+        'newsFormTitle'
+      )
+      .innerText =
+        'Edit Announcement / News';
+
+
+    document
+      .getElementById(
+        'submitNewsBtn'
+      )
+      .innerText =
+        'Save Changes';
+
+
+    document
+      .getElementById(
+        'cancelNewsEditBtn'
+      )
+      .style.display =
+        'inline-block';
+
+
+    window.scrollTo({
+      top:0,
+      behavior:'smooth'
+    });
+
+  };
+
+
+document
+  .getElementById(
+    'cancelNewsEditBtn'
+  )
+  ?.addEventListener(
+    'click',
+    resetNewsForm
+  );
+
+
+function resetNewsForm() {
+
+  document
+    .getElementById(
+      'editNewsId'
+    )
+    .value =
+      '';
+
+
+  document
+    .getElementById(
+      'addNewsForm'
+    )
+    .reset();
+
+
+  document
+    .getElementById(
+      'newsFormTitle'
+    )
+    .innerText =
+      'Publish Announcement / News';
+
+
+  document
+    .getElementById(
+      'submitNewsBtn'
+    )
+    .innerText =
+      'Publish Announcement';
+
+
+  document
+    .getElementById(
+      'cancelNewsEditBtn'
+    )
+    .style.display =
+      'none';
+
+}
+
+
+window.deleteNews =
+  async function(id) {
+
+    if (
+      !confirm(
+        'Are you sure you want to delete this announcement?'
+      )
+    ) {
+      return;
+    }
+
+
+    const res =
+      await postData({
+
+        action:
+          'deleteNews',
+
+        id:
+          id
+
+      });
+
+
+    if (
+      res.status ===
+      'success'
+    ) {
+
+      alert(
+        'Announcement deleted successfully!'
+      );
+
+
+      fetchNewsList();
+
+    } else {
+
+      alert(
+        'Delete failed: ' +
+        res.message
+      );
+
+    }
+
+  };
+
+
+/* ==========================================================================
+   SMS ADMIN INITIALIZATION
+   ========================================================================== */
+
+async function initializeSMSAdmin() {
+
+  /*
+   * These three independent requests now run
+   * at the same time instead of waiting for each
+   * other.
+   */
+
+  await Promise.all([
+    loadHubtelSettings(),
+    loadSMSSubscribers(),
+    loadSMSLogs()
+  ]);
+
+
+  updateBulkPreview();
+
+}
+
+
+/* ==========================================================================
+   HUBTEL SETTINGS
+   ========================================================================== */
+
+async function loadHubtelSettings() {
+
+  const res =
+    await postData({
+
+      action:
+        'getHubtelSettings'
+
+    });
+
+
+  if (
+    res.status !==
+    'success'
+  ) {
+    return;
+  }
+
+
+  const data =
+    res.data || {};
+
+
+  document
+    .getElementById(
+      'hubtelClientId'
+    )
+    .value =
+      data.clientId || '';
+
+
+  document
+    .getElementById(
+      'hubtelClientSecret'
+    )
+    .value =
+      data.clientSecret || '';
+
+
+  document
+    .getElementById(
+      'hubtelSenderId'
+    )
+    .value =
+      data.senderId || '';
+
+
+  document
+    .getElementById(
+      'hubtelEndpoint'
+    )
+    .value =
+      data.apiEndpoint ||
+      'https://smsc.hubtel.com/v1/messages/send';
+
+
+  document
+    .getElementById(
+      'hubtelOrganization'
+    )
+    .value =
+      data.organization || '';
+
+
+  document
+    .getElementById(
+      'bulkSenderPreview'
+    )
+    .value =
+      data.senderId ||
+      'Not configured';
+
+}
+
+
+document
+  .getElementById(
+    'hubtelSettingsForm'
+  )
+  ?.addEventListener(
+    'submit',
+    async (e) => {
+
+      e.preventDefault();
+
+
+      const button =
+        document.getElementById(
+          'saveHubtelBtn'
+        );
+
+
+      setAdminLoading(
+        button,
+        true,
+        'Saving...'
+      );
+
+
+      const res =
+        await postData({
+
+          action:
+            'saveHubtelSettings',
+
+          clientId:
+            document
+              .getElementById(
+                'hubtelClientId'
+              )
+              .value
+              .trim(),
+
+          clientSecret:
+            document
+              .getElementById(
+                'hubtelClientSecret'
+              )
+              .value
+              .trim(),
+
+          senderId:
+            document
+              .getElementById(
+                'hubtelSenderId'
+              )
+              .value
+              .trim(),
+
+          apiEndpoint:
+            document
+              .getElementById(
+                'hubtelEndpoint'
+              )
+              .value
+              .trim(),
+
+          organization:
+            document
+              .getElementById(
+                'hubtelOrganization'
+              )
+              .value
+              .trim()
+
+        });
+
+
+      setAdminLoading(
+        button,
+        false,
+        'Save Hubtel Settings'
+      );
+
+
+      if (
+        res.status ===
+        'success'
+      ) {
+
+        document
+          .getElementById(
+            'bulkSenderPreview'
+          )
+          .value =
+            document
+              .getElementById(
+                'hubtelSenderId'
+              )
+              .value
+              .trim();
+
+
+        alert(
+          'Hubtel settings saved successfully.'
+        );
+
+      } else {
+
+        alert(
+          res.message ||
+          'Unable to save settings.'
+        );
+
+      }
+
+    }
+  );
+
+
+/* ==========================================================================
+   TEST HUBTEL
+   ========================================================================== */
+
+document
+  .getElementById(
+    'testHubtelBtn'
+  )
+  ?.addEventListener(
+    'click',
+    async () => {
+
+      const btn =
+        document.getElementById(
+          'testHubtelBtn'
+        );
+
+
+      setAdminLoading(
+        btn,
+        true,
+        'Testing...'
+      );
+
+
+      const res =
+        await postData({
+
+          action:
+            'testHubtel'
+
+        });
+
+
+      setAdminLoading(
+        btn,
+        false,
+        'Test Configuration'
+      );
+
+
+      alert(
+        res.message ||
+        'Hubtel test completed.'
+      );
+
+    }
+  );
+
+
+/* ==========================================================================
+   BULK SMS
+   ========================================================================== */
+
+document
+  .getElementById(
+    'bulkSMSMessage'
+  )
+  ?.addEventListener(
+    'input',
+    updateBulkPreview
+  );
+
+
+document
+  .getElementById(
+    'bulkAudience'
+  )
+  ?.addEventListener(
+    'change',
+    updateBulkPreview
+  );
+
+
+function updateBulkPreview() {
+
+  const message =
+    document
+      .getElementById(
+        'bulkSMSMessage'
+      )
+      ?.value ||
+      'Dear {{name}}, your school update is ready.';
+
+
+  const audience =
+    document
+      .getElementById(
+        'bulkAudience'
+      )
+      ?.value ||
+      'All';
+
+
+  const example =
+    loadedSubscribers.find(
+      s => {
+
+        const role =
+          String(
+            s.Role ||
+            ''
+          )
+            .trim();
+
+
+        return (
+          audience ===
+            'All' ||
+          role ===
+            audience
+        );
+
+      }
+    ) ||
+    loadedSubscribers[0] ||
+    {
+
+      Name:
+        'Student Name',
+
+      Role:
+        'Student',
+
+      Phone:
+        '233241234567'
+
+    };
+
+
+  const preview =
+    message
+      .replace(
+        /\{\{\s*name\s*\}\}/gi,
+        example.Name ||
+        'Student Name'
+      )
+      .replace(
+        /\{\{\s*role\s*\}\}/gi,
+        example.Role ||
+        'Student'
+      )
+      .replace(
+        /\{\{\s*phone\s*\}\}/gi,
+        example.Phone ||
+        '233241234567'
+      );
+
+
+  const previewBox =
+    document.getElementById(
+      'bulkSMSPreview'
+    );
+
+
+  if (previewBox) {
+
+    previewBox.innerHTML =
+
+      '<strong>Preview:</strong><br>' +
+
+      escapeHTML(
+        preview
+      );
+
+  }
+
+}
+
+
+document
+  .getElementById(
+    'bulkSMSForm'
+  )
+  ?.addEventListener(
+    'submit',
+    async (e) => {
+
+      e.preventDefault();
+
+
+      const message =
+        document
+          .getElementById(
+            'bulkSMSMessage'
+          )
+          .value
+          .trim();
+
+
+      if (!message) {
+
+        alert(
+          'Please enter the SMS message.'
+        );
+
+        return;
+
+      }
+
+
+      const audience =
+        document
+          .getElementById(
+            'bulkAudience'
+          )
+          .value;
+
+
+      let confirmText =
+        'Send this SMS to ';
+
+
+      if (
+        audience ===
+        'Student'
+      ) {
+
+        confirmText +=
+          'all active students?';
+
+      } else if (
+        audience ===
+        'Parent'
+      ) {
+
+        confirmText +=
+          'all active parents/guardians?';
+
+      } else if (
+        audience ===
+        'General'
+      ) {
+
+        confirmText +=
+          'all active general subscribers?';
+
+      } else {
+
+        confirmText +=
+          'all active subscribers?';
+
+      }
+
+
+      if (
+        !confirm(
+          confirmText
+        )
+      ) {
         return;
       }
 
-      resContainer.innerHTML = '<p style="color: var(--admin-text-muted); margin-top: 1rem;">Searching database...</p>';
 
-      const res = await postData({
-        action: 'checkResult',
-        serial: query,
-        name: query,
-        className: className
+      const button =
+        document.getElementById(
+          'sendBulkSMSBtn'
+        );
+
+
+      setAdminLoading(
+        button,
+        true,
+        'Sending SMS...'
+      );
+
+
+      const res =
+        await postData({
+
+          action:
+            'sendBulkSMS',
+
+          audience:
+            audience,
+
+          message:
+            message,
+
+          sentBy:
+            'Admin'
+
+        });
+
+
+      setAdminLoading(
+        button,
+        false,
+        'Send Bulk SMS'
+      );
+
+
+      if (
+        res.status ===
+        'success'
+      ) {
+
+        alert(
+
+          'Bulk SMS processing completed.\n\n' +
+
+          'Total recipients: ' +
+          res.total +
+
+          '\nSubmitted successfully: ' +
+          res.successCount +
+
+          '\nFailed: ' +
+          res.failureCount
+
+        );
+
+
+        /*
+         * Refresh both lists in parallel.
+         */
+
+        await Promise.all([
+          loadSMSSubscribers(),
+          loadSMSLogs()
+        ]);
+
+      } else {
+
+        alert(
+          res.message ||
+          'Bulk SMS failed.'
+        );
+
+      }
+
+    }
+  );
+
+
+/* ==========================================================================
+   INDIVIDUAL SMS
+   ========================================================================== */
+
+document
+  .getElementById(
+    'individualSMSForm'
+  )
+  ?.addEventListener(
+    'submit',
+    async (e) => {
+
+      e.preventDefault();
+
+
+      const button =
+        document.getElementById(
+          'sendIndividualSMSBtn'
+        );
+
+
+      setAdminLoading(
+        button,
+        true,
+        'Sending...'
+      );
+
+
+      const res =
+        await postData({
+
+          action:
+            'sendIndividualSMS',
+
+          name:
+            document
+              .getElementById(
+                'individualName'
+              )
+              .value
+              .trim(),
+
+          role:
+            document
+              .getElementById(
+                'individualRole'
+              )
+              .value,
+
+          phone:
+            document
+              .getElementById(
+                'individualPhone'
+              )
+              .value
+              .trim(),
+
+          message:
+            document
+              .getElementById(
+                'individualSMSMessage'
+              )
+              .value
+              .trim(),
+
+          sentBy:
+            'Admin'
+
+        });
+
+
+      setAdminLoading(
+        button,
+        false,
+        'Send Individual SMS'
+      );
+
+
+      if (
+        res.status ===
+        'success'
+      ) {
+
+        alert(
+          'SMS submitted successfully.'
+        );
+
+
+        document
+          .getElementById(
+            'individualSMSForm'
+          )
+          .reset();
+
+
+        loadSMSLogs();
+
+      } else {
+
+        alert(
+          res.message ||
+          'Unable to send SMS.'
+        );
+
+      }
+
+    }
+  );
+
+
+/* ==========================================================================
+   SMS SUBSCRIBERS
+   ========================================================================== */
+
+document
+  .getElementById(
+    'refreshSubscribersBtn'
+  )
+  ?.addEventListener(
+    'click',
+    loadSMSSubscribers
+  );
+
+
+async function loadSMSSubscribers() {
+
+  const container =
+    document.getElementById(
+      'smsSubscribersTable'
+    );
+
+
+  const button =
+    document.getElementById(
+      'refreshSubscribersBtn'
+    );
+
+
+  container.innerHTML =
+    '<p style="color:#64748b;">Loading subscribers...</p>';
+
+
+  setAdminLoading(
+    button,
+    true,
+    'Loading...'
+  );
+
+
+  const res =
+    await postData({
+
+      action:
+        'getSMSSubscribers'
+
+    });
+
+
+  setAdminLoading(
+    button,
+    false,
+    'Refresh Subscribers'
+  );
+
+
+  if (
+    res.status !==
+    'success'
+  ) {
+
+    container.innerHTML =
+      '<p style="color:#dc2626;">' +
+      escapeHTML(
+        res.message ||
+        'Unable to load subscribers.'
+      ) +
+      '</p>';
+
+    return;
+
+  }
+
+
+  loadedSubscribers =
+    res.data || [];
+
+
+  updateSMSStats();
+
+
+  if (
+    loadedSubscribers.length ===
+    0
+  ) {
+
+    container.innerHTML =
+      '<p style="color:#64748b;">No SMS subscribers yet.</p>';
+
+    updateBulkPreview();
+
+    return;
+
+  }
+
+
+  container.innerHTML = `
+
+    <table
+      class="subscriber-table"
+    >
+
+      <thead>
+
+        <tr>
+
+          <th>
+            Name
+          </th>
+
+          <th>
+            Role
+          </th>
+
+          <th>
+            Phone
+          </th>
+
+          <th>
+            Status
+          </th>
+
+          <th>
+            Date Joined
+          </th>
+
+          <th>
+            Action
+          </th>
+
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+        ${loadedSubscribers
+          .map(
+            item => {
+
+              const role =
+                item.Role ||
+                'General';
+
+
+              let badge =
+                'badge-general';
+
+
+              if (
+                role ===
+                'Student'
+              ) {
+
+                badge =
+                  'badge-student';
+
+              } else if (
+                role ===
+                'Parent'
+              ) {
+
+                badge =
+                  'badge-parent';
+
+              }
+
+
+              return `
+
+                <tr>
+
+                  <td>
+                    ${escapeHTML(
+                      item.Name ||
+                      ''
+                    )}
+                  </td>
+
+                  <td>
+
+                    <span
+                      class="
+                        badge
+                        ${badge}
+                      "
+                    >
+                      ${escapeHTML(
+                        role
+                      )}
+                    </span>
+
+                  </td>
+
+                  <td>
+                    ${escapeHTML(
+                      item.Phone ||
+                      ''
+                    )}
+                  </td>
+
+                  <td>
+
+                    <span
+                      class="
+                        badge
+                        badge-active
+                      "
+                    >
+                      ${escapeHTML(
+                        item.Status ||
+                        'Active'
+                      )}
+                    </span>
+
+                  </td>
+
+                  <td>
+                    ${escapeHTML(
+                      item['Date Joined'] ||
+                      ''
+                    )}
+                  </td>
+
+                  <td>
+
+                    <button
+                      class="remove-btn"
+                      type="button"
+                      onclick="removeSMSSubscriber(
+                        '${escapeAttribute(
+                          item.ID
+                        )}'
+                      )"
+                    >
+                      Remove
+                    </button>
+
+                  </td>
+
+                </tr>
+
+              `;
+
+            }
+          )
+          .join('')}
+
+      </tbody>
+
+    </table>
+
+  `;
+
+
+  updateBulkPreview();
+
+}
+
+
+function updateSMSStats() {
+
+  const total =
+    loadedSubscribers.length;
+
+
+  const students =
+    loadedSubscribers.filter(
+      s =>
+        String(
+          s.Role ||
+          ''
+        ).toLowerCase() ===
+        'student'
+    ).length;
+
+
+  const parents =
+    loadedSubscribers.filter(
+      s =>
+        String(
+          s.Role ||
+          ''
+        ).toLowerCase() ===
+        'parent'
+    ).length;
+
+
+  const general =
+    loadedSubscribers.filter(
+      s =>
+        String(
+          s.Role ||
+          ''
+        ).toLowerCase() ===
+        'general'
+    ).length;
+
+
+  document
+    .getElementById(
+      'smsTotalSubscribers'
+    )
+    .textContent =
+      total;
+
+
+  document
+    .getElementById(
+      'smsStudents'
+    )
+    .textContent =
+      students;
+
+
+  document
+    .getElementById(
+      'smsParents'
+    )
+    .textContent =
+      parents;
+
+
+  document
+    .getElementById(
+      'smsGeneral'
+    )
+    .textContent =
+      general;
+
+}
+
+
+window.removeSMSSubscriber =
+  async function(id) {
+
+    if (
+      !confirm(
+        'Remove this subscriber from SMS updates?'
+      )
+    ) {
+      return;
+    }
+
+
+    const res =
+      await postData({
+
+        action:
+          'deleteSMSSubscriber',
+
+        id:
+          id
+
       });
 
-      if(res.status === 'success') {
-        currentSearchedRecord = res.result;
-        resContainer.innerHTML = `
-          <div class="manage-item-card" style="border-color: var(--primary-orange); margin-top: 1.25rem;">
-            <div class="manage-item-info">
-              <p style="margin: 0;"><strong>Student:</strong> ${res.result.name} | <strong>Serial:</strong> ${res.result.serial}</p>
-              <p style="margin: 0;"><strong>Class:</strong> ${res.result.className} | <strong>Year:</strong> ${res.result.year || '2025/2026'}</p>
-              <p style="margin: 0;"><strong>Total Score:</strong> ${res.result.totalScore} | <strong>Rank:</strong> ${res.result.position}</p>
-            </div>
-            <div style="display: flex; gap: 0.5rem;">
-              <button type="button" onclick="populateEditForm()" class="btn btn-sm">Edit Scores</button>
-              <button type="button" onclick="deleteRecord('${res.result.serial}', '${res.result.className}')" class="remove-btn" style="width: auto; height: auto; font-size: 0.85rem; padding: 0.5rem 1rem;">Delete Record</button>
-            </div>
-          </div>
+
+    if (
+      res.status ===
+      'success'
+    ) {
+
+      alert(
+        'Subscriber removed.'
+      );
+
+
+      loadSMSSubscribers();
+
+    } else {
+
+      alert(
+        res.message ||
+        'Unable to remove subscriber.'
+      );
+
+    }
+
+  };
+
+
+/* ==========================================================================
+   SMS LOGS
+   ========================================================================== */
+
+document
+  .getElementById(
+    'refreshSMSLogsBtn'
+  )
+  ?.addEventListener(
+    'click',
+    loadSMSLogs
+  );
+
+
+async function loadSMSLogs() {
+
+  const container =
+    document.getElementById(
+      'smsLogsTable'
+    );
+
+
+  const button =
+    document.getElementById(
+      'refreshSMSLogsBtn'
+    );
+
+
+  container.innerHTML =
+    '<p style="color:#64748b;">Loading SMS logs...</p>';
+
+
+  setAdminLoading(
+    button,
+    true,
+    'Loading...'
+  );
+
+
+  const res =
+    await postData({
+
+      action:
+        'getSMSLogs'
+
+    });
+
+
+  setAdminLoading(
+    button,
+    false,
+    'Refresh Logs'
+  );
+
+
+  if (
+    res.status !==
+    'success'
+  ) {
+
+    container.innerHTML =
+      '<p style="color:#dc2626;">Unable to load SMS logs.</p>';
+
+    return;
+
+  }
+
+
+  const logs =
+    res.data || [];
+
+
+  if (
+    logs.length ===
+    0
+  ) {
+
+    container.innerHTML =
+      '<p style="color:#64748b;">No SMS activity yet.</p>';
+
+    return;
+
+  }
+
+
+  container.innerHTML = `
+
+    <table
+      class="subscriber-table"
+    >
+
+      <thead>
+
+        <tr>
+
+          <th>
+            Date
+          </th>
+
+          <th>
+            Type
+          </th>
+
+          <th>
+            Recipient
+          </th>
+
+          <th>
+            Name
+          </th>
+
+          <th>
+            Role
+          </th>
+
+          <th>
+            Status
+          </th>
+
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+        ${logs
+          .map(
+            log => `
+
+              <tr>
+
+                <td>
+                  ${escapeHTML(
+                    log.Date ||
+                    ''
+                  )}
+                </td>
+
+                <td>
+                  ${escapeHTML(
+                    log.Type ||
+                    ''
+                  )}
+                </td>
+
+                <td>
+                  ${escapeHTML(
+                    log.Recipient ||
+                    ''
+                  )}
+                </td>
+
+                <td>
+                  ${escapeHTML(
+                    log['Recipient Name'] ||
+                    ''
+                  )}
+                </td>
+
+                <td>
+                  ${escapeHTML(
+                    log.Role ||
+                    ''
+                  )}
+                </td>
+
+                <td>
+
+                  <span
+                    class="
+                      ${
+                        (
+                          log.Status ||
+                          ''
+                        )
+                          .toLowerCase()
+                          .includes(
+                            'failed'
+                          )
+                          ? 'sms-status-failed'
+                          : 'sms-status-success'
+                      }
+                    "
+                  >
+                    ${escapeHTML(
+                      log.Status ||
+                      ''
+                    )}
+                  </span>
+
+                </td>
+
+              </tr>
+
+            `
+          )
+          .join('')}
+
+      </tbody>
+
+    </table>
+
+  `;
+
+}
+
+
+/* ==========================================================================
+   FEEDBACK
+   ========================================================================== */
+
+document
+  .getElementById(
+    'loadComplaintsBtn'
+  )
+  ?.addEventListener(
+    'click',
+    loadComplaints
+  );
+
+
+async function loadComplaints() {
+
+  const btn =
+    document.getElementById(
+      'loadComplaintsBtn'
+    );
+
+
+  const container =
+    document.getElementById(
+      'complaintsList'
+    );
+
+
+  setAdminLoading(
+    btn,
+    true,
+    'Loading...'
+  );
+
+
+  const res =
+    await postData({
+
+      action:
+        'getComplaints'
+
+    });
+
+
+  setAdminLoading(
+    btn,
+    false,
+    'Refresh Feedback List'
+  );
+
+
+  container.innerHTML =
+    '';
+
+
+  if (
+    res.data &&
+    res.data.length > 0
+  ) {
+
+    /*
+     * Copy before reversing so we don't
+     * mutate the backend response array.
+     */
+
+    const complaints =
+      [...res.data].reverse();
+
+
+    complaints.forEach(
+      item => {
+
+        const card =
+          document.createElement(
+            'div'
+          );
+
+
+        card.style.cssText = `
+          background:#f8fafc;
+          border:1px solid var(--admin-border);
+          border-radius:10px;
+          padding:1rem;
+          margin-bottom:0.8rem;
         `;
-      } else {
-        resContainer.innerHTML = `<p style="color: #ef4444; margin-top: 1rem;">${res.message || 'No record found.'}</p>`;
+
+
+        const message =
+          document.createElement(
+            'p'
+          );
+
+
+        message.textContent =
+          item.Message ||
+          item.message ||
+          '';
+
+
+        const timestamp =
+          document.createElement(
+            'small'
+          );
+
+
+        timestamp.style.cssText = `
+          color:var(--admin-text-muted);
+          display:block;
+          margin-top:0.5rem;
+        `;
+
+
+        timestamp.textContent =
+          item.Timestamp ||
+          item.timestamp ||
+          '';
+
+
+        card.appendChild(
+          message
+        );
+
+
+        card.appendChild(
+          timestamp
+        );
+
+
+        container.appendChild(
+          card
+        );
+
       }
-    });
+    );
 
-    // Populate Results Edit Form
-    window.populateEditForm = function() {
-      if(!currentSearchedRecord) return;
+  } else {
 
-      document.getElementById('editSerial').value = currentSearchedRecord.serial;
-      document.getElementById('adminName').value = currentSearchedRecord.name;
-      document.getElementById('adminDob').value = currentSearchedRecord.dob;
-      document.getElementById('adminClass').value = currentSearchedRecord.className;
-      document.getElementById('adminYear').value = currentSearchedRecord.year || '2025/2026';
+    container.innerHTML =
+      '<p style="color:#64748b;">No feedback entries received yet.</p>';
 
-      const container = document.getElementById('subjectRows');
-      container.innerHTML = '';
+  }
 
-      if(currentSearchedRecord.subjects && currentSearchedRecord.subjects.length > 0) {
-        currentSearchedRecord.subjects.forEach(s => addSubjectRow(s.title, s.ca, s.exam));
-      } else {
-        addSubjectRow();
-      }
+}
 
-      document.getElementById('formSectionTitle').innerText = 'Edit Student Examination Results (' + currentSearchedRecord.serial + ')';
-      document.getElementById('submitResultsBtn').innerHTML = '<span class="btn-text">Save Changes</span>';
-      document.getElementById('cancelEditBtn').style.display = 'inline-block';
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
+/* ==========================================================================
+   SHARED BUTTON LOADING HELPER
+   ========================================================================== */
 
-    // Cancel Edit Operation
-    document.getElementById('cancelEditBtn')?.addEventListener('click', () => {
-      resetResultsForm();
-    });
+function setAdminLoading(
+  button,
+  loading,
+  text
+) {
 
-    function resetResultsForm() {
-      document.getElementById('editSerial').value = '';
-      document.getElementById('uploadResultsForm').reset();
-      document.getElementById('subjectRows').innerHTML = '';
-      addSubjectRow();
-      document.getElementById('formSectionTitle').innerText = 'Upload Student Examination Results';
-      document.getElementById('submitResultsBtn').innerHTML = '<span class="btn-text">Submit & Calculate Results</span>';
-      document.getElementById('cancelEditBtn').style.display = 'none';
-      currentSearchedRecord = null;
+  if (!button) {
+    return;
+  }
+
+
+  if (loading) {
+
+    /*
+     * Preserve the original button label
+     * so it can be restored later.
+     */
+
+    if (
+      !button.dataset.originalText
+    ) {
+
+      button.dataset.originalText =
+        button.innerText;
+
     }
 
-    // Delete Record Implementation
-    window.deleteRecord = async function(serial, className) {
-      if(!confirm(`Are you sure you want to permanently delete result record (${serial})?`)) return;
 
-      const res = await postData({
-        action: 'deleteResult',
-        serial: serial,
-        className: className
-      });
+    button.disabled =
+      true;
 
-      if(res.status === 'success') {
-        alert('Record deleted successfully!');
-        document.getElementById('searchRecordResult').innerHTML = '';
-        resetResultsForm();
-      } else {
-        alert('Delete failed: ' + res.message);
-      }
-    };
 
-    // Upload / Edit Results Submit
-    document.getElementById('uploadResultsForm')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      const submitBtn = document.getElementById('submitResultsBtn');
-      submitBtn.disabled = true;
-      submitBtn.innerText = 'Publishing...';
+    button.classList.add(
+      'is-loading'
+    );
 
-      const editSerial = document.getElementById('editSerial').value;
 
-      const subjects = [];
-      document.querySelectorAll('.subject-row').forEach(row => {
-        subjects.push({
-          title: row.querySelector('.sub-title').value,
-          ca: row.querySelector('.sub-ca').value,
-          exam: row.querySelector('.sub-exam').value
-        });
-      });
+    button.innerText =
+      text ||
+      'Loading...';
 
-      const actionType = editSerial ? 'editResult' : 'uploadResults';
+  } else {
 
-      const payload = {
-        action: actionType,
-        serial: editSerial,
-        studentName: document.getElementById('adminName').value,
-        dob: document.getElementById('adminDob').value,
-        className: document.getElementById('adminClass').value,
-        academicYear: document.getElementById('adminYear').value,
-        subjects: subjects
-      };
+    button.disabled =
+      false;
 
-      const res = await postData(payload);
-      submitBtn.disabled = false;
-      submitBtn.innerText = 'Submit & Calculate Results';
 
-      if (res.status === 'success') {
-        alert(`Results ${editSerial ? 'updated' : 'published'} successfully!\n\nSerial Number:\n${res.serial}`);
-        resetResultsForm();
-        document.getElementById('searchRecordResult').innerHTML = '';
-      } else {
-        alert('Error: ' + res.message);
-      }
-    });
+    button.classList.remove(
+      'is-loading'
+    );
 
-    /* ==========================================================================
-       STAFF MANAGEMENT MODULE
-       ========================================================================== */
 
-    // Load All Staff
-    async function fetchStaffList() {
-      const container = document.getElementById('staffListResult');
-      container.innerHTML = '<p style="color: var(--admin-text-muted); margin-top: 1rem;">Loading staff entries...</p>';
+    button.innerText =
+      text ||
+      button.dataset.originalText ||
+      'Done';
 
-      const res = await postData({ action: 'getStaff' });
 
-      if (res.status === 'success' && Array.isArray(res.data)) {
-        loadedStaffData = res.data;
+    delete button.dataset.originalText;
 
-        if (loadedStaffData.length === 0) {
-          container.innerHTML = '<p style="color: var(--admin-text-muted); margin-top: 1rem;">No staff entries recorded yet.</p>';
-          return;
+  }
+
+}
+
+
+/* ==========================================================================
+   SHARED API
+   ========================================================================== */
+
+async function postData(data) {
+
+  /*
+   * AbortController prevents the admin portal from
+   * appearing frozen if Google Apps Script takes too
+   * long to respond.
+   */
+
+  const controller =
+    new AbortController();
+
+
+  const timeout =
+    setTimeout(
+      () => {
+        controller.abort();
+      },
+      20000
+    );
+
+
+  try {
+
+    const res =
+      await fetch(
+        API_URL,
+        {
+
+          method:
+            'POST',
+
+          headers: {
+            'Content-Type':
+              'text/plain;charset=utf-8'
+          },
+
+          body:
+            JSON.stringify(data),
+
+          cache:
+            'no-store',
+
+          signal:
+            controller.signal
+
         }
+      );
 
-        container.innerHTML = loadedStaffData.map(item => {
-          // Handle case variations from Google Sheet headers
-          const name = item.Name || item.name || 'Unnamed';
-          const email = item.Email || item.email || 'N/A';
-          const bio = item.Bio || item.bio || 'No bio provided';
-          const id = item.ID || item.id || email;
 
-          return `
-            <div class="manage-item-card">
-              <div class="manage-item-info">
-                <p style="margin:0;"><strong>Name:</strong> ${name} | <strong>Email:</strong> ${email}</p>
-                <p style="margin:0; font-size: 0.875rem; color: var(--admin-text-muted);"><strong>Bio:</strong> ${bio}</p>
-              </div>
-              <div style="display: flex; gap: 0.5rem;">
-                <button type="button" onclick="populateStaffEdit('${id}')" class="btn btn-sm">Edit</button>
-                <button type="button" onclick="deleteStaff('${id}')" class="remove-btn" style="width: auto; height: auto; font-size: 0.85rem; padding: 0.5rem 1rem;">Delete</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      } else {
-        container.innerHTML = `<p style="color: #ef4444; margin-top: 1rem;">${res.message || 'Failed to load staff.'}</p>`;
-      }
+    if (!res.ok) {
+
+      throw new Error(
+        `Server returned HTTP ${res.status}`
+      );
+
     }
 
-    // Save/Update Staff Submit
-    document.getElementById('addStaffForm')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const submitBtn = document.getElementById('submitStaffBtn');
-      const editId = document.getElementById('editStaffId').value;
 
-      submitBtn.disabled = true;
-      submitBtn.innerText = 'Saving...';
+    return await res.json();
 
-      const payload = {
-        action: editId ? 'editStaff' : 'addStaff',
-        id: editId,
-        name: document.getElementById('stfName').value,
-        email: document.getElementById('stfEmail').value,
-        photoUrl: document.getElementById('stfPhoto').value,
-        bio: document.getElementById('stfBio').value
+  } catch (e) {
+
+    if (
+      e.name ===
+      'AbortError'
+    ) {
+
+      return {
+
+        status:
+          'error',
+
+        message:
+          'The request took too long. Please try again.'
+
       };
 
-      const res = await postData(payload);
-      submitBtn.disabled = false;
-      submitBtn.innerText = 'Save Staff Member';
-
-      if (res.status === 'success') { 
-        alert(`Staff Member ${editId ? 'Updated' : 'Saved'}!`); 
-        resetStaffForm();
-        fetchStaffList();
-      } else {
-        alert('Error: ' + res.message);
-      }
-    });
-
-    window.populateStaffEdit = function(id) {
-      const item = loadedStaffData.find(s => ((s.ID || s.id) == id || (s.Email || s.email) == id));
-      if (!item) return;
-
-      document.getElementById('editStaffId').value = item.ID || item.id || item.Email || item.email;
-      document.getElementById('stfName').value = item.Name || item.name || '';
-      document.getElementById('stfEmail').value = item.Email || item.email || '';
-      document.getElementById('stfPhoto').value = item.PhotoURL || item.photoUrl || item.photo || '';
-      document.getElementById('stfBio').value = item.Bio || item.bio || '';
-
-      document.getElementById('staffFormTitle').innerText = 'Edit Staff Member';
-      document.getElementById('submitStaffBtn').innerText = 'Save Changes';
-      document.getElementById('cancelStaffEditBtn').style.display = 'inline-block';
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    document.getElementById('cancelStaffEditBtn')?.addEventListener('click', resetStaffForm);
-
-    function resetStaffForm() {
-      document.getElementById('editStaffId').value = '';
-      document.getElementById('addStaffForm').reset();
-      document.getElementById('staffFormTitle').innerText = 'Add Staff Member';
-      document.getElementById('submitStaffBtn').innerText = 'Save Staff Member';
-      document.getElementById('cancelStaffEditBtn').style.display = 'none';
     }
 
-    window.deleteStaff = async function(id) {
-      if(!confirm('Are you sure you want to delete this staff member?')) return;
 
-      const res = await postData({
-        action: 'deleteStaff',
-        id: id
-      });
+    return {
 
-      if(res.status === 'success') {
-        alert('Staff deleted successfully!');
-        fetchStaffList();
-      } else {
-        alert('Delete failed: ' + res.message);
-      }
+      status:
+        'error',
+
+      message:
+        'Network connection error. Please check your internet connection and try again.'
+
     };
 
-    /* ==========================================================================
-       NEWS & ANNOUNCEMENTS MANAGEMENT MODULE
-       ========================================================================== */
+  } finally {
 
-    // Load All News
-    async function fetchNewsList() {
-      const container = document.getElementById('newsListResult');
-      container.innerHTML = '<p style="color: var(--admin-text-muted); margin-top: 1rem;">Loading published announcements...</p>';
+    clearTimeout(
+      timeout
+    );
 
-      const res = await postData({ action: 'getNews' });
+  }
 
-      if (res.status === 'success' && Array.isArray(res.data)) {
-        loadedNewsData = res.data;
+}
 
-        if (loadedNewsData.length === 0) {
-          container.innerHTML = '<p style="color: var(--admin-text-muted); margin-top: 1rem;">No announcements published yet.</p>';
-          return;
-        }
 
-        container.innerHTML = loadedNewsData.map(item => {
-          // Handle case variations from Google Sheet headers
-          const title = item.Title || item.title || 'Untitled';
-          const content = item.Content || item.content || '';
-          const id = item.ID || item.id || title;
+/* ==========================================================================
+   SAFE HTML
+   ========================================================================== */
 
-          return `
-            <div class="manage-item-card">
-              <div class="manage-item-info">
-                <p style="margin:0;"><strong>Title:</strong> ${title}</p>
-                <p style="margin:0; font-size: 0.875rem; color: var(--admin-text-muted);">${content.substring(0, 110)}...</p>
-              </div>
-              <div style="display: flex; gap: 0.5rem;">
-                <button type="button" onclick="populateNewsEdit('${id}')" class="btn btn-sm">Edit</button>
-                <button type="button" onclick="deleteNews('${id}')" class="remove-btn" style="width: auto; height: auto; font-size: 0.85rem; padding: 0.5rem 1rem;">Delete</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      } else {
-        container.innerHTML = `<p style="color: #ef4444; margin-top: 1rem;">${res.message || 'Failed to load news.'}</p>`;
-      }
-    }
+function escapeHTML(value) {
 
-    // Save/Update News Submit
-    document.getElementById('addNewsForm')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const submitBtn = document.getElementById('submitNewsBtn');
-      const editId = document.getElementById('editNewsId').value;
+  return String(
+    value ?? ''
+  )
+    .replace(
+      /&/g,
+      '&amp;'
+    )
+    .replace(
+      /</g,
+      '&lt;'
+    )
+    .replace(
+      />/g,
+      '&gt;'
+    )
+    .replace(
+      /"/g,
+      '&quot;'
+    )
+    .replace(
+      /'/g,
+      '&#039;'
+    );
 
-      submitBtn.disabled = true;
-      submitBtn.innerText = 'Publishing...';
+}
 
-      const payload = {
-        action: editId ? 'editNews' : 'postNews',
-        id: editId,
-        title: document.getElementById('newsTitle').value,
-        imageUrl: document.getElementById('newsImg').value,
-        content: document.getElementById('newsContent').value
-      };
 
-      const res = await postData(payload);
-      submitBtn.disabled = false;
-      submitBtn.innerText = 'Publish Announcement';
+function escapeAttribute(value) {
 
-      if (res.status === 'success') { 
-        alert(`Announcement ${editId ? 'Updated' : 'Published'}!`); 
-        resetNewsForm();
-        fetchNewsList();
-      } else {
-        alert('Error: ' + res.message);
-      }
-    });
+  return String(
+    value ?? ''
+  )
+    .replace(
+      /\\/g,
+      '\\\\'
+    )
+    .replace(
+      /'/g,
+      "\\'"
+    )
+    .replace(
+      /"/g,
+      '&quot;'
+    );
 
-    window.populateNewsEdit = function(id) {
-      const item = loadedNewsData.find(n => ((n.ID || n.id) == id || (n.Title || n.title) == id));
-      if (!item) return;
+}
 
-      document.getElementById('editNewsId').value = item.ID || item.id || item.Title || item.title;
-      document.getElementById('newsTitle').value = item.Title || item.title || '';
-      document.getElementById('newsImg').value = item.ImageURL || item.imageUrl || item.image || '';
-      document.getElementById('newsContent').value = item.Content || item.content || '';
+</script>
 
-      document.getElementById('newsFormTitle').innerText = 'Edit Announcement / News';
-      document.getElementById('submitNewsBtn').innerText = 'Save Changes';
-      document.getElementById('cancelNewsEditBtn').style.display = 'inline-block';
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    document.getElementById('cancelNewsEditBtn')?.addEventListener('click', resetNewsForm);
-
-    function resetNewsForm() {
-      document.getElementById('editNewsId').value = '';
-      document.getElementById('addNewsForm').reset();
-      document.getElementById('newsFormTitle').innerText = 'Publish Announcement / News';
-      document.getElementById('submitNewsBtn').innerText = 'Publish Announcement';
-      document.getElementById('cancelNewsEditBtn').style.display = 'none';
-    }
-
-    window.deleteNews = async function(id) {
-      if(!confirm('Are you sure you want to delete this announcement?')) return;
-
-      const res = await postData({
-        action: 'deleteNews',
-        id: id
-      });
-
-      if(res.status === 'success') {
-        alert('Announcement deleted successfully!');
-        fetchNewsList();
-      } else {
-        alert('Delete failed: ' + res.message);
-      }
-    };
-
-    /* ==========================================================================
-       FEEDBACK PORTAL MODULE
-       ========================================================================== */
-
-    // Load Feedback
-    document.getElementById('loadComplaintsBtn')?.addEventListener('click', async () => {
-      const btn = document.getElementById('loadComplaintsBtn');
-      btn.innerText = 'Loading...';
-      const res = await postData({ action: 'getComplaints' });
-      btn.innerText = 'Refresh Feedback List';
-      
-      const container = document.getElementById('complaintsList');
-      container.innerHTML = '';
-      if(res.data && res.data.length > 0) {
-        res.data.reverse().forEach(item => {
-          container.innerHTML += `
-            <div style="background: #f8fafc; border: 1px solid var(--admin-border); border-radius: 10px; padding: 1rem; margin-bottom: 0.8rem;">
-              <p style="font-size: 0.95rem; color: var(--admin-text-main); margin: 0;">${item.Message || item.message}</p>
-              <small style="color: var(--admin-text-muted); display: block; margin-top: 0.5rem;">${item.Timestamp || item.timestamp || ''}</small>
-            </div>`;
-        });
-      } else {
-        container.innerHTML = '<p style="color: var(--admin-text-muted);">No feedback entries received yet.</p>';
-      }
-    });
-
-    async function postData(data) {
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(data)
-        });
-        return await res.json();
-      } catch (e) {
-        return { status: 'error', message: 'Network connection error' };
-      }
-    }
-  </script>
 </body>
 </html>

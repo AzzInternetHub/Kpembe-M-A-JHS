@@ -6,9 +6,6 @@
 <title>Admin Dashboard | Kpembe M/A JHS</title>
 <link rel="stylesheet" href="style.css">
 <style>
-/* ================================================================
-   ADMIN DESIGN SYSTEM
-================================================================ */
 :root {
   --primary-orange: #e65100;
   --primary-orange-hover: #c63f00;
@@ -18,179 +15,105 @@
   --admin-border: #e2e8f0;
   --admin-text-main: #0f172a;
   --admin-text-muted: #64748b;
-  --admin-shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
-  --admin-shadow-md: 0 10px 25px -5px rgba(15,23,42,0.05), 0 8px 10px -6px rgba(15,23,42,0.03);
-  --admin-radius: 14px;
-  --admin-radius-inner: 10px;
-  --admin-transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  --admin-shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --admin-shadow-md: 0 8px 20px -4px rgba(15,23,42,0.08);
+  --admin-radius: 16px;
+  --admin-radius-inner: 12px;
+  --admin-transition: all 0.22s cubic-bezier(0.4,0,0.2,1);
 }
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
 body {
-  background-color: var(--admin-bg);
+  background: var(--admin-bg);
   color: var(--admin-text-main);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  margin: 0;
-  padding: 0;
   line-height: 1.5;
+  padding-bottom: 40px;
 }
-
-button, input, select, textarea {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* ================================================================
-   HEADER
-================================================================ */
 header {
-  background: rgba(255,255,255,0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--admin-border);
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 1rem 1.5rem;
+  padding: 0.85rem 1rem;
 }
-
 .admin-nav-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   max-width: 1100px;
   margin: 0 auto;
-  width: 100%;
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-}
-
+.brand { display: flex; align-items: center; gap: 0.75rem; }
 .school-logo {
-  width: 52px;
-  height: 52px;
+  width: 44px; height: 44px;
   object-fit: contain;
   border-radius: 12px;
-  background: #ffffff;
-  padding: 4px;
+  background: #fff;
+  padding: 3px;
   border: 1px solid var(--admin-border);
-  box-shadow: var(--admin-shadow-sm);
 }
-
-.brand-text h1 {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 800;
-}
-
-.brand-text p {
-  margin: 0.15rem 0 0;
-  font-size: 0.825rem;
-  color: var(--admin-text-muted);
-}
-
-/* ================================================================
-   CONTAINER
-================================================================ */
+.brand-text h1 { font-size: 1.1rem; font-weight: 800; margin: 0; }
+.brand-text p { font-size: 0.72rem; color: var(--admin-text-muted); margin: 0; }
 .container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 2rem 1.25rem;
+  padding: 1.25rem 0.9rem;
 }
-
-/* ================================================================
-   BUTTONS
-================================================================ */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  background-color: var(--primary-orange);
-  color: #ffffff;
+  gap: 0.4rem;
+  background: var(--primary-orange);
+  color: #fff;
   font-size: 0.9rem;
   font-weight: 600;
-  padding: 0.75rem 1.4rem;
-  border-radius: 10px;
+  padding: 0.7rem 1.25rem;
+  border-radius: 12px;
   border: none;
   cursor: pointer;
-  text-decoration: none;
   transition: var(--admin-transition);
-  box-shadow: 0 2px 4px rgba(230,81,0,0.2);
-  position: relative;
-  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(230,81,0,0.25);
 }
-
-.btn:hover {
-  background-color: var(--primary-orange-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(230,81,0,0.3);
-}
-
-.btn:active { transform: translateY(0) scale(0.985); }
-.btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
-
-.btn-sm {
-  padding: 0.5rem 1rem;
-  font-size: 0.85rem;
-  border-radius: 8px;
-}
-
-/* ================================================================
-   BUTTON LOADING STATE
-================================================================ */
-.btn.is-loading {
-  pointer-events: none;
-  opacity: 0.8;
-}
-
+.btn:hover { background: var(--primary-orange-hover); transform: translateY(-1px); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.65; cursor: not-allowed; }
+.btn-sm { padding: 0.45rem 0.9rem; font-size: 0.82rem; border-radius: 10px; }
+.btn.is-loading { pointer-events: none; opacity: 0.8; }
 .btn.is-loading::after {
   content: "";
-  width: 15px;
-  height: 15px;
-  border: 2px solid rgba(255,255,255,0.45);
-  border-top-color: #ffffff;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
   border-radius: 50%;
-  animation: adminSpin 0.7s linear infinite;
+  animation: spin 0.7s linear infinite;
 }
+@keyframes spin { to { transform: rotate(360deg); } }
 
-@keyframes adminSpin {
-  to { transform: rotate(360deg); }
-}
-
-/* ================================================================
-   ADMIN TABS
-================================================================ */
 .admin-tabs-nav {
   display: flex;
-  gap: 0.5rem;
-  background: #ffffff;
-  padding: 0.5rem;
-  border-radius: 16px;
+  gap: 0.4rem;
+  background: #fff;
+  padding: 0.4rem;
+  border-radius: 14px;
   border: 1px solid var(--admin-border);
-  margin: 0 0 2rem;
-  box-shadow: var(--admin-shadow-sm);
+  margin-bottom: 1.5rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
-
 .admin-tabs-nav::-webkit-scrollbar { display: none; }
-
 .admin-tab-btn {
   flex: 1;
+  min-width: max-content;
   background: transparent;
   border: none;
-  padding: 0.85rem 1.2rem;
-  font-size: 0.925rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--admin-text-muted);
   border-radius: 10px;
@@ -198,518 +121,282 @@ header {
   white-space: nowrap;
   transition: var(--admin-transition);
 }
-
-.admin-tab-btn:hover {
-  color: var(--primary-orange);
-  background: rgba(230,81,0,0.04);
-}
-
-.admin-tab-btn:active { transform: scale(0.98); }
-
 .admin-tab-btn.active {
-  color: var(--primary-orange);
   background: var(--primary-orange-light);
+  color: var(--primary-orange);
   font-weight: 700;
 }
-
-.tab-content { display: none; animation: fadeIn 0.25s ease; }
-.tab-content.active { display: block; }
-
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease; }
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(5px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ================================================================
-   CARDS
-================================================================ */
 .admin-card {
   background: var(--admin-card-bg);
   border: 1px solid var(--admin-border);
   border-radius: var(--admin-radius);
-  padding: 2rem;
+  padding: 1.4rem;
   box-shadow: var(--admin-shadow-md);
-  margin-bottom: 2rem;
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  margin-bottom: 1.5rem;
 }
+.admin-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.35rem; }
 
-.admin-card:hover {
-  box-shadow: 0 12px 30px -8px rgba(15,23,42,0.08);
-}
-
-.admin-card h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin: 0 0 0.3rem;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
-}
-
-/* ================================================================
-   FORMS
-================================================================ */
-.form-group {
-  display: flex;
-  flex-direction: column;
-}
-
+.form-group { display: flex; flex-direction: column; margin-bottom: 1rem; }
 .form-group label {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--admin-text-muted);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
-
 .admin-card input,
 .admin-card select,
 .admin-card textarea,
 #manageSearchInput {
   width: 100%;
-  padding: 0.8rem 1rem;
+  padding: 0.75rem 0.9rem;
   border: 1.5px solid var(--admin-border);
   border-radius: var(--admin-radius-inner);
   background: #f8fafc;
-  color: var(--admin-text-main);
   font-size: 0.95rem;
   outline: none;
   transition: var(--admin-transition);
   font-family: inherit;
 }
-
 .admin-card input:focus,
 .admin-card select:focus,
-.admin-card textarea:focus,
-#manageSearchInput:focus {
-  background: #ffffff;
+.admin-card textarea:focus {
+  background: #fff;
   border-color: var(--primary-orange);
-  box-shadow: 0 0 0 4px var(--primary-orange-light);
+  box-shadow: 0 0 0 3px var(--primary-orange-light);
 }
+.grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
 
-/* ================================================================
-   SUBJECT ROWS
-================================================================ */
-.subject-rows-header {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 48px;
-  gap: 1rem;
-  padding: 0.6rem 1rem;
-  font-weight: 700;
-  font-size: 0.775rem;
-  color: var(--admin-text-muted);
-  text-transform: uppercase;
-  border-bottom: 2px solid var(--admin-bg);
-  margin-bottom: 0.75rem;
-}
-
+.subject-rows-header { display: none; }
 .subject-row {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 48px;
-  gap: 1rem;
-  align-items: center;
-  margin-bottom: 0.75rem;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
   background: #f8fafc;
-  padding: 0.75rem;
-  border-radius: var(--admin-radius-inner);
+  padding: 1rem;
+  border-radius: 12px;
   border: 1px solid var(--admin-border);
-  transition: var(--admin-transition);
+  margin-bottom: 0.8rem;
 }
-
-.subject-row:hover {
-  border-color: #cbd5e1;
-  background: #f9fafb;
-}
-
-.subject-row input { background: #ffffff !important; }
-
+.subject-row input { background: #fff !important; }
 .remove-btn {
   background: #fef2f2;
   color: #ef4444;
   border: 1px solid #fecaca;
-  min-height: 42px;
-  border-radius: var(--admin-radius-inner);
+  border-radius: 10px;
+  padding: 0.6rem;
+  font-weight: 700;
   cursor: pointer;
-  font-weight: bold;
-  transition: var(--admin-transition);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.5rem 1rem;
+  width: 100%;
 }
+.remove-btn:hover { background: #ef4444; color: #fff; }
+.subject-row.mock-mode .sub-ca { display: none; }
 
-.remove-btn:hover {
-  background: #ef4444;
-  color: #ffffff;
-}
-
-.remove-btn:active { transform: scale(0.97); }
-
-/* Mock mode – single score column */
-.subject-rows-header.mock-mode {
-  grid-template-columns: 2fr 1fr 48px;
-}
-.subject-row.mock-mode {
-  grid-template-columns: 2fr 1fr 48px;
-}
-.subject-rows-header.mock-mode .ca-col,
-.subject-row.mock-mode .sub-ca {
-  display: none !important;
-}
-
-/* ================================================================
-   MANAGE CARDS
-================================================================ */
 .manage-item-card {
   background: #f8fafc;
   border: 1px solid var(--admin-border);
   border-radius: 12px;
-  padding: 1.2rem;
-  margin-bottom: 1rem;
+  padding: 1.1rem;
+  margin-bottom: 0.9rem;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  transition: var(--admin-transition);
+  flex-direction: column;
+  gap: 0.8rem;
 }
 
-.manage-item-card:hover {
-  background: #ffffff;
-  border-color: #cbd5e1;
-  transform: translateY(-1px);
-  box-shadow: var(--admin-shadow-sm);
-}
-
-.manage-item-info {
-  flex: 1;
-  min-width: 250px;
-}
-
-/* ================================================================
-   TABLE HOVER POLISH
-================================================================ */
-.subscriber-table tbody tr {
-  transition: background 0.18s ease;
-}
-.subscriber-table tbody tr:hover {
-  background: #f8fafc;
-}
-
-/* ================================================================
-   SMS DASHBOARD
-================================================================ */
-.sms-admin-hero {
-  background: linear-gradient(135deg, #e65100, #0f172a);
-  color: #ffffff;
-  border-radius: var(--admin-radius);
-  padding: 2rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 12px 30px rgba(15,23,42,0.12);
-}
-
-.sms-admin-hero h2 {
-  margin: 0 0 0.35rem;
-  font-size: 1.65rem;
-}
-
-.sms-admin-hero p {
-  margin: 0;
-  opacity: 0.85;
-}
-
-.sms-stat-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.sms-stat {
-  background: #ffffff;
-  border: 1px solid var(--admin-border);
-  border-radius: 12px;
-  padding: 1rem;
-  transition: var(--admin-transition);
-}
-
-.sms-stat:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--admin-shadow-sm);
-}
-
-.sms-stat strong {
-  display: block;
-  font-size: 1.45rem;
-  color: var(--primary-orange);
-}
-
-.sms-stat span {
-  color: var(--admin-text-muted);
-  font-size: 0.8rem;
-}
-
-.sms-template-help {
-  padding: 0.8rem 1rem;
-  border-radius: 10px;
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
-  color: #9a3412;
-  font-size: 0.82rem;
-  margin-top: 0.8rem;
-}
-
-.sms-template-help code {
-  background: rgba(154,52,18,0.08);
-  padding: 0.1rem 0.3rem;
-  border-radius: 4px;
-}
-
-.sms-preview {
+.ranking-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin-top: 1rem;
-  padding: 1rem;
-  background: #f8fafc;
-  border: 1px dashed var(--admin-border);
-  border-radius: 10px;
-  font-size: 0.85rem;
-  white-space: pre-wrap;
+  border-radius: 12px;
+  border: 1px solid var(--admin-border);
 }
-
-.sms-status-success { color: #15803d; font-weight: 700; }
-.sms-status-failed  { color: #dc2626; font-weight: 700; }
-
-.subscriber-table-wrapper { overflow-x: auto; }
-
-.subscriber-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 650px;
-}
-
-.subscriber-table th,
-.subscriber-table td {
-  padding: 0.75rem;
-  border-bottom: 1px solid var(--admin-border);
-  text-align: left;
-  font-size: 0.85rem;
-}
-
-.subscriber-table th {
-  background: #f8fafc;
-  color: var(--admin-text-muted);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.badge-active  { background: #dcfce7; color: #166534; }
-.badge-student { background: #dbeafe; color: #1d4ed8; }
-.badge-parent  { background: #fef3c7; color: #92400e; }
-.badge-general { background: #f1f5f9; color: #475569; }
-
-/* ================================================================
-   RANKING PRINT STYLES
-================================================================ */
 .ranking-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
-  margin-top: 1rem;
+  min-width: 900px;
+  font-size: 0.82rem;
 }
 .ranking-table th,
 .ranking-table td {
-  border: 1px solid #334155;
-  padding: 0.45rem 0.6rem;
-  text-align: left;
+  border: 1px solid #cbd5e1;
+  padding: 0.55rem 0.45rem;
+  text-align: center;
+  white-space: nowrap;
 }
 .ranking-table th {
   background: #f1f5f9;
   font-weight: 700;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  font-size: 0.75rem;
+  color: #475569;
 }
-.ranking-header {
+.ranking-table td:nth-child(2) { text-align: left; font-weight: 600; }
+.ranking-header { text-align: center; margin-bottom: 1.2rem; }
+.ranking-header h2 { font-size: 1.25rem; font-weight: 800; margin: 0 0 0.3rem; }
+.ranking-header h3 { font-size: 1rem; font-weight: 700; margin: 0.4rem 0; }
+.ranking-header p { font-size: 0.85rem; color: var(--admin-text-muted); margin: 0.15rem 0; }
+
+.sms-admin-hero {
+  background: linear-gradient(135deg, #e65100, #0f172a);
+  color: #fff;
+  border-radius: var(--admin-radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.sms-admin-hero h2 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+.sms-admin-hero p { opacity: 0.85; font-size: 0.9rem; }
+.sms-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-bottom: 1.25rem;
+}
+.sms-stat {
+  background: #fff;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  padding: 0.9rem;
   text-align: center;
-  margin-bottom: 1rem;
 }
-.ranking-header h2 {
-  margin: 0;
-  font-size: 1.35rem;
-  font-weight: 800;
+.sms-stat strong { display: block; font-size: 1.4rem; color: var(--primary-orange); }
+.sms-stat span { font-size: 0.75rem; color: var(--admin-text-muted); }
+.subscriber-table-wrapper { overflow-x: auto; }
+.subscriber-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+  font-size: 0.82rem;
 }
-.ranking-header h3 {
-  margin: 0.3rem 0 0;
-  font-size: 1.05rem;
+.subscriber-table th,
+.subscriber-table td {
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--admin-border);
+  text-align: left;
+}
+.subscriber-table th {
+  background: #f8fafc;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--admin-text-muted);
+}
+.badge {
+  display: inline-flex;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
   font-weight: 700;
 }
-.ranking-header p {
-  margin: 0.2rem 0;
-  font-size: 0.9rem;
+.badge-active { background: #dcfce7; color: #166534; }
+.badge-student { background: #dbeafe; color: #1d4ed8; }
+.badge-parent { background: #fef3c7; color: #92400e; }
+.badge-general { background: #f1f5f9; color: #475569; }
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--admin-text-muted);
+  font-size: 0.82rem;
+  border-top: 1px solid var(--admin-border);
+  background: #fff;
+  margin-top: 2rem;
 }
 
 @media print {
   body * { visibility: hidden; }
-  #rankingPrintArea,
-  #rankingPrintArea * { visibility: visible; }
+  #rankingPrintArea, #rankingPrintArea * { visibility: visible; }
   #rankingPrintArea {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    padding: 0;
-    margin: 0;
-    border: none;
+    position: absolute; left: 0; top: 0; width: 100%;
+    padding: 0; margin: 0; border: none;
   }
   .no-print { display: none !important; }
 }
 
-/* ================================================================
-   FOOTER
-================================================================ */
-footer {
-  text-align: center;
-  padding: 2.5rem 1rem;
-  color: var(--admin-text-muted);
-  font-size: 0.875rem;
-  border-top: 1px solid var(--admin-border);
-  background: #ffffff;
-  margin-top: 3rem;
-}
-
-/* ================================================================
-   RESPONSIVE
-================================================================ */
-@media (max-width: 800px) {
-  .sms-stat-grid { grid-template-columns: repeat(2,1fr); }
-}
-
-@media (max-width: 768px) {
-  .container { padding: 1rem 0.75rem; }
-  .admin-card { padding: 1.25rem; }
-  .subject-rows-header { display: none; }
+@media (min-width: 640px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .sms-stat-grid { grid-template-columns: repeat(4, 1fr); }
+  .subject-rows-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 48px;
+    gap: 0.8rem;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--admin-text-muted);
+    text-transform: uppercase;
+  }
   .subject-row {
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
-    padding: 1rem;
+    grid-template-columns: 2fr 1fr 1fr 48px;
+    align-items: center;
   }
-  .subject-row .remove-btn { width: 100%; }
-  .subject-row .remove-btn::after { content: " Remove Subject"; }
-  .admin-tabs-nav { border-radius: 12px; }
-  .manage-item-card {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .brand { gap: 0.75rem; }
-  .school-logo { width: 44px; height: 44px; }
-  .brand-text h1 { font-size: 1.05rem; }
-  .brand-text p { font-size: 0.75rem; }
+  .subject-row.mock-mode { grid-template-columns: 2fr 1fr 48px; }
+  .remove-btn { width: auto; }
 }
-
-@media (max-width: 480px) {
-  header { padding: 0.75rem; }
-  .container { padding: 0.85rem 0.6rem; }
-  .sms-stat-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-  .sms-stat { padding: 0.75rem; }
-  .sms-stat strong { font-size: 1.2rem; }
-  .admin-card { border-radius: 12px; }
-  .admin-nav-bar > .btn {
-    padding: 0.5rem 0.7rem;
-    font-size: 0.75rem;
-  }
-}
-
-/* ================================================================
-   REDUCED MOTION
-================================================================ */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
+@media (min-width: 900px) {
+  .container { padding: 2rem 1.5rem; }
+  .admin-card { padding: 1.8rem; }
+  .brand-text h1 { font-size: 1.25rem; }
 }
 </style>
 </head>
 <body>
 
-<!-- ================================================================
-     HEADER
-================================================================ -->
 <header>
   <div class="admin-nav-bar">
     <div class="brand">
-      <img src="logo.png"
-           onerror="this.onerror=null; this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM';"
-           alt="Kpembe Logo"
-           class="school-logo">
+      <img src="logo.png" onerror="this.onerror=null;this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM'" alt="Logo" class="school-logo">
       <div class="brand-text">
         <h1>Admin Control Panel</h1>
         <p>Administrative Management Portal</p>
       </div>
     </div>
-    <a href="index.html" class="btn btn-sm">Main Website &rarr;</a>
+    <a href="index.html" class="btn btn-sm">Main Website →</a>
   </div>
 </header>
 
 <main class="container">
 
-<!-- ================================================================
-     ADMIN NAVIGATION
-================================================================ -->
 <div class="admin-tabs-nav">
   <button class="admin-tab-btn active" onclick="switchTab('tab-results', this)">Student Results</button>
-  <button class="admin-tab-btn" onclick="switchTab('tab-staff', this)">Staff Management</button>
-  <button class="admin-tab-btn" onclick="switchTab('tab-news', this)">News & Announcements</button>
-  <button class="admin-tab-btn" onclick="switchTab('tab-sms', this)">SMS Management</button>
-  <button class="admin-tab-btn" onclick="switchTab('tab-feedback', this)">Feedback Portal</button>
+  <button class="admin-tab-btn" onclick="switchTab('tab-staff', this)">Staff</button>
+  <button class="admin-tab-btn" onclick="switchTab('tab-news', this)">News</button>
+  <button class="admin-tab-btn" onclick="switchTab('tab-sms', this)">SMS</button>
+  <button class="admin-tab-btn" onclick="switchTab('tab-feedback', this)">Feedback</button>
 </div>
 
-<!-- ================================================================
-     TAB 1 - RESULTS
-================================================================ -->
+<!-- ==================== RESULTS TAB ==================== -->
 <div id="tab-results" class="tab-content active">
 
-  <!-- Upload / Edit Form -->
   <section class="admin-card">
-    <div class="section-header" style="margin-bottom:1.5rem;border-bottom:1px solid var(--admin-border);padding-bottom:0.85rem;">
-      <h3 id="formSectionTitle">Upload Student Examination Results</h3>
-      <p style="color:var(--admin-text-muted);font-size:0.9rem;margin-top:0.3rem;">
-        Record class score and exam scores using the official BECE 1–9 grading system.
-        <strong>Mock Examinations</strong> are graded strictly out of 100%.
-      </p>
-    </div>
+    <h3 id="formSectionTitle">Upload Student Examination Results</h3>
+    <p style="color:var(--admin-text-muted);font-size:0.88rem;margin-bottom:1.2rem;">
+      Mock Examinations are graded out of 100%. Other classes use 30% Class + 70% Exam.
+    </p>
 
     <form id="uploadResultsForm">
       <input type="hidden" id="editSerial" value="">
-
       <div class="grid">
         <div class="form-group">
-          <label for="adminSerial">Student Admission Number / Serial</label>
+          <label>Admission Number / Serial</label>
           <input type="text" id="adminSerial" required placeholder="e.g. KPM20260001">
         </div>
         <div class="form-group">
-          <label for="adminName">Student Full Name</label>
+          <label>Student Full Name</label>
           <input type="text" id="adminName" required placeholder="e.g. Alhassan Abdul">
         </div>
         <div class="form-group">
-          <label for="adminDob">Date of Birth</label>
+          <label>Date of Birth</label>
           <input type="date" id="adminDob" required>
         </div>
         <div class="form-group">
-          <label for="adminClass">Class Category</label>
+          <label>Class Category</label>
           <select id="adminClass" required>
             <option value="JHS 1">JHS 1</option>
             <option value="JHS 2">JHS 2</option>
@@ -718,85 +405,67 @@ footer {
           </select>
         </div>
         <div class="form-group">
-          <label for="adminYear">Academic Year</label>
+          <label>Academic Year</label>
           <input type="text" id="adminYear" placeholder="2025/2026" required>
         </div>
       </div>
 
-      <div style="margin-top:1rem;padding:0.85rem 1rem;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;color:#9a3412;font-size:0.82rem;">
-        <strong>Important:</strong>
-        Enter the student's actual <strong>admission number</strong> here.
-        The system no longer generates artificial serial numbers.
-        Results are only released when <strong>Name + Admission Number + DOB + Class</strong> all match the same record.
+      <div style="margin:1rem 0;padding:0.8rem;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;color:#9a3412;font-size:0.8rem;">
+        <strong>Important:</strong> Results are only released when Name + Admission Number + DOB + Class all match the same record.
       </div>
 
-      <h4 style="margin:2rem 0 0.75rem;color:var(--primary-orange);font-size:1rem;font-weight:700;">
-        Subject Scores Breakdown
-      </h4>
+      <h4 style="margin:1.5rem 0 0.8rem;color:var(--primary-orange);font-size:0.95rem;">Subject Scores</h4>
 
       <div class="subject-rows-header" id="subjectHeader">
         <div>Subject Name</div>
-        <div class="ca-col">Class Score (30)</div>
-        <div>Exam Score</div>
+        <div class="ca-col">Class (30)</div>
+        <div>Exam</div>
         <div></div>
       </div>
 
       <div id="subjectRows">
         <div class="subject-row">
           <input type="text" class="sub-title" placeholder="e.g. English Language" required>
-          <input type="number" class="sub-ca" placeholder="Score (0-30)" max="30" min="0" required>
-          <input type="number" class="sub-exam" placeholder="Score (0-70)" max="70" min="0" required>
+          <input type="number" class="sub-ca" placeholder="0-30" max="30" min="0" required>
+          <input type="number" class="sub-exam" placeholder="0-70" max="70" min="0" required>
           <div></div>
         </div>
       </div>
 
-      <div style="display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;">
-        <button type="button" id="addSubjectBtn" class="btn" style="background:#475569;box-shadow:none;">
-          + Add Subject Field
-        </button>
-        <button type="submit" id="submitResultsBtn" class="btn">
-          <span class="btn-text">Submit & Calculate Results</span>
-        </button>
-        <button type="button" id="cancelEditBtn" class="btn" style="background:#64748b;display:none;box-shadow:none;">
-          Cancel Edit
-        </button>
+      <div style="display:flex;gap:0.7rem;margin-top:1.2rem;flex-wrap:wrap;">
+        <button type="button" id="addSubjectBtn" class="btn" style="background:#475569;">+ Add Subject</button>
+        <button type="submit" id="submitResultsBtn" class="btn"><span class="btn-text">Submit & Calculate</span></button>
+        <button type="button" id="cancelEditBtn" class="btn" style="background:#64748b;display:none;">Cancel Edit</button>
       </div>
     </form>
   </section>
 
-  <!-- Manage Existing Records -->
   <section class="admin-card">
-    <h3>Manage Student Results Records</h3>
-    <p style="color:var(--admin-text-muted);font-size:0.9rem;margin-bottom:1.25rem;">
-      Search existing records by Admission Number or student name.
-    </p>
-    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-      <input type="text" id="manageSearchInput" placeholder="Admission Number or Name..." style="flex:2;min-width:220px;">
-      <select id="manageSearchClass" style="flex:1;min-width:140px;">
+    <h3>Manage Student Results</h3>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">
+      <input type="text" id="manageSearchInput" placeholder="Admission No or Name..." style="flex:2;min-width:160px;">
+      <select id="manageSearchClass" style="flex:1;min-width:120px;">
         <option value="JHS 1">JHS 1</option>
         <option value="JHS 2">JHS 2</option>
         <option value="JHS 3">JHS 3</option>
         <option value="Mock Examinations">Mock Examinations</option>
       </select>
-      <button type="button" id="searchRecordBtn" class="btn">Search Record</button>
+      <button type="button" id="searchRecordBtn" class="btn">Search</button>
     </div>
     <div id="searchRecordResult"></div>
   </section>
 
-  <!-- ================================================================
-       ORDER OF MERIT / RANKING SLIP (NOTICE BOARD)
-  ================================================================ -->
+  <!-- RANKING SHEET -->
   <section class="admin-card">
-    <h3>Order of Merit / Ranking Slip (Notice Board)</h3>
-    <p style="color:var(--admin-text-muted);font-size:0.9rem;margin-bottom:1.25rem;">
-      Generate a clean printable ranking sheet for the school notice board.
-      Ranking is based on <strong>3 Best Core Subjects + 3 Best Elective Subjects</strong>.
-      Shared positions are used when averages are identical.
+    <h3>Order of Merit / Ranking Sheet</h3>
+    <p style="color:var(--admin-text-muted);font-size:0.88rem;margin-bottom:1rem;">
+      Mock = 4 Best Core + 2 Best Elective grades (Aggregate).<br>
+      Normal classes = Total of all 9 subjects (out of 900).
     </p>
 
-    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:flex-end;">
-      <div class="form-group" style="flex:1;min-width:180px;">
-        <label for="rankingClass">Class / Examination</label>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:flex-end;">
+      <div class="form-group" style="flex:1;min-width:160px;margin:0;">
+        <label>Class / Examination</label>
         <select id="rankingClass">
           <option value="JHS 1">JHS 1</option>
           <option value="JHS 2">JHS 2</option>
@@ -805,359 +474,254 @@ footer {
         </select>
       </div>
       <button type="button" id="generateRankingBtn" class="btn">Generate Ranking Sheet</button>
-      <button type="button" id="printRankingBtn" class="btn no-print" style="background:#475569;display:none;">
-        Print Ranking Sheet
-      </button>
+      <button type="button" id="printRankingBtn" class="btn no-print" style="background:#475569;display:none;">Print</button>
     </div>
 
-    <div id="rankingPreview" style="display:none;margin-top:2rem;">
-      <div id="rankingPrintArea" style="background:#fff;padding:1.5rem;border:1px solid #e2e8f0;border-radius:12px;">
-        <!-- content injected by JS -->
-      </div>
+    <div id="rankingPreview" style="display:none;margin-top:1.5rem;">
+      <div id="rankingPrintArea"></div>
     </div>
   </section>
 </div>
 
-<!-- ================================================================
-     TAB 2 - STAFF
-================================================================ -->
+<!-- ==================== STAFF TAB ==================== -->
 <div id="tab-staff" class="tab-content">
   <section class="admin-card">
-    <div style="margin-bottom:1.5rem;border-bottom:1px solid var(--admin-border);padding-bottom:0.85rem;">
-      <h3 id="staffFormTitle">Add New Staff Member</h3>
-    </div>
+    <h3 id="staffFormTitle">Add New Staff Member</h3>
     <form id="addStaffForm">
       <input type="hidden" id="editStaffId" value="">
       <div class="grid">
         <div class="form-group">
-          <label for="staffName">Full Name</label>
-          <input type="text" id="staffName" required placeholder="e.g. Mr. Ibrahim">
+          <label>Full Name</label>
+          <input type="text" id="staffName" required>
         </div>
         <div class="form-group">
-          <label for="staffEmail">Email Address</label>
-          <input type="email" id="staffEmail" placeholder="optional">
+          <label>Email</label>
+          <input type="email" id="staffEmail">
         </div>
         <div class="form-group">
-          <label for="staffPhoto">Photo URL</label>
-          <input type="url" id="staffPhoto" placeholder="https://...">
+          <label>Photo URL</label>
+          <input type="url" id="staffPhoto">
         </div>
       </div>
-      <div class="form-group" style="margin-top:1rem;">
-        <label for="staffBio">Short Bio / Position</label>
-        <textarea id="staffBio" rows="3" placeholder="Class teacher, Headmaster, etc."></textarea>
+      <div class="form-group">
+        <label>Bio / Position</label>
+        <textarea id="staffBio" rows="3"></textarea>
       </div>
-      <div style="display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;">
-        <button type="submit" id="submitStaffBtn" class="btn">
-          <span class="btn-text">Add Staff Member</span>
-        </button>
-        <button type="button" id="cancelStaffEditBtn" class="btn" style="background:#64748b;display:none;box-shadow:none;">
-          Cancel Edit
-        </button>
+      <div style="display:flex;gap:0.7rem;margin-top:1rem;">
+        <button type="submit" id="submitStaffBtn" class="btn"><span class="btn-text">Add Staff</span></button>
+        <button type="button" id="cancelStaffEditBtn" class="btn" style="background:#64748b;display:none;">Cancel</button>
       </div>
     </form>
   </section>
-
   <section class="admin-card">
     <h3>Current Staff List</h3>
     <div id="staffListContainer" style="margin-top:1rem;"></div>
   </section>
 </div>
 
-<!-- ================================================================
-     TAB 3 - NEWS  (UPDATED FOR MULTIPLE IMAGES)
-================================================================ -->
+<!-- ==================== NEWS TAB ==================== -->
 <div id="tab-news" class="tab-content">
   <section class="admin-card">
-    <div style="margin-bottom:1.5rem;border-bottom:1px solid var(--admin-border);padding-bottom:0.85rem;">
-      <h3 id="newsFormTitle">Publish Announcement / News</h3>
-    </div>
+    <h3 id="newsFormTitle">Publish Announcement / News</h3>
     <form id="addNewsForm">
       <input type="hidden" id="editNewsId" value="">
       <div class="form-group">
-        <label for="newsTitle">Title</label>
-        <input type="text" id="newsTitle" required placeholder="Announcement title">
+        <label>Title</label>
+        <input type="text" id="newsTitle" required>
       </div>
       <div class="form-group">
-        <label for="newsImg">Image URLs (separate multiple links with commas)</label>
-        <textarea id="newsImg" rows="3" placeholder="https://example.com/photo1.jpg, https://example.com/photo2.jpg, https://example.com/photo3.jpg"></textarea>
-        <p style="font-size:0.78rem;color:var(--admin-text-muted);margin-top:0.4rem;">
-          Paste as many image links as you want. Separate each link with a comma. They will appear in a horizontal scroll on the website.
-        </p>
+        <label>Image URLs (separate multiple links with commas)</label>
+        <textarea id="newsImg" rows="3" placeholder="https://img1.jpg, https://img2.jpg, https://img3.jpg"></textarea>
+        <p style="font-size:0.75rem;color:var(--admin-text-muted);margin-top:0.3rem;">You can add as many images as you want.</p>
       </div>
       <div class="form-group">
-        <label for="newsContent">Content</label>
-        <textarea id="newsContent" rows="5" required placeholder="Write the full announcement here..."></textarea>
+        <label>Content</label>
+        <textarea id="newsContent" rows="5" required></textarea>
       </div>
-      <div style="display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;">
-        <button type="submit" id="submitNewsBtn" class="btn">
-          <span class="btn-text">Publish Announcement</span>
-        </button>
-        <button type="button" id="cancelNewsEditBtn" class="btn" style="background:#64748b;display:none;box-shadow:none;">
-          Cancel Edit
-        </button>
+      <div style="display:flex;gap:0.7rem;margin-top:1rem;">
+        <button type="submit" id="submitNewsBtn" class="btn"><span class="btn-text">Publish</span></button>
+        <button type="button" id="cancelNewsEditBtn" class="btn" style="background:#64748b;display:none;">Cancel</button>
       </div>
     </form>
   </section>
-
   <section class="admin-card">
     <h3>Published Announcements</h3>
     <div id="newsListContainer" style="margin-top:1rem;"></div>
   </section>
 </div>
 
-<!-- ================================================================
-     TAB 4 - SMS MANAGEMENT
-================================================================ -->
+<!-- ==================== SMS TAB ==================== -->
 <div id="tab-sms" class="tab-content">
   <div class="sms-admin-hero">
-    <h2>SMS Management Dashboard</h2>
-    <p>Configure Hubtel, send individual or bulk SMS, and manage subscribers.</p>
+    <h2>SMS Management</h2>
+    <p>Configure Hubtel and send messages to parents & students</p>
   </div>
 
   <div class="sms-stat-grid">
-    <div class="sms-stat"><strong id="smsTotalSubscribers">0</strong><span>Total Subscribers</span></div>
+    <div class="sms-stat"><strong id="smsTotalSubscribers">0</strong><span>Total</span></div>
     <div class="sms-stat"><strong id="smsStudents">0</strong><span>Students</span></div>
     <div class="sms-stat"><strong id="smsParents">0</strong><span>Parents</span></div>
     <div class="sms-stat"><strong id="smsGeneral">0</strong><span>General</span></div>
   </div>
 
-  <!-- Hubtel Settings -->
   <section class="admin-card">
-    <h3>Hubtel Configuration</h3>
+    <h3>Hubtel Settings</h3>
     <form id="hubtelSettingsForm">
       <div class="grid">
-        <div class="form-group">
-          <label for="hubtelClientId">Client ID</label>
-          <input type="text" id="hubtelClientId" placeholder="Hubtel Client ID">
-        </div>
-        <div class="form-group">
-          <label for="hubtelClientSecret">Client Secret</label>
-          <input type="password" id="hubtelClientSecret" placeholder="Hubtel Client Secret">
-        </div>
-        <div class="form-group">
-          <label for="hubtelSenderId">Sender ID</label>
-          <input type="text" id="hubtelSenderId" placeholder="Approved Sender ID">
-        </div>
-        <div class="form-group">
-          <label for="hubtelEndpoint">API Endpoint</label>
-          <input type="text" id="hubtelEndpoint" value="https://smsc.hubtel.com/v1/messages/send">
-        </div>
-        <div class="form-group">
-          <label for="hubtelOrganization">School / Organization Name</label>
-          <input type="text" id="hubtelOrganization" placeholder="Optional">
-        </div>
+        <div class="form-group"><label>Client ID</label><input type="text" id="hubtelClientId"></div>
+        <div class="form-group"><label>Client Secret</label><input type="password" id="hubtelClientSecret"></div>
+        <div class="form-group"><label>Sender ID</label><input type="text" id="hubtelSenderId"></div>
+        <div class="form-group"><label>API Endpoint</label><input type="text" id="hubtelEndpoint" value="https://smsc.hubtel.com/v1/messages/send"></div>
+        <div class="form-group"><label>Organization</label><input type="text" id="hubtelOrganization"></div>
       </div>
-      <div style="display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;">
-        <button type="submit" id="saveHubtelBtn" class="btn">Save Hubtel Settings</button>
-        <button type="button" id="testHubtelBtn" class="btn" style="background:#475569;box-shadow:none;">Test Configuration</button>
+      <div style="display:flex;gap:0.7rem;margin-top:1rem;">
+        <button type="submit" id="saveHubtelBtn" class="btn">Save Settings</button>
+        <button type="button" id="testHubtelBtn" class="btn" style="background:#475569;">Test</button>
       </div>
     </form>
   </section>
 
-  <!-- Bulk SMS -->
   <section class="admin-card">
     <h3>Send Bulk SMS</h3>
     <form id="bulkSMSForm">
       <div class="form-group">
-        <label for="bulkAudience">Audience</label>
+        <label>Audience</label>
         <select id="bulkAudience">
-          <option value="All">All Active Subscribers</option>
-          <option value="Student">Students Only</option>
-          <option value="Parent">Parents / Guardians Only</option>
-          <option value="General">General Subscribers Only</option>
+          <option value="All">All Active</option>
+          <option value="Student">Students</option>
+          <option value="Parent">Parents</option>
+          <option value="General">General</option>
         </select>
       </div>
       <div class="form-group">
-        <label for="bulkSMSMessage">Message</label>
+        <label>Message</label>
         <textarea id="bulkSMSMessage" rows="4" placeholder="Dear {{name}}, ..."></textarea>
       </div>
-      <div class="sms-template-help">
-        Available placeholders: <code>{{name}}</code> <code>{{role}}</code> <code>{{phone}}</code>
+      <div style="font-size:0.8rem;color:#9a3412;background:#fff7ed;padding:0.7rem;border-radius:8px;margin:0.6rem 0;">
+        Placeholders: <code>{{name}}</code> <code>{{role}}</code> <code>{{phone}}</code>
       </div>
-      <div class="form-group" style="margin-top:1rem;">
-        <label>Sender ID (from settings)</label>
-        <input type="text" id="bulkSenderPreview" readonly value="Not configured">
-      </div>
-      <div id="bulkSMSPreview" class="sms-preview"></div>
-      <button type="submit" id="sendBulkSMSBtn" class="btn" style="margin-top:1.25rem;">Send Bulk SMS</button>
+      <div id="bulkSMSPreview" style="background:#f8fafc;padding:0.8rem;border-radius:8px;font-size:0.85rem;margin-bottom:1rem;"></div>
+      <button type="submit" id="sendBulkSMSBtn" class="btn">Send Bulk SMS</button>
     </form>
   </section>
 
-  <!-- Individual SMS -->
   <section class="admin-card">
     <h3>Send Individual SMS</h3>
     <form id="individualSMSForm">
       <div class="grid">
+        <div class="form-group"><label>Name</label><input type="text" id="individualName"></div>
         <div class="form-group">
-          <label for="individualName">Recipient Name</label>
-          <input type="text" id="individualName" placeholder="Optional">
-        </div>
-        <div class="form-group">
-          <label for="individualRole">Role</label>
+          <label>Role</label>
           <select id="individualRole">
             <option value="General">General</option>
             <option value="Student">Student</option>
             <option value="Parent">Parent</option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="individualPhone">Phone Number</label>
-          <input type="tel" id="individualPhone" required placeholder="0241234567">
-        </div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="individualPhone" required placeholder="0241234567"></div>
       </div>
-      <div class="form-group" style="margin-top:1rem;">
-        <label for="individualSMSMessage">Message</label>
-        <textarea id="individualSMSMessage" rows="3" required></textarea>
-      </div>
-      <button type="submit" id="sendIndividualSMSBtn" class="btn" style="margin-top:1.25rem;">Send Individual SMS</button>
+      <div class="form-group"><label>Message</label><textarea id="individualSMSMessage" rows="3" required></textarea></div>
+      <button type="submit" id="sendIndividualSMSBtn" class="btn" style="margin-top:0.8rem;">Send SMS</button>
     </form>
   </section>
 
-  <!-- Subscribers -->
   <section class="admin-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
-      <h3>SMS Subscribers</h3>
-      <button type="button" id="refreshSubscribersBtn" class="btn btn-sm" style="background:#475569;box-shadow:none;">Refresh Subscribers</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <h3>Subscribers</h3>
+      <button type="button" id="refreshSubscribersBtn" class="btn btn-sm" style="background:#475569;">Refresh</button>
     </div>
-    <div id="smsSubscribersTable" style="margin-top:1rem;"></div>
+    <div id="smsSubscribersTable"></div>
   </section>
 
-  <!-- SMS Logs -->
   <section class="admin-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
-      <h3>Recent SMS Logs</h3>
-      <button type="button" id="refreshSMSLogsBtn" class="btn btn-sm" style="background:#475569;box-shadow:none;">Refresh Logs</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <h3>SMS Logs</h3>
+      <button type="button" id="refreshSMSLogsBtn" class="btn btn-sm" style="background:#475569;">Refresh</button>
     </div>
-    <div id="smsLogsTable" style="margin-top:1rem;"></div>
+    <div id="smsLogsTable"></div>
   </section>
 </div>
 
-<!-- ================================================================
-     TAB 5 - FEEDBACK
-================================================================ -->
+<!-- ==================== FEEDBACK TAB ==================== -->
 <div id="tab-feedback" class="tab-content">
   <section class="admin-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
-      <h3>Anonymous Feedback & Complaints</h3>
-      <button type="button" id="loadComplaintsBtn" class="btn btn-sm">Refresh Feedback List</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <h3>Anonymous Feedback</h3>
+      <button type="button" id="loadComplaintsBtn" class="btn btn-sm">Refresh</button>
     </div>
-    <div id="complaintsList" style="margin-top:1.25rem;"></div>
+    <div id="complaintsList"></div>
   </section>
 </div>
 
 </main>
 
 <footer>
-  <p>&copy; 2026 Kpembe M/A Junior High School • Admin Portal</p>
+  <p>© 2026 Kpembe M/A Junior High School • Admin Portal</p>
 </footer>
 
 <script>
-/* ==========================================================================
-   GLOBAL STATE
-========================================================================== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbyt1DpRBeydHqc1pjXTTqEvTi-Hryzl7ijp1k9P1aSEWdWbP-LmBc2QeXrMjOki7el0rQ/exec';
+
 let loadedStaffData = [];
 let loadedNewsData = [];
 let loadedSubscribers = [];
 
-const API_URL = 'https://script.google.com/macros/s/AKfycbyt1DpRBeydHqc1pjXTTqEvTi-Hryzl7ijp1k9P1aSEWdWbP-LmBc2QeXrMjOki7el0rQ/exec';
-
-/* ==========================================================================
-   TAB SWITCHING
-========================================================================== */
 function switchTab(tabId, btn) {
   document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById(tabId).classList.add('active');
   if (btn) btn.classList.add('active');
-
   if (tabId === 'tab-staff') fetchStaffList();
   if (tabId === 'tab-news') fetchNewsList();
   if (tabId === 'tab-sms') initializeSMSAdmin();
   if (tabId === 'tab-feedback') loadComplaints();
 }
 
-/* ==========================================================================
-   MOCK MODE TOGGLE (hide Class Score for Mock Examinations)
-========================================================================== */
 function updateSubjectFormForClass() {
   const isMock = document.getElementById('adminClass').value === 'Mock Examinations';
-  const header = document.getElementById('subjectHeader');
-  const rows = document.querySelectorAll('#subjectRows .subject-row');
-
-  if (isMock) {
-    header.classList.add('mock-mode');
-    rows.forEach(r => {
+  document.querySelectorAll('#subjectRows .subject-row').forEach(r => {
+    if (isMock) {
       r.classList.add('mock-mode');
-      const examInput = r.querySelector('.sub-exam');
-      if (examInput) {
-        examInput.placeholder = 'Score (0-100)';
-        examInput.max = 100;
-        examInput.required = true;
-      }
-      const caInput = r.querySelector('.sub-ca');
-      if (caInput) {
-        caInput.required = false;
-        caInput.value = '';
-      }
-    });
-  } else {
-    header.classList.remove('mock-mode');
-    rows.forEach(r => {
+      const exam = r.querySelector('.sub-exam');
+      if (exam) { exam.placeholder = 'Score (0-100)'; exam.max = 100; }
+      const ca = r.querySelector('.sub-ca');
+      if (ca) { ca.required = false; ca.value = ''; }
+    } else {
       r.classList.remove('mock-mode');
-      const examInput = r.querySelector('.sub-exam');
-      if (examInput) {
-        examInput.placeholder = 'Score (0-70)';
-        examInput.max = 70;
-      }
-      const caInput = r.querySelector('.sub-ca');
-      if (caInput) caInput.required = true;
-    });
-  }
+      const exam = r.querySelector('.sub-exam');
+      if (exam) { exam.placeholder = 'Score (0-70)'; exam.max = 70; }
+      const ca = r.querySelector('.sub-ca');
+      if (ca) ca.required = true;
+    }
+  });
 }
-
 document.getElementById('adminClass')?.addEventListener('change', updateSubjectFormForClass);
 
-/* ==========================================================================
-   SUBJECT ROWS
-========================================================================== */
 document.getElementById('addSubjectBtn')?.addEventListener('click', () => {
   const isMock = document.getElementById('adminClass').value === 'Mock Examinations';
-  const container = document.getElementById('subjectRows');
   const row = document.createElement('div');
   row.className = 'subject-row' + (isMock ? ' mock-mode' : '');
   row.innerHTML = `
     <input type="text" class="sub-title" placeholder="e.g. English Language" required>
-    <input type="number" class="sub-ca" placeholder="Score (0-30)" max="30" min="0" ${isMock ? '' : 'required'}>
-    <input type="number" class="sub-exam" placeholder="${isMock ? 'Score (0-100)' : 'Score (0-70)'}" max="${isMock ? 100 : 70}" min="0" required>
-    <button type="button" class="remove-btn" onclick="this.parentElement.remove()">×</button>
-  `;
-  container.appendChild(row);
+    <input type="number" class="sub-ca" placeholder="0-30" max="30" min="0" ${isMock ? '' : 'required'}>
+    <input type="number" class="sub-exam" placeholder="${isMock ? '0-100' : '0-70'}" max="${isMock ? 100 : 70}" min="0" required>
+    <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>`;
+  document.getElementById('subjectRows').appendChild(row);
 });
 
-/* ==========================================================================
-   RESULTS FORM SUBMIT
-========================================================================== */
 document.getElementById('uploadResultsForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const submitBtn = document.getElementById('submitResultsBtn');
+  const btn = document.getElementById('submitResultsBtn');
   const editSerial = document.getElementById('editSerial').value;
   const isMock = document.getElementById('adminClass').value === 'Mock Examinations';
-
-  setAdminLoading(submitBtn, true, editSerial ? 'Saving Changes...' : 'Submitting...');
+  setAdminLoading(btn, true, editSerial ? 'Saving...' : 'Submitting...');
 
   const subjects = [];
   document.querySelectorAll('#subjectRows .subject-row').forEach(row => {
     const title = row.querySelector('.sub-title')?.value.trim();
     const ca = parseFloat(row.querySelector('.sub-ca')?.value) || 0;
     const exam = parseFloat(row.querySelector('.sub-exam')?.value) || 0;
-    if (title) {
-      subjects.push({
-        title: title,
-        ca: isMock ? 0 : ca,
-        exam: exam,
-        score: isMock ? exam : undefined
-      });
-    }
+    if (title) subjects.push({ title, ca: isMock ? 0 : ca, exam, score: isMock ? exam : undefined });
   });
 
   const payload = {
@@ -1167,75 +731,57 @@ document.getElementById('uploadResultsForm')?.addEventListener('submit', async (
     dob: document.getElementById('adminDob').value,
     className: document.getElementById('adminClass').value,
     year: document.getElementById('adminYear').value.trim(),
-    subjects: subjects,
-    editSerial: editSerial
+    subjects,
+    editSerial
   };
 
   const res = await postData(payload);
-  setAdminLoading(submitBtn, false, editSerial ? 'Save Changes' : 'Submit & Calculate Results');
-
+  setAdminLoading(btn, false, editSerial ? 'Save Changes' : 'Submit & Calculate');
   if (res.status === 'success') {
-    alert(editSerial ? 'Results updated successfully!' : 'Results saved successfully!');
+    alert(editSerial ? 'Results updated!' : 'Results saved!');
     resetResultsForm();
-  } else {
-    alert('Error: ' + (res.message || 'Unable to save results.'));
-  }
+  } else alert('Error: ' + (res.message || 'Failed'));
 });
 
 function resetResultsForm() {
   document.getElementById('editSerial').value = '';
   document.getElementById('uploadResultsForm').reset();
   document.getElementById('formSectionTitle').innerText = 'Upload Student Examination Results';
-  document.getElementById('submitResultsBtn').querySelector('.btn-text').innerText = 'Submit & Calculate Results';
+  document.getElementById('submitResultsBtn').querySelector('.btn-text').innerText = 'Submit & Calculate';
   document.getElementById('cancelEditBtn').style.display = 'none';
   document.getElementById('subjectRows').innerHTML = `
     <div class="subject-row">
       <input type="text" class="sub-title" placeholder="e.g. English Language" required>
-      <input type="number" class="sub-ca" placeholder="Score (0-30)" max="30" min="0" required>
-      <input type="number" class="sub-exam" placeholder="Score (0-70)" max="70" min="0" required>
+      <input type="number" class="sub-ca" placeholder="0-30" max="30" min="0" required>
+      <input type="number" class="sub-exam" placeholder="0-70" max="70" min="0" required>
       <div></div>
     </div>`;
   updateSubjectFormForClass();
 }
-
 document.getElementById('cancelEditBtn')?.addEventListener('click', resetResultsForm);
 
-/* ==========================================================================
-   SEARCH RECORD (ADMIN)
-========================================================================== */
 document.getElementById('searchRecordBtn')?.addEventListener('click', async () => {
   const search = document.getElementById('manageSearchInput').value.trim();
   const className = document.getElementById('manageSearchClass').value;
-  if (!search) {
-    alert('Please enter an admission number or name.');
-    return;
-  }
-
-  const res = await postData({
-    action: 'searchResultAdmin',
-    search: search,
-    className: className
-  });
-
-  const container = document.getElementById('searchRecordResult');
+  if (!search) return alert('Enter admission number or name');
+  const res = await postData({ action: 'searchResultAdmin', search, className });
+  const box = document.getElementById('searchRecordResult');
   if (res.status === 'success' && res.result) {
     const r = res.result;
-    container.innerHTML = `
-      <div class="manage-item-card" style="margin-top:1.25rem;">
+    box.innerHTML = `
+      <div class="manage-item-card" style="margin-top:1rem;">
         <div class="manage-item-info">
           <p><strong>${escapeHTML(r.name)}</strong> (${escapeHTML(r.serial)})</p>
-          <p style="font-size:0.875rem;color:var(--admin-text-muted);">
-            Class: ${escapeHTML(r.className)} | DOB: ${escapeHTML(r.dob)} | Position: ${escapeHTML(r.position)} | Average: ${escapeHTML(r.average || '')}
+          <p style="font-size:0.85rem;color:var(--admin-text-muted);">
+            ${escapeHTML(r.className)} • DOB: ${escapeHTML(r.dob)} • Pos: ${escapeHTML(r.position)} • ${escapeHTML(r.average || '')}
           </p>
         </div>
         <div style="display:flex;gap:0.5rem;">
-          <button type="button" class="btn btn-sm" onclick='populateResultEdit(${JSON.stringify(r).replace(/'/g, "\\'")})'>Edit</button>
-          <button type="button" class="remove-btn" onclick="deleteResult('${escapeAttribute(r.serial)}','${escapeAttribute(r.className)}')">Delete</button>
+          <button class="btn btn-sm" onclick='populateResultEdit(${JSON.stringify(r).replace(/'/g,"\\'")})'>Edit</button>
+          <button class="remove-btn" onclick="deleteResult('${escapeAttribute(r.serial)}','${escapeAttribute(r.className)}')">Delete</button>
         </div>
       </div>`;
-  } else {
-    container.innerHTML = `<p style="color:#ef4444;margin-top:1rem;">${escapeHTML(res.message || 'No record found.')}</p>`;
-  }
+  } else box.innerHTML = `<p style="color:#ef4444;margin-top:1rem;">${escapeHTML(res.message || 'Not found')}</p>`;
 });
 
 window.populateResultEdit = function(r) {
@@ -1248,7 +794,6 @@ window.populateResultEdit = function(r) {
   document.getElementById('formSectionTitle').innerText = 'Edit Student Results';
   document.getElementById('submitResultsBtn').querySelector('.btn-text').innerText = 'Save Changes';
   document.getElementById('cancelEditBtn').style.display = 'inline-block';
-
   const container = document.getElementById('subjectRows');
   container.innerHTML = '';
   const isMock = r.className === 'Mock Examinations';
@@ -1259,7 +804,7 @@ window.populateResultEdit = function(r) {
       <input type="text" class="sub-title" value="${escapeAttribute(sub.title)}" required>
       <input type="number" class="sub-ca" value="${isMock ? '' : (sub.ca || '')}" max="30" min="0" ${isMock ? '' : 'required'}>
       <input type="number" class="sub-exam" value="${sub.exam || sub.total || ''}" max="${isMock ? 100 : 70}" min="0" required>
-      <button type="button" class="remove-btn" onclick="this.parentElement.remove()">×</button>`;
+      <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>`;
     container.appendChild(row);
   });
   updateSubjectFormForClass();
@@ -1267,44 +812,33 @@ window.populateResultEdit = function(r) {
 };
 
 window.deleteResult = async function(serial, className) {
-  if (!confirm('Are you sure you want to delete this result record?')) return;
+  if (!confirm('Delete this record?')) return;
   const res = await postData({ action: 'deleteResult', serial, className });
   if (res.status === 'success') {
-    alert('Record deleted.');
+    alert('Deleted');
     document.getElementById('searchRecordResult').innerHTML = '';
-  } else {
-    alert(res.message || 'Delete failed.');
-  }
+  } else alert(res.message || 'Failed');
 };
 
-/* ==========================================================================
-   ORDER OF MERIT / RANKING SLIP
-========================================================================== */
+/* ========== RANKING ========== */
 document.getElementById('generateRankingBtn')?.addEventListener('click', async () => {
   const btn = document.getElementById('generateRankingBtn');
   const className = document.getElementById('rankingClass').value;
   setAdminLoading(btn, true, 'Generating...');
-
-  const res = await postData({
-    action: 'getRanking',
-    className: className
-  });
-
+  const res = await postData({ action: 'getRanking', className });
   setAdminLoading(btn, false, 'Generate Ranking Sheet');
 
-  if (res.status !== 'success') {
-    alert(res.message || 'Unable to generate ranking.');
-    return;
-  }
+  if (res.status !== 'success') return alert(res.message || 'Failed');
 
   const list = res.data || [];
-  const year = res.year || new Date().getFullYear() + '/' + (new Date().getFullYear() + 1);
+  const year = res.year || new Date().getFullYear();
+  const isMock = res.isMock;
   const printArea = document.getElementById('rankingPrintArea');
   const preview = document.getElementById('rankingPreview');
   const printBtn = document.getElementById('printRankingBtn');
 
   if (list.length === 0) {
-    printArea.innerHTML = '<p style="color:#64748b;">No results found for this class.</p>';
+    printArea.innerHTML = '<p style="color:#64748b;">No results found.</p>';
     preview.style.display = 'block';
     printBtn.style.display = 'none';
     return;
@@ -1312,13 +846,20 @@ document.getElementById('generateRankingBtn')?.addEventListener('click', async (
 
   const rowsHtml = list.map(item => `
     <tr>
-      <td style="text-align:center;font-weight:700;">${escapeHTML(item.position)}</td>
-      <td>${escapeHTML(item.name)}</td>
-      <td>${escapeHTML(item.serial)}</td>
-      <td style="text-align:center;">${escapeHTML(item.average)}</td>
-      <td style="text-align:center;font-weight:700;">${escapeHTML(item.grade)}</td>
-    </tr>
-  `).join('');
+      <td style="font-weight:700;text-align:center;">${escapeHTML(item.position)}</td>
+      <td style="text-align:left;">${escapeHTML(item.name)}</td>
+      <td style="text-align:center;">${escapeHTML(item.serial)}</td>
+      <td style="text-align:center;">${escapeHTML(item.ENG)}</td>
+      <td style="text-align:center;">${escapeHTML(item.SCI)}</td>
+      <td style="text-align:center;">${escapeHTML(item.MATHS)}</td>
+      <td style="text-align:center;">${escapeHTML(item.SOC)}</td>
+      <td style="text-align:center;">${escapeHTML(item.CAD)}</td>
+      <td style="text-align:center;">${escapeHTML(item.RME)}</td>
+      <td style="text-align:center;">${escapeHTML(item.CAREER)}</td>
+      <td style="text-align:center;">${escapeHTML(item.COMP)}</td>
+      <td style="text-align:center;">${escapeHTML(item.GONJA)}</td>
+      <td style="font-weight:700;text-align:center;">${escapeHTML(item.average)}</td>
+    </tr>`).join('');
 
   printArea.innerHTML = `
     <div class="ranking-header">
@@ -1327,43 +868,50 @@ document.getElementById('generateRankingBtn')?.addEventListener('click', async (
       <h3>ORDER OF MERIT / RESULTS RANKING SHEET</h3>
       <p>Academic Year: ${escapeHTML(year)}</p>
     </div>
-    <table class="ranking-table">
-      <thead>
-        <tr>
-          <th style="width:70px;">Position</th>
-          <th>Name of Candidate</th>
-          <th style="width:140px;">Admission / Index No.</th>
-          <th style="width:90px;">Average</th>
-          <th style="width:70px;">Grade</th>
-        </tr>
-      </thead>
-      <tbody>${rowsHtml}</tbody>
-    </table>
-    <p style="margin-top:1.5rem;font-size:0.8rem;color:#64748b;">
-      Ranking based on 3 Best Core Subjects + 3 Best Elective Subjects.
-      Shared positions are used for identical averages.
-    </p>
-  `;
+    <div class="ranking-table-wrapper">
+      <table class="ranking-table">
+        <thead>
+          <tr>
+            <th>Pos</th>
+            <th>Name of Candidate</th>
+            <th>Index No.</th>
+            <th>ENG</th>
+            <th>SCI</th>
+            <th>MATHS</th>
+            <th>SOC</th>
+            <th>CAD</th>
+            <th>RME</th>
+            <th>CAREER</th>
+            <th>COMP</th>
+            <th>GONJA</th>
+            <th>${isMock ? 'Aggregate' : 'Total'}</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+    <p style="margin-top:1rem;font-size:0.78rem;color:#64748b;">
+      ${isMock
+        ? 'Ranking based on 4 Best Core + 2 Best Elective grades (lower Aggregate is better).'
+        : 'Ranking based on total of all 9 subjects (out of 900).'}
+      Shared positions are used for identical scores.
+    </p>`;
 
   preview.style.display = 'block';
   printBtn.style.display = 'inline-flex';
 });
 
-document.getElementById('printRankingBtn')?.addEventListener('click', () => {
-  window.print();
-});
+document.getElementById('printRankingBtn')?.addEventListener('click', () => window.print());
 
-/* ==========================================================================
-   STAFF
-========================================================================== */
+/* ========== STAFF ========== */
 async function fetchStaffList() {
   const container = document.getElementById('staffListContainer');
-  container.innerHTML = '<p style="color:#64748b;">Loading staff...</p>';
+  container.innerHTML = '<p style="color:#64748b;">Loading...</p>';
   const res = await postData({ action: 'getStaff' });
   if (res.status === 'success') {
     loadedStaffData = res.data || [];
-    if (loadedStaffData.length === 0) {
-      container.innerHTML = '<p style="color:#64748b;">No staff records yet.</p>';
+    if (!loadedStaffData.length) {
+      container.innerHTML = '<p style="color:#64748b;">No staff yet.</p>';
       return;
     }
     container.innerHTML = loadedStaffData.map(item => {
@@ -1372,44 +920,36 @@ async function fetchStaffList() {
         <div class="manage-item-card">
           <div class="manage-item-info">
             <p><strong>${escapeHTML(item.Name || '')}</strong></p>
-            <p style="font-size:0.875rem;color:var(--admin-text-muted);">${escapeHTML(item.Email || '')} • ${escapeHTML(item.Bio || '')}</p>
+            <p style="font-size:0.85rem;color:var(--admin-text-muted);">${escapeHTML(item.Email || '')} • ${escapeHTML(item.Bio || '')}</p>
           </div>
           <div style="display:flex;gap:0.5rem;">
-            <button type="button" class="btn btn-sm" onclick="populateStaffEdit('${escapeAttribute(id)}')">Edit</button>
-            <button type="button" class="remove-btn" onclick="deleteStaff('${escapeAttribute(id)}')">Delete</button>
+            <button class="btn btn-sm" onclick="populateStaffEdit('${escapeAttribute(id)}')">Edit</button>
+            <button class="remove-btn" onclick="deleteStaff('${escapeAttribute(id)}')">Delete</button>
           </div>
         </div>`;
     }).join('');
-  } else {
-    container.innerHTML = `<p style="color:#ef4444;">${escapeHTML(res.message || 'Failed to load staff.')}</p>`;
-  }
+  } else container.innerHTML = `<p style="color:#ef4444;">${escapeHTML(res.message || 'Failed')}</p>`;
 }
 
 document.getElementById('addStaffForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const submitBtn = document.getElementById('submitStaffBtn');
+  const btn = document.getElementById('submitStaffBtn');
   const editId = document.getElementById('editStaffId').value;
-  setAdminLoading(submitBtn, true, editId ? 'Saving...' : 'Adding...');
-
-  const payload = {
+  setAdminLoading(btn, true, editId ? 'Saving...' : 'Adding...');
+  const res = await postData({
     action: editId ? 'editStaff' : 'addStaff',
     id: editId,
     name: document.getElementById('staffName').value.trim(),
     email: document.getElementById('staffEmail').value.trim(),
     bio: document.getElementById('staffBio').value.trim(),
     photoUrl: document.getElementById('staffPhoto').value.trim()
-  };
-
-  const res = await postData(payload);
-  setAdminLoading(submitBtn, false, editId ? 'Save Changes' : 'Add Staff Member');
-
+  });
+  setAdminLoading(btn, false, editId ? 'Save Changes' : 'Add Staff');
   if (res.status === 'success') {
     alert(editId ? 'Staff updated!' : 'Staff added!');
     resetStaffForm();
     fetchStaffList();
-  } else {
-    alert('Error: ' + res.message);
-  }
+  } else alert('Error: ' + res.message);
 });
 
 window.populateStaffEdit = function(id) {
@@ -1425,98 +965,75 @@ window.populateStaffEdit = function(id) {
   document.getElementById('cancelStaffEditBtn').style.display = 'inline-block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
-
 document.getElementById('cancelStaffEditBtn')?.addEventListener('click', resetStaffForm);
-
 function resetStaffForm() {
   document.getElementById('editStaffId').value = '';
   document.getElementById('addStaffForm').reset();
   document.getElementById('staffFormTitle').innerText = 'Add New Staff Member';
-  document.getElementById('submitStaffBtn').querySelector('.btn-text').innerText = 'Add Staff Member';
+  document.getElementById('submitStaffBtn').querySelector('.btn-text').innerText = 'Add Staff';
   document.getElementById('cancelStaffEditBtn').style.display = 'none';
 }
-
 window.deleteStaff = async function(id) {
   if (!confirm('Delete this staff member?')) return;
   const res = await postData({ action: 'deleteStaff', id });
-  if (res.status === 'success') {
-    alert('Staff deleted.');
-    fetchStaffList();
-  } else {
-    alert(res.message || 'Delete failed.');
-  }
+  if (res.status === 'success') { alert('Deleted'); fetchStaffList(); }
+  else alert(res.message || 'Failed');
 };
 
-/* ==========================================================================
-   NEWS (UPDATED FOR MULTIPLE IMAGES)
-========================================================================== */
+/* ========== NEWS ========== */
 async function fetchNewsList() {
   const container = document.getElementById('newsListContainer');
-  container.innerHTML = '<p style="color:#64748b;">Loading news...</p>';
+  container.innerHTML = '<p style="color:#64748b;">Loading...</p>';
   const res = await postData({ action: 'getNews' });
   if (res.status === 'success') {
     loadedNewsData = res.data || [];
-    if (loadedNewsData.length === 0) {
-      container.innerHTML = '<p style="color:#64748b;">No announcements published yet.</p>';
+    if (!loadedNewsData.length) {
+      container.innerHTML = '<p style="color:#64748b;">No announcements yet.</p>';
       return;
     }
     container.innerHTML = loadedNewsData.map(item => {
-      const title = item.Title || 'Untitled';
-      const content = item.Content || '';
-      const id = item.ID || title;
+      const id = item.ID || item.Title || '';
       const imgCount = (item.ImageURL || '').split(',').filter(u => u.trim()).length;
       return `
         <div class="manage-item-card">
           <div class="manage-item-info">
-            <p><strong>${escapeHTML(title)}</strong></p>
-            <p style="font-size:0.875rem;color:var(--admin-text-muted);">
-              ${escapeHTML(content.substring(0, 110))}${content.length > 110 ? '...' : ''}
-              ${imgCount > 0 ? `<br><small style="color:var(--primary-orange);">${imgCount} image${imgCount > 1 ? 's' : ''}</small>` : ''}
+            <p><strong>${escapeHTML(item.Title || '')}</strong></p>
+            <p style="font-size:0.85rem;color:var(--admin-text-muted);">
+              ${escapeHTML((item.Content || '').substring(0, 100))}${(item.Content || '').length > 100 ? '...' : ''}
+              ${imgCount ? `<br><small style="color:var(--primary-orange);">${imgCount} image${imgCount > 1 ? 's' : ''}</small>` : ''}
             </p>
           </div>
           <div style="display:flex;gap:0.5rem;">
-            <button type="button" class="btn btn-sm" onclick="populateNewsEdit('${escapeAttribute(id)}')">Edit</button>
-            <button type="button" class="remove-btn" onclick="deleteNews('${escapeAttribute(id)}')">Delete</button>
+            <button class="btn btn-sm" onclick="populateNewsEdit('${escapeAttribute(id)}')">Edit</button>
+            <button class="remove-btn" onclick="deleteNews('${escapeAttribute(id)}')">Delete</button>
           </div>
         </div>`;
     }).join('');
-  } else {
-    container.innerHTML = `<p style="color:#ef4444;">${escapeHTML(res.message || 'Failed to load news.')}</p>`;
-  }
+  } else container.innerHTML = `<p style="color:#ef4444;">${escapeHTML(res.message || 'Failed')}</p>`;
 }
 
 document.getElementById('addNewsForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const submitBtn = document.getElementById('submitNewsBtn');
+  const btn = document.getElementById('submitNewsBtn');
   const editId = document.getElementById('editNewsId').value;
-  setAdminLoading(submitBtn, true, editId ? 'Saving Changes...' : 'Publishing...');
+  setAdminLoading(btn, true, editId ? 'Saving...' : 'Publishing...');
 
-  // Clean and join multiple image URLs
   const rawImages = document.getElementById('newsImg').value || '';
-  const cleanedImages = rawImages
-    .split(',')
-    .map(u => u.trim())
-    .filter(u => u.length > 0)
-    .join(', ');
+  const cleaned = rawImages.split(',').map(u => u.trim()).filter(Boolean).join(', ');
 
-  const payload = {
+  const res = await postData({
     action: editId ? 'editNews' : 'postNews',
     id: editId,
     title: document.getElementById('newsTitle').value,
-    imageUrl: cleanedImages,
+    imageUrl: cleaned,
     content: document.getElementById('newsContent').value
-  };
-
-  const res = await postData(payload);
-  setAdminLoading(submitBtn, false, editId ? 'Save Changes' : 'Publish Announcement');
-
+  });
+  setAdminLoading(btn, false, editId ? 'Save Changes' : 'Publish');
   if (res.status === 'success') {
-    alert(`Announcement ${editId ? 'Updated' : 'Published'}!`);
+    alert(editId ? 'Updated!' : 'Published!');
     resetNewsForm();
     fetchNewsList();
-  } else {
-    alert('Error: ' + res.message);
-  }
+  } else alert('Error: ' + res.message);
 });
 
 window.populateNewsEdit = function(id) {
@@ -1524,64 +1041,49 @@ window.populateNewsEdit = function(id) {
   if (!item) return;
   document.getElementById('editNewsId').value = item.ID || item.Title;
   document.getElementById('newsTitle').value = item.Title || '';
-  // Join existing images with comma + space for easy editing
   document.getElementById('newsImg').value = (item.ImageURL || '').split(',').map(u => u.trim()).filter(Boolean).join(', ');
   document.getElementById('newsContent').value = item.Content || '';
-  document.getElementById('newsFormTitle').innerText = 'Edit Announcement / News';
+  document.getElementById('newsFormTitle').innerText = 'Edit Announcement';
   document.getElementById('submitNewsBtn').querySelector('.btn-text').innerText = 'Save Changes';
   document.getElementById('cancelNewsEditBtn').style.display = 'inline-block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
-
 document.getElementById('cancelNewsEditBtn')?.addEventListener('click', resetNewsForm);
-
 function resetNewsForm() {
   document.getElementById('editNewsId').value = '';
   document.getElementById('addNewsForm').reset();
   document.getElementById('newsFormTitle').innerText = 'Publish Announcement / News';
-  document.getElementById('submitNewsBtn').querySelector('.btn-text').innerText = 'Publish Announcement';
+  document.getElementById('submitNewsBtn').querySelector('.btn-text').innerText = 'Publish';
   document.getElementById('cancelNewsEditBtn').style.display = 'none';
 }
-
 window.deleteNews = async function(id) {
-  if (!confirm('Are you sure you want to delete this announcement?')) return;
+  if (!confirm('Delete this announcement?')) return;
   const res = await postData({ action: 'deleteNews', id });
-  if (res.status === 'success') {
-    alert('Announcement deleted successfully!');
-    fetchNewsList();
-  } else {
-    alert('Delete failed: ' + res.message);
-  }
+  if (res.status === 'success') { alert('Deleted'); fetchNewsList(); }
+  else alert(res.message || 'Failed');
 };
 
-/* ==========================================================================
-   SMS ADMIN
-========================================================================== */
+/* ========== SMS ========== */
 async function initializeSMSAdmin() {
-  await Promise.all([
-    loadHubtelSettings(),
-    loadSMSSubscribers(),
-    loadSMSLogs()
-  ]);
+  await Promise.all([loadHubtelSettings(), loadSMSSubscribers(), loadSMSLogs()]);
   updateBulkPreview();
 }
 
 async function loadHubtelSettings() {
   const res = await postData({ action: 'getHubtelSettings' });
   if (res.status !== 'success') return;
-  const data = res.data || {};
-  document.getElementById('hubtelClientId').value = data.clientId || '';
-  document.getElementById('hubtelClientSecret').value = data.clientSecret || '';
-  document.getElementById('hubtelSenderId').value = data.senderId || '';
-  document.getElementById('hubtelEndpoint').value = data.apiEndpoint || 'https://smsc.hubtel.com/v1/messages/send';
-  document.getElementById('hubtelOrganization').value = data.organization || '';
-  document.getElementById('bulkSenderPreview').value = data.senderId || 'Not configured';
+  const d = res.data || {};
+  document.getElementById('hubtelClientId').value = d.clientId || '';
+  document.getElementById('hubtelClientSecret').value = d.clientSecret || '';
+  document.getElementById('hubtelSenderId').value = d.senderId || '';
+  document.getElementById('hubtelEndpoint').value = d.apiEndpoint || 'https://smsc.hubtel.com/v1/messages/send';
+  document.getElementById('hubtelOrganization').value = d.organization || '';
 }
 
 document.getElementById('hubtelSettingsForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const button = document.getElementById('saveHubtelBtn');
-  setAdminLoading(button, true, 'Saving...');
+  const btn = document.getElementById('saveHubtelBtn');
+  setAdminLoading(btn, true, 'Saving...');
   const res = await postData({
     action: 'saveHubtelSettings',
     clientId: document.getElementById('hubtelClientId').value.trim(),
@@ -1590,87 +1092,55 @@ document.getElementById('hubtelSettingsForm')?.addEventListener('submit', async 
     apiEndpoint: document.getElementById('hubtelEndpoint').value.trim(),
     organization: document.getElementById('hubtelOrganization').value.trim()
   });
-  setAdminLoading(button, false, 'Save Hubtel Settings');
-  if (res.status === 'success') {
-    document.getElementById('bulkSenderPreview').value = document.getElementById('hubtelSenderId').value.trim();
-    alert('Hubtel settings saved successfully.');
-  } else {
-    alert(res.message || 'Unable to save settings.');
-  }
+  setAdminLoading(btn, false, 'Save Settings');
+  if (res.status === 'success') alert('Settings saved');
+  else alert(res.message || 'Failed');
 });
 
 document.getElementById('testHubtelBtn')?.addEventListener('click', async () => {
   const btn = document.getElementById('testHubtelBtn');
   setAdminLoading(btn, true, 'Testing...');
   const res = await postData({ action: 'testHubtel' });
-  setAdminLoading(btn, false, 'Test Configuration');
-  alert(res.message || 'Hubtel test completed.');
+  setAdminLoading(btn, false, 'Test');
+  alert(res.message || 'Done');
 });
 
-/* Bulk SMS */
 document.getElementById('bulkSMSMessage')?.addEventListener('input', updateBulkPreview);
 document.getElementById('bulkAudience')?.addEventListener('change', updateBulkPreview);
 
 function updateBulkPreview() {
-  const message = document.getElementById('bulkSMSMessage')?.value || 'Dear {{name}}, your school update is ready.';
+  const message = document.getElementById('bulkSMSMessage')?.value || 'Dear {{name}}, ...';
   const audience = document.getElementById('bulkAudience')?.value || 'All';
-  const example = loadedSubscribers.find(s => {
-    const role = String(s.Role || '').trim();
-    return audience === 'All' || role === audience;
-  }) || loadedSubscribers[0] || { Name: 'Student Name', Role: 'Student', Phone: '233241234567' };
-
+  const example = loadedSubscribers.find(s => audience === 'All' || String(s.Role||'').trim() === audience) ||
+                  loadedSubscribers[0] || { Name: 'Student Name', Role: 'Student', Phone: '233241234567' };
   const preview = message
     .replace(/\{\{\s*name\s*\}\}/gi, example.Name || 'Student Name')
     .replace(/\{\{\s*role\s*\}\}/gi, example.Role || 'Student')
     .replace(/\{\{\s*phone\s*\}\}/gi, example.Phone || '233241234567');
-
-  const previewBox = document.getElementById('bulkSMSPreview');
-  if (previewBox) {
-    previewBox.innerHTML = '<strong>Preview:</strong><br>' + escapeHTML(preview);
-  }
+  const box = document.getElementById('bulkSMSPreview');
+  if (box) box.innerHTML = '<strong>Preview:</strong><br>' + escapeHTML(preview);
 }
 
 document.getElementById('bulkSMSForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const message = document.getElementById('bulkSMSMessage').value.trim();
-  if (!message) {
-    alert('Please enter the SMS message.');
-    return;
-  }
+  if (!message) return alert('Enter message');
   const audience = document.getElementById('bulkAudience').value;
-  let confirmText = 'Send this SMS to ';
-  if (audience === 'Student') confirmText += 'all active students?';
-  else if (audience === 'Parent') confirmText += 'all active parents/guardians?';
-  else if (audience === 'General') confirmText += 'all active general subscribers?';
-  else confirmText += 'all active subscribers?';
-
-  if (!confirm(confirmText)) return;
-
-  const button = document.getElementById('sendBulkSMSBtn');
-  setAdminLoading(button, true, 'Sending SMS...');
-  const res = await postData({
-    action: 'sendBulkSMS',
-    audience: audience,
-    message: message,
-    sentBy: 'Admin'
-  });
-  setAdminLoading(button, false, 'Send Bulk SMS');
-
+  if (!confirm('Send this SMS to the selected audience?')) return;
+  const btn = document.getElementById('sendBulkSMSBtn');
+  setAdminLoading(btn, true, 'Sending...');
+  const res = await postData({ action: 'sendBulkSMS', audience, message, sentBy: 'Admin' });
+  setAdminLoading(btn, false, 'Send Bulk SMS');
   if (res.status === 'success') {
-    alert('Bulk SMS processing completed.\n\nTotal recipients: ' + res.total +
-          '\nSubmitted successfully: ' + res.successCount +
-          '\nFailed: ' + res.failureCount);
+    alert(`Done!\nTotal: ${res.total}\nSuccess: ${res.successCount}\nFailed: ${res.failureCount}`);
     await Promise.all([loadSMSSubscribers(), loadSMSLogs()]);
-  } else {
-    alert(res.message || 'Bulk SMS failed.');
-  }
+  } else alert(res.message || 'Failed');
 });
 
-/* Individual SMS */
 document.getElementById('individualSMSForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const button = document.getElementById('sendIndividualSMSBtn');
-  setAdminLoading(button, true, 'Sending...');
+  const btn = document.getElementById('sendIndividualSMSBtn');
+  setAdminLoading(btn, true, 'Sending...');
   const res = await postData({
     action: 'sendIndividualSMS',
     name: document.getElementById('individualName').value.trim(),
@@ -1679,181 +1149,140 @@ document.getElementById('individualSMSForm')?.addEventListener('submit', async (
     message: document.getElementById('individualSMSMessage').value.trim(),
     sentBy: 'Admin'
   });
-  setAdminLoading(button, false, 'Send Individual SMS');
+  setAdminLoading(btn, false, 'Send SMS');
   if (res.status === 'success') {
-    alert('SMS submitted successfully.');
+    alert('SMS submitted');
     document.getElementById('individualSMSForm').reset();
     loadSMSLogs();
-  } else {
-    alert(res.message || 'Unable to send SMS.');
-  }
+  } else alert(res.message || 'Failed');
 });
 
-/* Subscribers */
 document.getElementById('refreshSubscribersBtn')?.addEventListener('click', loadSMSSubscribers);
-
 async function loadSMSSubscribers() {
   const container = document.getElementById('smsSubscribersTable');
-  const button = document.getElementById('refreshSubscribersBtn');
-  container.innerHTML = '<p style="color:#64748b;">Loading subscribers...</p>';
-  setAdminLoading(button, true, 'Loading...');
+  const btn = document.getElementById('refreshSubscribersBtn');
+  container.innerHTML = '<p style="color:#64748b;">Loading...</p>';
+  setAdminLoading(btn, true, 'Loading...');
   const res = await postData({ action: 'getSMSSubscribers' });
-  setAdminLoading(button, false, 'Refresh Subscribers');
-
+  setAdminLoading(btn, false, 'Refresh');
   if (res.status !== 'success') {
-    container.innerHTML = '<p style="color:#dc2626;">' + escapeHTML(res.message || 'Unable to load subscribers.') + '</p>';
+    container.innerHTML = `<p style="color:#dc2626;">${escapeHTML(res.message || 'Failed')}</p>`;
     return;
   }
-
   loadedSubscribers = res.data || [];
   updateSMSStats();
-
-  if (loadedSubscribers.length === 0) {
-    container.innerHTML = '<p style="color:#64748b;">No SMS subscribers yet.</p>';
+  if (!loadedSubscribers.length) {
+    container.innerHTML = '<p style="color:#64748b;">No subscribers yet.</p>';
     updateBulkPreview();
     return;
   }
-
   container.innerHTML = `
-    <table class="subscriber-table">
-      <thead>
-        <tr>
-          <th>Name</th><th>Role</th><th>Phone</th><th>Status</th><th>Date Joined</th><th>Action</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${loadedSubscribers.map(item => {
-          const role = item.Role || 'General';
-          let badge = 'badge-general';
-          if (role === 'Student') badge = 'badge-student';
-          else if (role === 'Parent') badge = 'badge-parent';
-          return `
-            <tr>
+    <div class="subscriber-table-wrapper">
+      <table class="subscriber-table">
+        <thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Status</th><th>Joined</th><th>Action</th></tr></thead>
+        <tbody>
+          ${loadedSubscribers.map(item => {
+            const role = item.Role || 'General';
+            let badge = 'badge-general';
+            if (role === 'Student') badge = 'badge-student';
+            else if (role === 'Parent') badge = 'badge-parent';
+            return `<tr>
               <td>${escapeHTML(item.Name || '')}</td>
               <td><span class="badge ${badge}">${escapeHTML(role)}</span></td>
               <td>${escapeHTML(item.Phone || '')}</td>
               <td><span class="badge badge-active">${escapeHTML(item.Status || 'Active')}</span></td>
               <td>${escapeHTML(item['Date Joined'] || '')}</td>
-              <td>
-                <button class="remove-btn" type="button" onclick="removeSMSSubscriber('${escapeAttribute(item.ID)}')">Remove</button>
-              </td>
+              <td><button class="remove-btn" onclick="removeSMSSubscriber('${escapeAttribute(item.ID)}')">Remove</button></td>
             </tr>`;
-        }).join('')}
-      </tbody>
-    </table>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
   updateBulkPreview();
 }
-
 function updateSMSStats() {
-  const total = loadedSubscribers.length;
-  const students = loadedSubscribers.filter(s => String(s.Role || '').toLowerCase() === 'student').length;
-  const parents = loadedSubscribers.filter(s => String(s.Role || '').toLowerCase() === 'parent').length;
-  const general = loadedSubscribers.filter(s => String(s.Role || '').toLowerCase() === 'general').length;
-  document.getElementById('smsTotalSubscribers').textContent = total;
-  document.getElementById('smsStudents').textContent = students;
-  document.getElementById('smsParents').textContent = parents;
-  document.getElementById('smsGeneral').textContent = general;
+  document.getElementById('smsTotalSubscribers').textContent = loadedSubscribers.length;
+  document.getElementById('smsStudents').textContent = loadedSubscribers.filter(s => String(s.Role||'').toLowerCase()==='student').length;
+  document.getElementById('smsParents').textContent = loadedSubscribers.filter(s => String(s.Role||'').toLowerCase()==='parent').length;
+  document.getElementById('smsGeneral').textContent = loadedSubscribers.filter(s => String(s.Role||'').toLowerCase()==='general').length;
 }
-
 window.removeSMSSubscriber = async function(id) {
-  if (!confirm('Remove this subscriber from SMS updates?')) return;
+  if (!confirm('Remove this subscriber?')) return;
   const res = await postData({ action: 'deleteSMSSubscriber', id });
-  if (res.status === 'success') {
-    alert('Subscriber removed.');
-    loadSMSSubscribers();
-  } else {
-    alert(res.message || 'Unable to remove subscriber.');
-  }
+  if (res.status === 'success') { alert('Removed'); loadSMSSubscribers(); }
+  else alert(res.message || 'Failed');
 };
 
-/* SMS Logs */
 document.getElementById('refreshSMSLogsBtn')?.addEventListener('click', loadSMSLogs);
-
 async function loadSMSLogs() {
   const container = document.getElementById('smsLogsTable');
-  const button = document.getElementById('refreshSMSLogsBtn');
-  container.innerHTML = '<p style="color:#64748b;">Loading SMS logs...</p>';
-  setAdminLoading(button, true, 'Loading...');
+  const btn = document.getElementById('refreshSMSLogsBtn');
+  container.innerHTML = '<p style="color:#64748b;">Loading...</p>';
+  setAdminLoading(btn, true, 'Loading...');
   const res = await postData({ action: 'getSMSLogs' });
-  setAdminLoading(button, false, 'Refresh Logs');
-
+  setAdminLoading(btn, false, 'Refresh');
   if (res.status !== 'success') {
-    container.innerHTML = '<p style="color:#dc2626;">Unable to load SMS logs.</p>';
+    container.innerHTML = '<p style="color:#dc2626;">Unable to load logs.</p>';
     return;
   }
-
   const logs = res.data || [];
-  if (logs.length === 0) {
+  if (!logs.length) {
     container.innerHTML = '<p style="color:#64748b;">No SMS activity yet.</p>';
     return;
   }
-
   container.innerHTML = `
-    <table class="subscriber-table">
-      <thead>
-        <tr>
-          <th>Date</th><th>Type</th><th>Recipient</th><th>Name</th><th>Role</th><th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${logs.map(log => `
-          <tr>
-            <td>${escapeHTML(log.Date || '')}</td>
-            <td>${escapeHTML(log.Type || '')}</td>
-            <td>${escapeHTML(log.Recipient || '')}</td>
-            <td>${escapeHTML(log['Recipient Name'] || '')}</td>
-            <td>${escapeHTML(log.Role || '')}</td>
-            <td>
-              <span class="${(log.Status || '').toLowerCase().includes('failed') ? 'sms-status-failed' : 'sms-status-success'}">
+    <div class="subscriber-table-wrapper">
+      <table class="subscriber-table">
+        <thead><tr><th>Date</th><th>Type</th><th>Recipient</th><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+        <tbody>
+          ${logs.map(log => `
+            <tr>
+              <td>${escapeHTML(log.Date || '')}</td>
+              <td>${escapeHTML(log.Type || '')}</td>
+              <td>${escapeHTML(log.Recipient || '')}</td>
+              <td>${escapeHTML(log['Recipient Name'] || '')}</td>
+              <td>${escapeHTML(log.Role || '')}</td>
+              <td style="color:${(log.Status||'').toLowerCase().includes('failed')?'#dc2626':'#15803d'};font-weight:700;">
                 ${escapeHTML(log.Status || '')}
-              </span>
-            </td>
-          </tr>`).join('')}
-      </tbody>
-    </table>`;
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
 }
 
-/* ==========================================================================
-   FEEDBACK
-========================================================================== */
+/* ========== FEEDBACK ========== */
 document.getElementById('loadComplaintsBtn')?.addEventListener('click', loadComplaints);
-
 async function loadComplaints() {
   const btn = document.getElementById('loadComplaintsBtn');
   const container = document.getElementById('complaintsList');
   setAdminLoading(btn, true, 'Loading...');
   const res = await postData({ action: 'getComplaints' });
-  setAdminLoading(btn, false, 'Refresh Feedback List');
+  setAdminLoading(btn, false, 'Refresh');
   container.innerHTML = '';
-
-  if (res.data && res.data.length > 0) {
-    const complaints = [...res.data].reverse();
-    complaints.forEach(item => {
+  if (res.data && res.data.length) {
+    [...res.data].reverse().forEach(item => {
       const card = document.createElement('div');
       card.style.cssText = 'background:#f8fafc;border:1px solid var(--admin-border);border-radius:10px;padding:1rem;margin-bottom:0.8rem;';
-      const message = document.createElement('p');
-      message.textContent = item.Message || item.message || '';
-      const timestamp = document.createElement('small');
-      timestamp.style.cssText = 'color:var(--admin-text-muted);display:block;margin-top:0.5rem;';
-      timestamp.textContent = item.Timestamp || item.timestamp || '';
-      card.appendChild(message);
-      card.appendChild(timestamp);
+      const msg = document.createElement('p');
+      msg.textContent = item.Message || item.message || '';
+      const ts = document.createElement('small');
+      ts.style.cssText = 'color:var(--admin-text-muted);display:block;margin-top:0.5rem;';
+      ts.textContent = item.Timestamp || item.timestamp || '';
+      card.appendChild(msg);
+      card.appendChild(ts);
       container.appendChild(card);
     });
   } else {
-    container.innerHTML = '<p style="color:#64748b;">No feedback entries received yet.</p>';
+    container.innerHTML = '<p style="color:#64748b;">No feedback yet.</p>';
   }
 }
 
-/* ==========================================================================
-   SHARED HELPERS
-========================================================================== */
+/* ========== HELPERS ========== */
 function setAdminLoading(button, loading, text) {
   if (!button) return;
   if (loading) {
-    if (!button.dataset.originalText) {
-      button.dataset.originalText = button.innerText;
-    }
+    if (!button.dataset.originalText) button.dataset.originalText = button.innerText;
     button.disabled = true;
     button.classList.add('is-loading');
     button.innerText = text || 'Loading...';
@@ -1867,7 +1296,7 @@ function setAdminLoading(button, loading, text) {
 
 async function postData(data) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
+  const timeout = setTimeout(() => controller.abort(), 18000);
   try {
     const res = await fetch(API_URL, {
       method: 'POST',
@@ -1876,38 +1305,22 @@ async function postData(data) {
       cache: 'no-store',
       signal: controller.signal
     });
-    if (!res.ok) throw new Error(`Server returned HTTP ${res.status}`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     return await res.json();
   } catch (e) {
-    if (e.name === 'AbortError') {
-      return { status: 'error', message: 'The request took too long. Please try again.' };
-    }
-    return { status: 'error', message: 'Network connection error. Please check your internet connection and try again.' };
-  } finally {
-    clearTimeout(timeout);
-  }
+    if (e.name === 'AbortError') return { status: 'error', message: 'Request timed out. Try again.' };
+    return { status: 'error', message: 'Network error. Check connection.' };
+  } finally { clearTimeout(timeout); }
 }
 
-function escapeHTML(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
+function escapeHTML(v) {
+  return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+function escapeAttribute(v) {
+  return String(v ?? '').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');
 }
 
-function escapeAttribute(value) {
-  return String(value ?? '')
-    .replace(/\\/g, '\\\\')
-    .replace(/'/g, "\\'")
-    .replace(/"/g, '&quot;');
-}
-
-/* Initialise subject form state on load */
-document.addEventListener('DOMContentLoaded', () => {
-  updateSubjectFormForClass();
-});
+document.addEventListener('DOMContentLoaded', () => updateSubjectFormForClass());
 </script>
 </body>
 </html>

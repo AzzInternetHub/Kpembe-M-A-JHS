@@ -5,12 +5,12 @@
  * - Multiple images support (comma-separated)
  * - News always sorted newest first
  * - Fast loading with cache + parallel requests
- * - Shows grading system on results (no WAEC text)
+ * - Shows the correct grading system on results
  */
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbyt1DpRBeydHqc1pjXTTqEvTi-Hryzl7ijp1k9P1aSEWdWbP-LmBc2QeXrMjOki7el0rQ/exec';
 const API_TIMEOUT = 12000;
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
@@ -289,7 +289,7 @@ function displayResults(data) {
         <td>${escapeHTML(sub.exam)}</td>
         <td style="font-weight:700;color:var(--primary-orange);">${escapeHTML(sub.total)}</td>
         <td><strong>${escapeHTML(sub.grade)}</strong></td>
-        <td>${escapeHTML(sub.remark || sub.interp || '')}</td>
+        <td>${escapeHTML(sub.remark || '')}</td>
       </tr>`).join('');
   } else {
     tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">No subject results found.</td></tr>`;
@@ -302,27 +302,63 @@ function displayResults(data) {
       <p><strong>Class Rank Position:</strong> ${escapeHTML(data.position)}</p>
     </div>
 
-    <div style="margin-top:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;">
-      <h4 style="margin:0 0 0.8rem;font-size:0.95rem;color:#0f172a;">Grading System</h4>
+    <div style="margin-top:1.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem;">
+      <h4 style="margin:0 0 0.9rem;font-size:0.98rem;color:#0f172a;font-weight:700;">Grading System</h4>
       <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;font-size:0.82rem;min-width:320px;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.84rem;min-width:340px;">
           <thead>
             <tr style="background:#f1f5f9;">
-              <th style="padding:0.5rem;border:1px solid #cbd5e1;text-align:left;">Marks</th>
-              <th style="padding:0.5rem;border:1px solid #cbd5e1;text-align:center;">Grade</th>
-              <th style="padding:0.5rem;border:1px solid #cbd5e1;text-align:left;">Remarks</th>
+              <th style="padding:0.55rem 0.6rem;border:1px solid #cbd5e1;text-align:left;">Marks (%)</th>
+              <th style="padding:0.55rem 0.6rem;border:1px solid #cbd5e1;text-align:center;">Grade</th>
+              <th style="padding:0.55rem 0.6rem;border:1px solid #cbd5e1;text-align:left;">Interpretation</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td style="padding:0.45rem;border:1px solid #e2e8f0;">90 – 100%</td><td style="padding:0.45rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#16a34a;">1</td><td style="padding:0.45rem;border:1px solid #e2e8f0;">Highest</td></tr>
-            <tr><td style="padding:0.45rem;border:1px solid #e2e8f0;">80 – 89%</td><td style="padding:0.45rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#16a34a;">2</td><td style="padding:0.45rem;border:1px solid #e2e8f0;">Higher</td></tr>
-            <tr><td style="padding:0.45rem;border:1px solid #e2e8f0;">70 – 79%</td><td style="padding:0.45rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#16a34a;">3</td><td style="padding:0.45rem;border:1px solid #e2e8f0;">High</td></tr>
-            <tr style="background:#fefce8;"><td style="padding:0.45rem;border:1px solid #e2e8f0;">60 – 69%</td><td style="padding:0.45rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;">4</td><td style="padding:0.45rem;border:1px solid #e2e8f0;">High Average</td></tr>
-            <tr style="background:#fefce8;"><td style="padding:0.45rem;border:1px solid #e2e8f0;">55 – 59%</td><td style="padding:0.45rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;">5</td><td style="padding:0.45rem;border:1px solid #e2e8f0;">Average</td></tr>
-            <tr style="background:#fefce8;"><td style="padding:0.45rem;border:1px solid #e2e8f0;">50 – 54%</td><td style="padding:0.45rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;">6</td><td style="padding:0.45rem;border:1px solid #e2e8f0;">Low Average</td></tr>
-            <tr><td style="padding:0.45rem;border:1px solid #e2e8f0;">40 – 49%</td><td style="padding:0.45rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#dc2626;">7</td><td style="padding:0.45rem;border:1px solid #e2e8f0;">Low</td></tr>
-            <tr><td style="padding:0.45rem;border:1px solid #e2e8f0;">35 – 39%</td><td style="padding:0.45rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#dc2626;">8</td><td style="padding:0.45rem;border:1px solid #e2e8f0;">Lower</td></tr>
-            <tr><td style="padding:0.45rem;border:1px solid #e2e8f0;">0 – 34%</td><td style="padding:0.45rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#dc2626;">9</td><td style="padding:0.45rem;border:1px solid #e2e8f0;">Lowest</td></tr>
+            <tr>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">90 – 100</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#16a34a;">1</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Highest</td>
+            </tr>
+            <tr>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">80 – 89</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#16a34a;">2</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Higher</td>
+            </tr>
+            <tr>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">70 – 79</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#16a34a;">3</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">High</td>
+            </tr>
+            <tr style="background:#fefce8;">
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">65 – 69</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;">4</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">High Average</td>
+            </tr>
+            <tr style="background:#fefce8;">
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">60 – 64</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;">5</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Average</td>
+            </tr>
+            <tr style="background:#fefce8;">
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">55 – 59</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;">6</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Low Average</td>
+            </tr>
+            <tr>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">50 – 54</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#dc2626;">7</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Low</td>
+            </tr>
+            <tr>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">40 – 49</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#dc2626;">8</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Lower</td>
+            </tr>
+            <tr>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">0 – 39</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#dc2626;">9</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Lowest</td>
+            </tr>
           </tbody>
         </table>
       </div>

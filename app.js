@@ -6,11 +6,12 @@
  * - News always sorted newest first
  * - Fast loading with cache + parallel requests
  * - Shows the correct grading system on results
+ * - Fixed PDF download for public results
  */
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbyt1DpRBeydHqc1pjXTTqEvTi-Hryzl7ijp1k9P1aSEWdWbP-LmBc2QeXrMjOki7el0rQ/exec';
 const API_TIMEOUT = 12000;
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
@@ -146,38 +147,82 @@ function initSMSSignup() {
   });
 }
 
-/* ====================== PDF ====================== */
+/* ====================== PDF DOWNLOAD (FIXED) ====================== */
 function initPDFDownload() {
   const pdfBtn = document.getElementById('downloadPdfBtn');
   if (!pdfBtn) return;
 
-  pdfBtn.addEventListener('click', () => {
-    const element = document.getElementById('pdfContent');
-    if (!element) {
-      alert('There is no result report available to download.');
+  pdfBtn.addEventListener('click', async () => {
+    // Use the main results container that is already displayed
+    const element = document.getElementById('reportContainer') || document.getElementById('pdfContent');
+    
+    if (!element || element.style.display === 'none') {
+      alert('Please check a result first before downloading.');
       return;
     }
-
-    const opt = {
-      margin: [0.5, 0.5, 0.5, 0.5],
-      filename: 'Kpembe_JHS_Result_Report.pdf',
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true, allowTaint: true, logging: false, letterRendering: true, scrollY: 0, scrollX: 0 },
-      jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-    };
 
     const originalText = pdfBtn.innerHTML;
     pdfBtn.innerHTML = '<span class="spinner"></span> Generating PDF...';
     pdfBtn.disabled = true;
 
-    html2pdf().set(opt).from(element).save()
-      .then(() => { pdfBtn.innerHTML = originalText; pdfBtn.disabled = false; })
-      .catch(err => {
-        console.error(err);
-        alert('Could not generate PDF directly. Taking a screenshot is recommended on this browser.');
-        pdfBtn.innerHTML = originalText;
-        pdfBtn.disabled = false;
-      });
+    try {
+      // Create a clean clone for better PDF quality
+      const clone = element.cloneNode(true);
+      clone.style.display = 'block';
+      clone.style.width = '800px';
+      clone.style.padding = '20px';
+      clone.style.background = '#ffffff';
+      clone.style.color = '#000000';
+      clone.id = 'temp-pdf-clone';
+
+      // Temporarily add to body
+      document.body.appendChild(clone);
+
+      const opt = {
+        margin:       [0.4, 0.4, 0.4, 0.4],
+        filename:     `Kpembe_JHS_Result_${Date.now()}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { 
+          scale: 2,
+          useCORS: true,
+          allowTaint: true,
+          logging: false,
+          letterRendering: true,
+          scrollY: 0,
+          scrollX: 0,
+          backgroundColor: '#ffffff'
+        },
+        jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' },
+        pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+      };
+
+      await html2pdf().set(opt).from(clone).save();
+
+      // Clean up
+      document.body.removeChild(clone);
+      pdfBtn.innerHTML = originalText;
+      pdfBtn.disabled = false;
+
+    } catch (err) {
+      console.error('PDF Generation Error:', err);
+      
+      // Fallback: try the original element
+      try {
+        await html2pdf().set({
+          margin: [0.5, 0.5, 0.5, 0.5],
+          filename: 'Kpembe_JHS_Result_Report.pdf',
+          image: { type: 'jpeg', quality: 0.95 },
+          html2canvas: { scale: 1.5, useCORS: true, allowTaint: true },
+          jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+        }).from(element).save();
+      } catch (err2) {
+        console.error(err2);
+        alert('Could not generate PDF on this device.\n\nPlease take a screenshot of the results instead.');
+      }
+
+      pdfBtn.innerHTML = originalText;
+      pdfBtn.disabled = false;
+    }
   });
 }
 
@@ -270,6 +315,11 @@ function displayResults(data) {
   if (!container || !detailsDiv || !tbody || !summaryDiv) return;
 
   const isMock = (data.className || '').toLowerCase().includes('mock');
+
+  // Make container clean for PDF
+  container.style.background = '#ffffff';
+  container.style.padding = '1.2rem';
+  container.style.borderRadius = '12px';
 
   detailsDiv.innerHTML = `
     <div style="margin-bottom:1rem;background:var(--light-bg);padding:0.85rem;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">

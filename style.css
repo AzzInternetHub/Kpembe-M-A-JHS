@@ -317,7 +317,6 @@ header {
   transform: none;
 }
 
-/* Dynamic Spinner Icon Animation */
 .spinner {
   width: 16px;
   height: 16px;
@@ -642,6 +641,6 @@ footer strong {
     font-size: 0.95rem;
   }
   footer {
-    padding-bottom: 85px; /* Ensures clear separation above bottom nav */
+    padding-bottom: 85px;
   }
 }

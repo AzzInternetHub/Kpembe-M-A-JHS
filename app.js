@@ -153,7 +153,6 @@ function initPDFDownload() {
   if (!pdfBtn) return;
 
   pdfBtn.addEventListener('click', async () => {
-    // Use the main results container that is already displayed
     const element = document.getElementById('reportContainer') || document.getElementById('pdfContent');
     
     if (!element || element.style.display === 'none') {
@@ -166,7 +165,6 @@ function initPDFDownload() {
     pdfBtn.disabled = true;
 
     try {
-      // Create a clean clone for better PDF quality
       const clone = element.cloneNode(true);
       clone.style.display = 'block';
       clone.style.width = '800px';
@@ -175,7 +173,6 @@ function initPDFDownload() {
       clone.style.color = '#000000';
       clone.id = 'temp-pdf-clone';
 
-      // Temporarily add to body
       document.body.appendChild(clone);
 
       const opt = {
@@ -198,7 +195,6 @@ function initPDFDownload() {
 
       await html2pdf().set(opt).from(clone).save();
 
-      // Clean up
       document.body.removeChild(clone);
       pdfBtn.innerHTML = originalText;
       pdfBtn.disabled = false;
@@ -206,7 +202,6 @@ function initPDFDownload() {
     } catch (err) {
       console.error('PDF Generation Error:', err);
       
-      // Fallback: try the original element
       try {
         await html2pdf().set({
           margin: [0.5, 0.5, 0.5, 0.5],
@@ -316,7 +311,6 @@ function displayResults(data) {
 
   const isMock = (data.className || '').toLowerCase().includes('mock');
 
-  // Make container clean for PDF
   container.style.background = '#ffffff';
   container.style.padding = '1.2rem';
   container.style.borderRadius = '12px';
@@ -345,7 +339,6 @@ function displayResults(data) {
     tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">No subject results found.</td></tr>`;
   }
 
-  // Summary + Grading System
   summaryDiv.innerHTML = `
     <div style="margin-top:1rem;padding:0.85rem;background:var(--light-orange);border-radius:var(--radius-sm);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
       <p><strong>${isMock ? 'Aggregate' : 'Overall Total Score'}:</strong> ${escapeHTML(data.average || data.totalScore)}</p>
@@ -512,7 +505,6 @@ function renderNews(data) {
     return;
   }
 
-  // Always sort newest first
   const sorted = [...data].sort((a, b) => {
     const dA = new Date(a.Date || a.date || 0);
     const dB = new Date(b.Date || b.date || 0);

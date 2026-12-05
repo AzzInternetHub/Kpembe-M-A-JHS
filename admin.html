@@ -297,6 +297,7 @@ header {
 .badge-active { background: #dcfce7; color: #166534; }
 .badge-student { background: #dbeafe; color: #1d4ed8; }
 .badge-parent { background: #fef3c7; color: #92400e; }
+.badge-teacher { background: #f3e8ff; color: #6b21a8; }
 .badge-general { background: #f1f5f9; color: #475569; }
 
 footer {
@@ -321,7 +322,7 @@ footer {
 
 @media (min-width: 640px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
-  .sms-stat-grid { grid-template-columns: repeat(4, 1fr); }
+  .sms-stat-grid { grid-template-columns: repeat(5, 1fr); }
   .subject-rows-header {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr 48px;
@@ -347,6 +348,45 @@ footer {
 </style>
 </head>
 <body>
+
+<!-- ==================== ADMIN LOGIN OVERLAY ==================== -->
+<div id="adminLoginOverlay" style="
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+">
+  <div style="
+    background: white;
+    border-radius: 20px;
+    padding: 2.2rem 1.8rem;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+  ">
+    <div style="text-align:center; margin-bottom: 1.8rem;">
+      <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🔒</div>
+      <h2 style="margin:0; font-size:1.35rem; font-weight:800; color:#0f172a;">Admin Login</h2>
+      <p style="margin:0.4rem 0 0; color:#64748b; font-size:0.9rem;">Enter the admin password to continue</p>
+    </div>
+
+    <div class="form-group">
+      <label style="font-size:0.8rem; font-weight:700; color:#64748b;">Password</label>
+      <input type="password" id="adminPasswordInput" placeholder="Enter admin password" 
+             style="width:100%; padding:0.9rem 1rem; border:1.5px solid #e2e8f0; border-radius:12px; font-size:1rem; margin-top:0.4rem;">
+    </div>
+
+    <button id="adminLoginBtn" class="btn" style="width:100%; margin-top:1.2rem; padding:0.95rem;">
+      Unlock Admin Panel
+    </button>
+
+    <p id="loginError" style="color:#dc2626; font-size:0.85rem; text-align:center; margin-top:1rem; display:none;"></p>
+  </div>
+</div>
 
 <header>
   <div class="admin-nav-bar">
@@ -554,13 +594,14 @@ footer {
 <div id="tab-sms" class="tab-content">
   <div class="sms-admin-hero">
     <h2>SMS Management</h2>
-    <p>Configure Hubtel and send messages to parents & students</p>
+    <p>Configure Hubtel and send messages to parents, students & teachers</p>
   </div>
 
   <div class="sms-stat-grid">
     <div class="sms-stat"><strong id="smsTotalSubscribers">0</strong><span>Total</span></div>
     <div class="sms-stat"><strong id="smsStudents">0</strong><span>Students</span></div>
     <div class="sms-stat"><strong id="smsParents">0</strong><span>Parents</span></div>
+    <div class="sms-stat"><strong id="smsTeachers">0</strong><span>Teachers</span></div>
     <div class="sms-stat"><strong id="smsGeneral">0</strong><span>General</span></div>
   </div>
 
@@ -590,6 +631,7 @@ footer {
           <option value="All">All Active</option>
           <option value="Student">Students</option>
           <option value="Parent">Parents</option>
+          <option value="Teacher">Teachers</option>
           <option value="General">General</option>
         </select>
       </div>
@@ -616,6 +658,7 @@ footer {
             <option value="General">General</option>
             <option value="Student">Student</option>
             <option value="Parent">Parent</option>
+            <option value="Teacher">Teacher</option>
           </select>
         </div>
         <div class="form-group"><label>Phone</label><input type="tel" id="individualPhone" required placeholder="0241234567"></div>
@@ -665,6 +708,52 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbyt1DpRBeydHqc1pjXTTqEv
 let loadedStaffData = [];
 let loadedNewsData = [];
 let loadedSubscribers = [];
+
+const LOGIN_KEY = 'kpembe_admin_session';
+
+function checkAdminSession() {
+  const session = sessionStorage.getItem(LOGIN_KEY);
+  if (session === 'authenticated') {
+    document.getElementById('adminLoginOverlay').style.display = 'none';
+  } else {
+    document.getElementById('adminLoginOverlay').style.display = 'flex';
+  }
+}
+
+document.getElementById('adminLoginBtn')?.addEventListener('click', async () => {
+  const password = document.getElementById('adminPasswordInput').value;
+  const errorEl = document.getElementById('loginError');
+  const btn = document.getElementById('adminLoginBtn');
+
+  if (!password) {
+    errorEl.style.display = 'block';
+    errorEl.textContent = 'Please enter the password';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Verifying...';
+
+  const res = await postData({ action: 'verifyAdminPassword', password });
+
+  if (res.status === 'success') {
+    sessionStorage.setItem(LOGIN_KEY, 'authenticated');
+    document.getElementById('adminLoginOverlay').style.display = 'none';
+  } else {
+    errorEl.style.display = 'block';
+    errorEl.textContent = 'Incorrect password. Please try again.';
+    document.getElementById('adminPasswordInput').value = '';
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Unlock Admin Panel';
+});
+
+document.getElementById('adminPasswordInput')?.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') {
+    document.getElementById('adminLoginBtn').click();
+  }
+});
 
 function switchTab(tabId, btn) {
   document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
@@ -1186,6 +1275,7 @@ async function loadSMSSubscribers() {
             let badge = 'badge-general';
             if (role === 'Student') badge = 'badge-student';
             else if (role === 'Parent') badge = 'badge-parent';
+            else if (role === 'Teacher') badge = 'badge-teacher';
             return `<tr>
               <td>${escapeHTML(item.Name || '')}</td>
               <td><span class="badge ${badge}">${escapeHTML(role)}</span></td>
@@ -1204,6 +1294,7 @@ function updateSMSStats() {
   document.getElementById('smsTotalSubscribers').textContent = loadedSubscribers.length;
   document.getElementById('smsStudents').textContent = loadedSubscribers.filter(s => String(s.Role||'').toLowerCase()==='student').length;
   document.getElementById('smsParents').textContent = loadedSubscribers.filter(s => String(s.Role||'').toLowerCase()==='parent').length;
+  document.getElementById('smsTeachers').textContent = loadedSubscribers.filter(s => String(s.Role||'').toLowerCase()==='teacher').length;
   document.getElementById('smsGeneral').textContent = loadedSubscribers.filter(s => String(s.Role||'').toLowerCase()==='general').length;
 }
 window.removeSMSSubscriber = async function(id) {
@@ -1320,7 +1411,10 @@ function escapeAttribute(v) {
   return String(v ?? '').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');
 }
 
-document.addEventListener('DOMContentLoaded', () => updateSubjectFormForClass());
+document.addEventListener('DOMContentLoaded', () => {
+  checkAdminSession();
+  updateSubjectFormForClass();
+});
 </script>
 </body>
 </html>

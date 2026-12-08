@@ -644,3 +644,78 @@ footer strong {
     padding-bottom: 85px;
   }
 }
+
+/* ================================================================
+   PRINT STYLES – Ensures full results appear when printing
+================================================================ */
+@media print {
+  body {
+    background: white !important;
+    background-image: none !important;
+    color: black !important;
+    font-size: 12pt !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  header,
+  .mobile-nav,
+  .pwa-floating-widget,
+  #downloadPdfBtn,
+  .btn,
+  footer,
+  .click-hint-banner,
+  .theme-toggle-btn {
+    display: none !important;
+  }
+
+  main.container {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .card,
+  .results-card,
+  #reportContainer {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: white !important;
+  }
+
+  #resultsTable {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 10pt !important;
+    page-break-inside: auto;
+  }
+
+  #resultsTable th,
+  #resultsTable td {
+    padding: 6px 4px !important;
+    border: 1px solid #ccc !important;
+  }
+
+  #resultsTable thead {
+    display: table-header-group;
+  }
+
+  #resultsTable tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  .results-header {
+    page-break-after: avoid;
+  }
+
+  #summaryDetails {
+    page-break-inside: avoid;
+  }
+
+  #summaryDetails > div:last-child {
+    page-break-inside: avoid;
+  }
+}

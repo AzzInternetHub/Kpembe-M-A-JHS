@@ -719,3 +719,18 @@ footer strong {
     page-break-inside: avoid;
   }
 }
+
+/* Extra help for PDF generation on mobile */
+#temp-pdf-clone #resultsTable {
+  width: 100% !important;
+  min-width: 0 !important;
+  table-layout: fixed !important;
+}
+
+#temp-pdf-clone #resultsTable th,
+#temp-pdf-clone #resultsTable td {
+  word-break: break-word;
+  white-space: normal !important;
+  font-size: 9.5px !important;
+  padding: 3px 2px !important;
+}

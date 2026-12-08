@@ -6,7 +6,7 @@
  * - News always sorted newest first
  * - Fast loading with cache + parallel requests
  * - Shows the correct grading system on results
- * - Fixed PDF download for public results (multi-page safe)
+ * - Mobile-friendly PDF download (full table visible)
  */
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbyt1DpRBeydHqc1pjXTTqEvTi-Hryzl7ijp1k9P1aSEWdWbP-LmBc2QeXrMjOki7el0rQ/exec';
@@ -147,7 +147,7 @@ function initSMSSignup() {
   });
 }
 
-/* ====================== PDF DOWNLOAD (MULTI-PAGE SAFE) ====================== */
+/* ====================== PDF DOWNLOAD (MOBILE-FRIENDLY) ====================== */
 function initPDFDownload() {
   const pdfBtn = document.getElementById('downloadPdfBtn');
   if (!pdfBtn) return;
@@ -165,30 +165,74 @@ function initPDFDownload() {
     pdfBtn.disabled = true;
 
     try {
+      // Create a clean clone optimized for A4
       const clone = element.cloneNode(true);
-      clone.style.display = 'block';
-      clone.style.width = '210mm';
-      clone.style.maxWidth = '210mm';
-      clone.style.padding = '12mm';
-      clone.style.background = '#ffffff';
-      clone.style.color = '#000000';
-      clone.style.boxSizing = 'border-box';
       clone.id = 'temp-pdf-clone';
+      
+      // Force A4-friendly layout
+      clone.style.cssText = `
+        display: block !important;
+        width: 190mm !important;
+        max-width: 190mm !important;
+        padding: 8mm !important;
+        margin: 0 auto !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-sizing: border-box !important;
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+      `;
 
-      // Force all content to be visible
+      // Make the table fit by reducing size
+      const table = clone.querySelector('#resultsTable');
+      if (table) {
+        table.style.cssText = `
+          width: 100% !important;
+          min-width: 0 !important;
+          font-size: 9.5px !important;
+          border-collapse: collapse !important;
+        `;
+        
+        // Reduce padding in cells
+        table.querySelectorAll('th, td').forEach(cell => {
+          cell.style.padding = '4px 3px';
+          cell.style.fontSize = '9.5px';
+          cell.style.whiteSpace = 'nowrap';
+        });
+      }
+
+      // Make header smaller
+      const header = clone.querySelector('.results-header');
+      if (header) {
+        header.style.marginBottom = '8px';
+        header.querySelectorAll('h2, h3, p').forEach(el => {
+          el.style.fontSize = el.tagName === 'H2' ? '14px' : '11px';
+          el.style.margin = '2px 0';
+        });
+      }
+
+      // Make summary and grading system more compact
+      const summary = clone.querySelector('#summaryDetails');
+      if (summary) {
+        summary.style.fontSize = '10px';
+      }
+
+      // Force everything visible
       clone.querySelectorAll('*').forEach(el => {
         el.style.visibility = 'visible';
         el.style.opacity = '1';
+        el.style.overflow = 'visible';
       });
 
+      // Temporarily add to body
       document.body.appendChild(clone);
 
       const opt = {
-        margin:       [8, 8, 8, 8],
+        margin:       [6, 6, 6, 6],
         filename:     `Kpembe_JHS_Result_${Date.now()}.pdf`,
         image:        { type: 'jpeg', quality: 0.98 },
         html2canvas:  { 
-          scale: 2,
+          scale: 2.2,
           useCORS: true,
           allowTaint: true,
           logging: false,
@@ -196,21 +240,31 @@ function initPDFDownload() {
           scrollY: 0,
           scrollX: 0,
           backgroundColor: '#ffffff',
-          windowWidth: 800
+          windowWidth: 794,
+          width: 794
         },
-        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        pagebreak:    { mode: ['css', 'legacy'], avoid: ['.results-header', 'tr', '#summaryDetails'] }
+        jsPDF:        { 
+          unit: 'mm', 
+          format: 'a4', 
+          orientation: 'portrait',
+          compress: true
+        },
+        pagebreak:    { 
+          mode: ['css', 'legacy'], 
+          avoid: ['.results-header', 'tr', '#summaryDetails', '.results-card'] 
+        }
       };
 
       await html2pdf().set(opt).from(clone).save();
 
+      // Clean up
       document.body.removeChild(clone);
       pdfBtn.innerHTML = originalText;
       pdfBtn.disabled = false;
 
     } catch (err) {
       console.error('PDF Generation Error:', err);
-      alert('Could not generate PDF on this device.\nPlease try again or take a screenshot.');
+      alert('Could not generate PDF properly on this device.\n\nPlease try again or take a screenshot of the results.');
       pdfBtn.innerHTML = originalText;
       pdfBtn.disabled = false;
     }

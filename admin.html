@@ -310,14 +310,55 @@ footer {
   margin-top: 2rem;
 }
 
+/* ==================== IMPROVED PRINT STYLES ==================== */
 @media print {
-  body * { visibility: hidden; }
-  #rankingPrintArea, #rankingPrintArea * { visibility: visible; }
-  #rankingPrintArea {
-    position: absolute; left: 0; top: 0; width: 100%;
-    padding: 0; margin: 0; border: none;
+  body * {
+    visibility: hidden;
   }
-  .no-print { display: none !important; }
+
+  #rankingPrintArea,
+  #rankingPrintArea * {
+    visibility: visible;
+  }
+
+  #rankingPrintArea {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 10mm;
+    margin: 0;
+    border: none;
+    background: white;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .ranking-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 9pt !important;
+  }
+
+  .ranking-table th,
+  .ranking-table td {
+    padding: 4px 3px !important;
+    border: 1px solid #999 !important;
+  }
+
+  .ranking-table thead {
+    display: table-header-group;
+  }
+
+  .ranking-table tr {
+    page-break-inside: avoid;
+  }
+
+  .ranking-header {
+    page-break-after: avoid;
+  }
 }
 
 @media (min-width: 640px) {

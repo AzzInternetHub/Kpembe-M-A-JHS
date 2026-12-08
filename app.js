@@ -6,7 +6,7 @@
  * - News always sorted newest first
  * - Fast loading with cache + parallel requests
  * - Shows the correct grading system on results
- * - Fixed PDF download for public results
+ * - Fixed PDF download for public results (multi-page safe)
  */
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbyt1DpRBeydHqc1pjXTTqEvTi-Hryzl7ijp1k9P1aSEWdWbP-LmBc2QeXrMjOki7el0rQ/exec';
@@ -147,7 +147,7 @@ function initSMSSignup() {
   });
 }
 
-/* ====================== PDF DOWNLOAD (FIXED) ====================== */
+/* ====================== PDF DOWNLOAD (MULTI-PAGE SAFE) ====================== */
 function initPDFDownload() {
   const pdfBtn = document.getElementById('downloadPdfBtn');
   if (!pdfBtn) return;
@@ -167,16 +167,24 @@ function initPDFDownload() {
     try {
       const clone = element.cloneNode(true);
       clone.style.display = 'block';
-      clone.style.width = '800px';
-      clone.style.padding = '20px';
+      clone.style.width = '210mm';
+      clone.style.maxWidth = '210mm';
+      clone.style.padding = '12mm';
       clone.style.background = '#ffffff';
       clone.style.color = '#000000';
+      clone.style.boxSizing = 'border-box';
       clone.id = 'temp-pdf-clone';
+
+      // Force all content to be visible
+      clone.querySelectorAll('*').forEach(el => {
+        el.style.visibility = 'visible';
+        el.style.opacity = '1';
+      });
 
       document.body.appendChild(clone);
 
       const opt = {
-        margin:       [0.4, 0.4, 0.4, 0.4],
+        margin:       [8, 8, 8, 8],
         filename:     `Kpembe_JHS_Result_${Date.now()}.pdf`,
         image:        { type: 'jpeg', quality: 0.98 },
         html2canvas:  { 
@@ -187,10 +195,11 @@ function initPDFDownload() {
           letterRendering: true,
           scrollY: 0,
           scrollX: 0,
-          backgroundColor: '#ffffff'
+          backgroundColor: '#ffffff',
+          windowWidth: 800
         },
-        jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' },
-        pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak:    { mode: ['css', 'legacy'], avoid: ['.results-header', 'tr', '#summaryDetails'] }
       };
 
       await html2pdf().set(opt).from(clone).save();
@@ -201,20 +210,7 @@ function initPDFDownload() {
 
     } catch (err) {
       console.error('PDF Generation Error:', err);
-      
-      try {
-        await html2pdf().set({
-          margin: [0.5, 0.5, 0.5, 0.5],
-          filename: 'Kpembe_JHS_Result_Report.pdf',
-          image: { type: 'jpeg', quality: 0.95 },
-          html2canvas: { scale: 1.5, useCORS: true, allowTaint: true },
-          jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-        }).from(element).save();
-      } catch (err2) {
-        console.error(err2);
-        alert('Could not generate PDF on this device.\n\nPlease take a screenshot of the results instead.');
-      }
-
+      alert('Could not generate PDF on this device.\nPlease try again or take a screenshot.');
       pdfBtn.innerHTML = originalText;
       pdfBtn.disabled = false;
     }

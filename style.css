@@ -363,51 +363,108 @@ header {
   border-color: var(--primary-orange);
 }
 
-/* 8. RESULTS REPORT TABLE LAYOUT */
+/* 8. OFFICIAL TERMINAL REPORT CARD LAYOUT */
 .results-card {
   margin: 1.5rem auto 0;
   max-width: 210mm;
-  padding: 1.5rem;
-  background: var(--card-bg);
+  padding: 1.4rem;
+  background: #ffffff;
+  color: #0f172a;
   border-radius: var(--radius-md);
-  border: 1px solid var(--glass-border);
+  border: 1px solid #cbd5e1;
 }
 
 .results-header {
   text-align: center;
-  margin-bottom: 1.2rem;
-  border-bottom: 2px solid var(--primary-orange);
-  padding-bottom: 0.8rem;
+  margin-bottom: 0.65rem;
+}
+
+.report-top-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: left;
+  margin-bottom: 0.35rem;
 }
 
 .report-logo {
-  height: 60px;
-  width: 60px;
+  height: 62px;
+  width: 62px;
   border-radius: 50%;
-  margin-bottom: 0.4rem;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
-.results-header h2 {
-  font-size: 1.3rem;
-  color: var(--primary-orange);
+.report-school-info h2 {
+  font-size: 1.25rem;
+  color: #0f172a;
   font-weight: 800;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.15rem;
 }
 
-.results-header p {
-  font-size: 0.8rem;
-  color: var(--muted-text);
+.report-school-info p {
+  font-size: 0.78rem;
+  color: #334155;
+  margin: 0;
+  line-height: 1.3;
+  font-weight: 600;
 }
 
-.results-header h3 {
+.report-title {
   font-size: 1.05rem;
-  margin-top: 0.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-align: center;
+  letter-spacing: 0.05em;
+  margin-top: 0.35rem;
+}
+
+.report-box {
+  border: 1.5px solid #1e293b;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.student-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.35rem 1rem;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1.5px solid #1e293b;
+  font-size: 0.8rem;
+  color: #0f172a;
+}
+
+.meta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.meta-row {
+  display: flex;
+  gap: 0.35rem;
+  align-items: baseline;
+}
+
+.meta-label {
   font-weight: 700;
+  min-width: 105px;
+  color: #0f172a;
+}
+
+.meta-val {
+  color: #0f172a;
+  word-break: break-word;
 }
 
 .table-responsive {
   width: 100%;
   overflow-x: auto;
-  margin: 0.5rem auto 0;
+  margin: 0 auto;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -420,22 +477,112 @@ header {
 
 #resultsTable th, 
 #resultsTable td {
-  padding: 0.55rem 0.5rem;
+  padding: 0.45rem 0.5rem;
   text-align: center;
   vertical-align: middle;
-  border-bottom: 1px solid var(--glass-border);
-  font-size: 0.88rem;
+  border-bottom: 1px solid #cbd5e1;
+  font-size: 0.84rem;
+  color: #0f172a;
+}
+
+#resultsTable th {
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 700;
+  border-bottom: 1.5px solid #1e293b;
 }
 
 #resultsTable th:first-child,
 #resultsTable td:first-child {
   text-align: left;
+  padding-left: 0.85rem;
 }
 
-#resultsTable th {
-  background: var(--light-orange);
-  color: var(--dark-text);
+#resultsTable tr.subject-group-row td {
+  background: #f1f5f9;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 0.35rem 0.85rem;
+  border-top: 1px solid #94a3b8;
+  border-bottom: 1px solid #94a3b8;
+  color: #0f172a;
+}
+
+.report-summary-box {
+  padding: 0.75rem 0.9rem;
+  border-top: 1.5px solid #1e293b;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: #0f172a;
+}
+
+.summary-line {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.summary-label {
   font-weight: 700;
+  min-width: 220px;
+}
+
+.report-signature {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.8rem;
+  padding-right: 0.5rem;
+}
+
+.signature-block {
+  text-align: center;
+  width: 190px;
+}
+
+.signature-line {
+  border-bottom: 1.5px solid #0f172a;
+  margin-bottom: 0.3rem;
+  height: 22px;
+}
+
+.signature-block p {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.04em;
+}
+
+.key-to-grades {
+  margin-top: 1.1rem;
+  text-align: center;
+  color: #0f172a;
+}
+
+.key-to-grades h4 {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-decoration: underline;
+  margin-bottom: 0.55rem;
+  color: #0f172a;
+}
+
+.grades-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem 0.75rem;
+  font-size: 0.76rem;
+  text-align: left;
+  max-width: 96%;
+  margin: 0 auto;
+}
+
+.grades-grid div {
+  color: #0f172a;
 }
 
 /* 9. ABOUT & CONTENT HELPERS */
@@ -648,6 +795,9 @@ footer strong {
   .hero p {
     font-size: 0.95rem;
   }
+  .grades-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   footer {
     padding-bottom: 85px;
   }
@@ -659,14 +809,14 @@ footer strong {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 10mm;
+    margin: 8mm;
   }
 
   body {
     background: white !important;
     background-image: none !important;
     color: black !important;
-    font-size: 11pt !important;
+    font-size: 10.5pt !important;
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -697,37 +847,57 @@ footer strong {
     box-shadow: none !important;
     border: none !important;
     width: 100% !important;
-    max-width: 190mm !important;
+    max-width: 194mm !important;
     padding: 0 !important;
     margin: 0 auto !important;
     background: white !important;
   }
 
+  .report-box {
+    border: 1.5px solid #000 !important;
+  }
+
+  .student-meta-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    font-size: 8.5pt !important;
+    padding: 6px 8px !important;
+    border-bottom: 1.5px solid #000 !important;
+  }
+
   .table-responsive {
     overflow: visible !important;
-    margin: 0.4rem auto 0 !important;
+    margin: 0 auto !important;
   }
 
   #resultsTable {
     width: 100% !important;
     min-width: 0 !important;
     margin: 0 auto !important;
-    font-size: 9.5pt !important;
+    font-size: 9pt !important;
     border-collapse: collapse !important;
     page-break-inside: auto;
   }
 
   #resultsTable th,
   #resultsTable td {
-    padding: 5px 4px !important;
-    border: 1px solid #ccc !important;
+    padding: 4px 5px !important;
+    border-bottom: 1px solid #cbd5e1 !important;
     text-align: center !important;
     vertical-align: middle !important;
+  }
+
+  #resultsTable th {
+    border-bottom: 1.5px solid #000 !important;
   }
 
   #resultsTable th:first-child,
   #resultsTable td:first-child {
     text-align: left !important;
+  }
+
+  #resultsTable tr.subject-group-row td {
+    text-align: left !important;
+    padding: 3px 8px !important;
   }
 
   #resultsTable thead {
@@ -739,25 +909,31 @@ footer strong {
     page-break-after: auto;
   }
 
-  .results-header {
-    page-break-after: avoid;
-  }
-
-  #summaryDetails {
+  .results-header,
+  .report-summary-box,
+  .report-signature,
+  .key-to-grades {
     page-break-inside: avoid;
   }
 
-  #summaryDetails > div:last-child {
-    page-break-inside: avoid;
-  }
-
-  #summaryDetails table th,
-  #summaryDetails table td {
-    vertical-align: middle !important;
+  .grades-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    font-size: 8pt !important;
   }
 }
 
 /* Extra help for PDF generation on mobile */
+#temp-pdf-clone .student-meta-grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+  font-size: 8.5px !important;
+  padding: 6px 8px !important;
+}
+
+#temp-pdf-clone .grades-grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+  font-size: 8px !important;
+}
+
 #temp-pdf-clone #resultsTable {
   width: 100% !important;
   min-width: 0 !important;
@@ -769,13 +945,14 @@ footer strong {
 #temp-pdf-clone #resultsTable td {
   word-break: break-word;
   white-space: normal !important;
-  font-size: 9.5px !important;
-  padding: 4px 3px !important;
+  font-size: 9px !important;
+  padding: 3.5px 4px !important;
   text-align: center !important;
   vertical-align: middle !important;
 }
 
 #temp-pdf-clone #resultsTable th:first-child,
-#temp-pdf-clone #resultsTable td:first-child {
+#temp-pdf-clone #resultsTable td:first-child,
+#temp-pdf-clone #resultsTable tr.subject-group-row td {
   text-align: left !important;
 }

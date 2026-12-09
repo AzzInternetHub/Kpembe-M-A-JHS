@@ -145,35 +145,64 @@
         <div id="reportContainer" style="display:none;" class="results-card">
           <div id="pdfContent">
             <div class="results-header">
-              <img src="logo.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM'" alt="School Logo" class="report-logo zoomable">
-              <h2>KPEMBE M/A JUNIOR HIGH SCHOOL</h2>
-              <p>Salaga - East Gonja Municipal | Motto: Education and Culture for Development</p>
-              <h3>TERMINAL ACADEMIC REPORT</h3>
+              <div class="report-top-header">
+                <img src="logo.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM'" alt="School Logo" class="report-logo zoomable">
+                <div class="report-school-info">
+                  <h2>KPEMBE M/A JUNIOR HIGH SCHOOL</h2>
+                  <p>SALAGA - EAST GONJA MUNICIPAL</p>
+                  <p>MOTTO: EDUCATION AND CULTURE FOR DEVELOPMENT</p>
+                </div>
+              </div>
+              <h3 class="report-title">TERMINAL REPORT</h3>
             </div>
 
-            <div id="studentDetails"></div>
+            <div class="report-box">
+              <div id="studentDetails"></div>
 
-            <p class="no-print" style="font-size:0.78rem;color:var(--muted-text);text-align:right;margin-bottom:0.4rem;">
-              Swipe/Scroll sideways to view full table
-            </p>
+              <p class="no-print" style="font-size:0.75rem;color:#64748b;text-align:right;padding:0.25rem 0.6rem;margin:0;">
+                Swipe/Scroll sideways if needed
+              </p>
 
-            <div class="table-responsive">
-              <table id="resultsTable">
-                <thead>
-                  <tr>
-                    <th>Subject</th>
-                    <th>Class score (30%)</th>
-                    <th>Exams (70%)</th>
-                    <th>Total (100%)</th>
-                    <th>Grade</th>
-                    <th>Remarks</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
+              <div class="table-responsive">
+                <table id="resultsTable">
+                  <thead>
+                    <tr>
+                      <th>Subject</th>
+                      <th>Class Score<br>30%</th>
+                      <th>Exam Score<br>70%</th>
+                      <th>Total Score<br>100%</th>
+                      <th>Grade</th>
+                      <th>Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+
+              <div id="summaryDetails"></div>
             </div>
 
-            <div id="summaryDetails"></div>
+            <div class="report-signature">
+              <div class="signature-block">
+                <div class="signature-line"></div>
+                <p>HEADTEACHER</p>
+              </div>
+            </div>
+
+            <div id="keyToGrades" class="key-to-grades">
+              <h4>KEY TO GRADES</h4>
+              <div class="grades-grid">
+                <div><strong>1</strong> 90 - 100 Highest</div>
+                <div><strong>2</strong> 80 - 89 Higher</div>
+                <div><strong>3</strong> 70 - 79 High</div>
+                <div><strong>4</strong> 65 - 69 High Average</div>
+                <div><strong>5</strong> 60 - 64 Average</div>
+                <div><strong>6</strong> 55 - 59 Low Average</div>
+                <div><strong>7</strong> 50 - 54 Low</div>
+                <div><strong>8</strong> 40 - 49 Lower</div>
+                <div><strong>9</strong> 0 - 39 Lowest</div>
+              </div>
+            </div>
           </div>
 
           <button id="downloadPdfBtn" class="btn no-print" style="margin-top:1.5rem;width:100%;">

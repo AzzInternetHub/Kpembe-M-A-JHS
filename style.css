@@ -365,7 +365,8 @@ header {
 
 /* 8. RESULTS REPORT TABLE LAYOUT */
 .results-card {
-  margin-top: 1.5rem;
+  margin: 1.5rem auto 0;
+  max-width: 210mm;
   padding: 1.5rem;
   background: var(--card-bg);
   border-radius: var(--radius-md);
@@ -406,22 +407,29 @@ header {
 .table-responsive {
   width: 100%;
   overflow-x: auto;
-  margin-top: 0.5rem;
+  margin: 0.5rem auto 0;
   -webkit-overflow-scrolling: touch;
 }
 
 #resultsTable {
   width: 100%;
+  min-width: 0;
+  margin: 0 auto;
   border-collapse: collapse;
-  min-width: 500px;
 }
 
 #resultsTable th, 
 #resultsTable td {
-  padding: 0.65rem 0.8rem;
-  text-align: left;
+  padding: 0.55rem 0.5rem;
+  text-align: center;
+  vertical-align: middle;
   border-bottom: 1px solid var(--glass-border);
   font-size: 0.88rem;
+}
+
+#resultsTable th:first-child,
+#resultsTable td:first-child {
+  text-align: left;
 }
 
 #resultsTable th {
@@ -646,14 +654,19 @@ footer strong {
 }
 
 /* ================================================================
-   PRINT STYLES – Ensures full results appear when printing
+   PRINT STYLES – Ensures full results fit & center on A4
 ================================================================ */
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
   body {
     background: white !important;
     background-image: none !important;
     color: black !important;
-    font-size: 12pt !important;
+    font-size: 11pt !important;
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -662,6 +675,9 @@ footer strong {
   .mobile-nav,
   .pwa-floating-widget,
   #downloadPdfBtn,
+  #resultForm,
+  .section-header,
+  .no-print,
   .btn,
   footer,
   .click-hint-banner,
@@ -671,7 +687,7 @@ footer strong {
 
   main.container {
     max-width: 100% !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
     padding: 0 !important;
   }
 
@@ -680,22 +696,38 @@ footer strong {
   #reportContainer {
     box-shadow: none !important;
     border: none !important;
+    width: 100% !important;
+    max-width: 190mm !important;
     padding: 0 !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
     background: white !important;
+  }
+
+  .table-responsive {
+    overflow: visible !important;
+    margin: 0.4rem auto 0 !important;
   }
 
   #resultsTable {
     width: 100% !important;
     min-width: 0 !important;
-    font-size: 10pt !important;
+    margin: 0 auto !important;
+    font-size: 9.5pt !important;
+    border-collapse: collapse !important;
     page-break-inside: auto;
   }
 
   #resultsTable th,
   #resultsTable td {
-    padding: 6px 4px !important;
+    padding: 5px 4px !important;
     border: 1px solid #ccc !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+  }
+
+  #resultsTable th:first-child,
+  #resultsTable td:first-child {
+    text-align: left !important;
   }
 
   #resultsTable thead {
@@ -718,12 +750,18 @@ footer strong {
   #summaryDetails > div:last-child {
     page-break-inside: avoid;
   }
+
+  #summaryDetails table th,
+  #summaryDetails table td {
+    vertical-align: middle !important;
+  }
 }
 
 /* Extra help for PDF generation on mobile */
 #temp-pdf-clone #resultsTable {
   width: 100% !important;
   min-width: 0 !important;
+  margin: 0 auto !important;
   table-layout: fixed !important;
 }
 
@@ -732,5 +770,12 @@ footer strong {
   word-break: break-word;
   white-space: normal !important;
   font-size: 9.5px !important;
-  padding: 3px 2px !important;
+  padding: 4px 3px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+#temp-pdf-clone #resultsTable th:first-child,
+#temp-pdf-clone #resultsTable td:first-child {
+  text-align: left !important;
 }

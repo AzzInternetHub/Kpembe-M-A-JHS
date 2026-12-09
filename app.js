@@ -169,12 +169,17 @@ function initPDFDownload() {
       const clone = element.cloneNode(true);
       clone.id = 'temp-pdf-clone';
       
-      // Force A4-friendly layout
+      // Hide print-excluded UI elements (e.g. download button, swipe hint)
+      clone.querySelectorAll('.no-print, #downloadPdfBtn').forEach(el => {
+        el.style.display = 'none';
+      });
+
+      // Force A4-friendly centered layout
       clone.style.cssText = `
         display: block !important;
         width: 190mm !important;
         max-width: 190mm !important;
-        padding: 8mm !important;
+        padding: 6mm !important;
         margin: 0 auto !important;
         background: #ffffff !important;
         color: #000000 !important;
@@ -183,21 +188,24 @@ function initPDFDownload() {
         line-height: 1.35 !important;
       `;
 
-      // Make the table fit by reducing size
+      // Make the table fit and center/middle-align cleanly
       const table = clone.querySelector('#resultsTable');
       if (table) {
         table.style.cssText = `
           width: 100% !important;
           min-width: 0 !important;
+          margin: 0 auto !important;
           font-size: 9.5px !important;
           border-collapse: collapse !important;
         `;
         
-        // Reduce padding in cells
-        table.querySelectorAll('th, td').forEach(cell => {
-          cell.style.padding = '4px 3px';
+        table.querySelectorAll('th, td').forEach((cell, idx) => {
+          cell.style.padding = '4px 4px';
           cell.style.fontSize = '9.5px';
-          cell.style.whiteSpace = 'nowrap';
+          cell.style.verticalAlign = 'middle';
+          const isFirstCol = cell.cellIndex === 0;
+          cell.style.textAlign = isFirstCol ? 'left' : 'center';
+          cell.style.whiteSpace = isFirstCol ? 'normal' : 'nowrap';
         });
       }
 
@@ -219,9 +227,11 @@ function initPDFDownload() {
 
       // Force everything visible
       clone.querySelectorAll('*').forEach(el => {
-        el.style.visibility = 'visible';
-        el.style.opacity = '1';
-        el.style.overflow = 'visible';
+        if (!el.classList.contains('no-print') && el.id !== 'downloadPdfBtn') {
+          el.style.visibility = 'visible';
+          el.style.opacity = '1';
+          el.style.overflow = 'visible';
+        }
       });
 
       // Temporarily add to body
@@ -378,15 +388,15 @@ function displayResults(data) {
   if (data.subjects && data.subjects.length > 0) {
     tbody.innerHTML = data.subjects.map(sub => `
       <tr>
-        <td style="font-weight:600;">${escapeHTML(sub.title)}</td>
-        <td>${escapeHTML(sub.ca)}</td>
-        <td>${escapeHTML(sub.exam)}</td>
-        <td style="font-weight:700;color:var(--primary-orange);">${escapeHTML(sub.total)}</td>
-        <td><strong>${escapeHTML(sub.grade)}</strong></td>
-        <td>${escapeHTML(sub.remark || '')}</td>
+        <td style="font-weight:600;text-align:left;vertical-align:middle;">${escapeHTML(sub.title)}</td>
+        <td style="text-align:center;vertical-align:middle;">${escapeHTML(sub.ca)}</td>
+        <td style="text-align:center;vertical-align:middle;">${escapeHTML(sub.exam)}</td>
+        <td style="font-weight:700;color:var(--primary-orange);text-align:center;vertical-align:middle;">${escapeHTML(sub.total)}</td>
+        <td style="text-align:center;vertical-align:middle;"><strong>${escapeHTML(sub.grade)}</strong></td>
+        <td style="text-align:center;vertical-align:middle;">${escapeHTML(sub.remark || '')}</td>
       </tr>`).join('');
   } else {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">No subject results found.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;vertical-align:middle;">No subject results found.</td></tr>`;
   }
 
   summaryDiv.innerHTML = `
@@ -398,59 +408,59 @@ function displayResults(data) {
     <div style="margin-top:1.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem;">
       <h4 style="margin:0 0 0.9rem;font-size:0.98rem;color:#0f172a;font-weight:700;">Grading System</h4>
       <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;font-size:0.84rem;min-width:340px;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.84rem;min-width:0;margin:0 auto;">
           <thead>
             <tr style="background:#f1f5f9;">
-              <th style="padding:0.55rem 0.6rem;border:1px solid #cbd5e1;text-align:left;">Marks (%)</th>
-              <th style="padding:0.55rem 0.6rem;border:1px solid #cbd5e1;text-align:center;">Grade</th>
-              <th style="padding:0.55rem 0.6rem;border:1px solid #cbd5e1;text-align:left;">Interpretation</th>
+              <th style="padding:0.55rem 0.6rem;border:1px solid #cbd5e1;text-align:left;vertical-align:middle;">Marks (%)</th>
+              <th style="padding:0.55rem 0.6rem;border:1px solid #cbd5e1;text-align:center;vertical-align:middle;">Grade</th>
+              <th style="padding:0.55rem 0.6rem;border:1px solid #cbd5e1;text-align:left;vertical-align:middle;">Interpretation</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">90 – 100</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#16a34a;">1</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Highest</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">90 – 100</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;color:#16a34a;">1</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Highest</td>
             </tr>
             <tr>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">80 – 89</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#16a34a;">2</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Higher</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">80 – 89</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;color:#16a34a;">2</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Higher</td>
             </tr>
             <tr>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">70 – 79</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#16a34a;">3</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">High</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">70 – 79</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;color:#16a34a;">3</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">High</td>
             </tr>
             <tr style="background:#fefce8;">
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">65 – 69</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;">4</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">High Average</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">65 – 69</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;">4</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">High Average</td>
             </tr>
             <tr style="background:#fefce8;">
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">60 – 64</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;">5</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Average</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">60 – 64</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;">5</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Average</td>
             </tr>
             <tr style="background:#fefce8;">
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">55 – 59</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;">6</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Low Average</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">55 – 59</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;">6</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Low Average</td>
             </tr>
             <tr>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">50 – 54</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#dc2626;">7</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Low</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">50 – 54</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;color:#dc2626;">7</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Low</td>
             </tr>
             <tr>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">40 – 49</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#dc2626;">8</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Lower</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">40 – 49</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;color:#dc2626;">8</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Lower</td>
             </tr>
             <tr>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">0 – 39</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#dc2626;">9</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;">Lowest</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">0 – 39</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;color:#dc2626;">9</td>
+              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Lowest</td>
             </tr>
           </tbody>
         </table>

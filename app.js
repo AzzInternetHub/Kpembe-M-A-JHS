@@ -5,13 +5,25 @@
  * - Multiple images support (comma-separated)
  * - News always sorted newest first
  * - Fast loading with cache + parallel requests
- * - Shows the correct grading system on results
- * - Mobile-friendly PDF download (full table visible)
+ * - Official Ghanaian Terminal Report Card layout
+ * - Mobile-friendly PDF download (full table visible on A4)
  */
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbyt1DpRBeydHqc1pjXTTqEvTi-Hryzl7ijp1k9P1aSEWdWbP-LmBc2QeXrMjOki7el0rQ/exec';
 const API_TIMEOUT = 12000;
 const CACHE_VERSION = 'v5';
+
+const CORE_SUBJECT_KEYS = [
+  'english', 'english language', 'eng',
+  'science', 'integrated science', 'sci',
+  'mathematics', 'maths', 'math',
+  'social studies', 'social', 'soc'
+];
+
+function isCoreSubjectTitle(title) {
+  const t = String(title || '').trim().toLowerCase();
+  return CORE_SUBJECT_KEYS.some(c => t.indexOf(c) !== -1 || c.indexOf(t) !== -1);
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
@@ -168,24 +180,23 @@ function initPDFDownload() {
       // Create a clean clone optimized for A4
       const clone = element.cloneNode(true);
       clone.id = 'temp-pdf-clone';
-      
-      // Hide print-excluded UI elements (e.g. download button, swipe hint)
+
       clone.querySelectorAll('.no-print, #downloadPdfBtn').forEach(el => {
         el.style.display = 'none';
       });
-
-      // Force A4-friendly centered layout
+      
+      // Force A4-friendly layout
       clone.style.cssText = `
         display: block !important;
         width: 190mm !important;
         max-width: 190mm !important;
-        padding: 6mm !important;
+        padding: 5mm !important;
         margin: 0 auto !important;
         background: #ffffff !important;
         color: #000000 !important;
         box-sizing: border-box !important;
-        font-size: 11px !important;
-        line-height: 1.35 !important;
+        font-size: 10.5px !important;
+        line-height: 1.3 !important;
       `;
 
       // Make the table fit and center/middle-align cleanly
@@ -199,30 +210,39 @@ function initPDFDownload() {
           border-collapse: collapse !important;
         `;
         
-        table.querySelectorAll('th, td').forEach((cell, idx) => {
-          cell.style.padding = '4px 4px';
-          cell.style.fontSize = '9.5px';
-          cell.style.verticalAlign = 'middle';
-          const isFirstCol = cell.cellIndex === 0;
-          cell.style.textAlign = isFirstCol ? 'left' : 'center';
-          cell.style.whiteSpace = isFirstCol ? 'normal' : 'nowrap';
+        table.querySelectorAll('th, td').forEach(cell => {
+          if (cell.parentElement.classList.contains('subject-group-row')) {
+            cell.style.padding = '4px 6px';
+            cell.style.fontSize = '9.5px';
+            cell.style.textAlign = 'left';
+            cell.style.verticalAlign = 'middle';
+          } else {
+            cell.style.padding = '3.5px 4px';
+            cell.style.fontSize = '9.5px';
+            cell.style.verticalAlign = 'middle';
+            const isFirstCol = cell.cellIndex === 0;
+            cell.style.textAlign = isFirstCol ? 'left' : 'center';
+            cell.style.whiteSpace = isFirstCol ? 'normal' : 'nowrap';
+          }
         });
       }
 
-      // Make header smaller
+      // Make header compact for A4
       const header = clone.querySelector('.results-header');
       if (header) {
-        header.style.marginBottom = '8px';
-        header.querySelectorAll('h2, h3, p').forEach(el => {
-          el.style.fontSize = el.tagName === 'H2' ? '14px' : '11px';
-          el.style.margin = '2px 0';
+        header.style.marginBottom = '6px';
+        header.querySelectorAll('h2').forEach(el => {
+          el.style.fontSize = '15px';
+          el.style.margin = '0 0 2px';
         });
-      }
-
-      // Make summary and grading system more compact
-      const summary = clone.querySelector('#summaryDetails');
-      if (summary) {
-        summary.style.fontSize = '10px';
+        header.querySelectorAll('p').forEach(el => {
+          el.style.fontSize = '9.5px';
+          el.style.margin = '1px 0';
+        });
+        header.querySelectorAll('.report-title').forEach(el => {
+          el.style.fontSize = '12px';
+          el.style.margin = '4px 0 0';
+        });
       }
 
       // Force everything visible
@@ -261,7 +281,7 @@ function initPDFDownload() {
         },
         pagebreak:    { 
           mode: ['css', 'legacy'], 
-          avoid: ['.results-header', 'tr', '#summaryDetails', '.results-card'] 
+          avoid: ['.results-header', 'tr', '#summaryDetails', '.report-signature', '.key-to-grades'] 
         }
       };
 
@@ -370,103 +390,70 @@ function displayResults(data) {
   if (!container || !detailsDiv || !tbody || !summaryDiv) return;
 
   const isMock = (data.className || '').toLowerCase().includes('mock');
+  const scoreLabel = isMock ? 'AGGREGATE' : 'TOTAL SCORE';
+  const scoreValue = data.average || data.totalScore || '';
 
   container.style.background = '#ffffff';
-  container.style.padding = '1.2rem';
+  container.style.color = '#0f172a';
   container.style.borderRadius = '12px';
 
   detailsDiv.innerHTML = `
-    <div style="margin-bottom:1rem;background:var(--light-bg);padding:0.85rem;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">
-      <p style="margin-bottom:0.2rem;"><strong>Student Name:</strong> ${escapeHTML(data.name)}</p>
-      <p style="margin-bottom:0.2rem;">
-        <strong>Admission Number:</strong> ${escapeHTML(data.serial)} |
-        <strong>Class:</strong> ${escapeHTML(data.className)} (${escapeHTML(data.year || '2025/2026')})
-      </p>
-      <p><strong>Date of Birth:</strong> ${escapeHTML(data.dob)}</p>
+    <div class="student-meta-grid">
+      <div class="meta-col">
+        <div class="meta-row"><span class="meta-label">NAME</span><span class="meta-val">: ${escapeHTML(data.name)}</span></div>
+        <div class="meta-row"><span class="meta-label">ADMISSION NO.</span><span class="meta-val">: ${escapeHTML(data.serial)}</span></div>
+        <div class="meta-row"><span class="meta-label">DATE OF BIRTH</span><span class="meta-val">: ${escapeHTML(data.dob)}</span></div>
+      </div>
+      <div class="meta-col">
+        <div class="meta-row"><span class="meta-label">CLASS</span><span class="meta-val">: ${escapeHTML(data.className)}</span></div>
+        <div class="meta-row"><span class="meta-label">ACADEMIC YEAR</span><span class="meta-val">: ${escapeHTML(data.year || '2025/2026')}</span></div>
+        <div class="meta-row"><span class="meta-label">${scoreLabel}</span><span class="meta-val">: ${escapeHTML(scoreValue)}${isMock ? '' : ' / 900'}</span></div>
+      </div>
+      <div class="meta-col">
+        <div class="meta-row"><span class="meta-label">POSITION</span><span class="meta-val">: <strong>${escapeHTML(data.position)}</strong></span></div>
+      </div>
     </div>`;
 
-  if (data.subjects && data.subjects.length > 0) {
-    tbody.innerHTML = data.subjects.map(sub => `
+  const subjects = Array.isArray(data.subjects) ? data.subjects : [];
+  if (subjects.length > 0) {
+    const coreSubjects = subjects.filter(s => isCoreSubjectTitle(s.title));
+    const electiveSubjects = subjects.filter(s => !isCoreSubjectTitle(s.title));
+
+    const renderSubjectRow = (sub) => `
       <tr>
-        <td style="font-weight:600;text-align:left;vertical-align:middle;">${escapeHTML(sub.title)}</td>
-        <td style="text-align:center;vertical-align:middle;">${escapeHTML(sub.ca)}</td>
+        <td style="text-align:left;vertical-align:middle;font-weight:500;">${escapeHTML(sub.title)}</td>
+        <td style="text-align:center;vertical-align:middle;">${escapeHTML(sub.ca === '' || sub.ca == null ? '-' : sub.ca)}</td>
         <td style="text-align:center;vertical-align:middle;">${escapeHTML(sub.exam)}</td>
-        <td style="font-weight:700;color:var(--primary-orange);text-align:center;vertical-align:middle;">${escapeHTML(sub.total)}</td>
-        <td style="text-align:center;vertical-align:middle;"><strong>${escapeHTML(sub.grade)}</strong></td>
+        <td style="text-align:center;vertical-align:middle;font-weight:700;">${escapeHTML(sub.total)}</td>
+        <td style="text-align:center;vertical-align:middle;font-weight:700;">${escapeHTML(sub.grade)}</td>
         <td style="text-align:center;vertical-align:middle;">${escapeHTML(sub.remark || '')}</td>
-      </tr>`).join('');
+      </tr>`;
+
+    let rowsHTML = '';
+    if (coreSubjects.length > 0) {
+      rowsHTML += `<tr class="subject-group-row"><td colspan="6">CORE</td></tr>`;
+      rowsHTML += coreSubjects.map(renderSubjectRow).join('');
+    }
+    if (electiveSubjects.length > 0) {
+      rowsHTML += `<tr class="subject-group-row"><td colspan="6">ELECTIVE</td></tr>`;
+      rowsHTML += electiveSubjects.map(renderSubjectRow).join('');
+    }
+    tbody.innerHTML = rowsHTML;
   } else {
     tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;vertical-align:middle;">No subject results found.</td></tr>`;
   }
 
   summaryDiv.innerHTML = `
-    <div style="margin-top:1rem;padding:0.85rem;background:var(--light-orange);border-radius:var(--radius-sm);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-      <p><strong>${isMock ? 'Aggregate' : 'Overall Total Score'}:</strong> ${escapeHTML(data.average || data.totalScore)}</p>
-      <p><strong>Class Rank Position:</strong> ${escapeHTML(data.position)}</p>
-    </div>
-
-    <div style="margin-top:1.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem;">
-      <h4 style="margin:0 0 0.9rem;font-size:0.98rem;color:#0f172a;font-weight:700;">Grading System</h4>
-      <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;font-size:0.84rem;min-width:0;margin:0 auto;">
-          <thead>
-            <tr style="background:#f1f5f9;">
-              <th style="padding:0.55rem 0.6rem;border:1px solid #cbd5e1;text-align:left;vertical-align:middle;">Marks (%)</th>
-              <th style="padding:0.55rem 0.6rem;border:1px solid #cbd5e1;text-align:center;vertical-align:middle;">Grade</th>
-              <th style="padding:0.55rem 0.6rem;border:1px solid #cbd5e1;text-align:left;vertical-align:middle;">Interpretation</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">90 – 100</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;color:#16a34a;">1</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Highest</td>
-            </tr>
-            <tr>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">80 – 89</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;color:#16a34a;">2</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Higher</td>
-            </tr>
-            <tr>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">70 – 79</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;color:#16a34a;">3</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">High</td>
-            </tr>
-            <tr style="background:#fefce8;">
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">65 – 69</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;">4</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">High Average</td>
-            </tr>
-            <tr style="background:#fefce8;">
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">60 – 64</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;">5</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Average</td>
-            </tr>
-            <tr style="background:#fefce8;">
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">55 – 59</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;">6</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Low Average</td>
-            </tr>
-            <tr>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">50 – 54</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;color:#dc2626;">7</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Low</td>
-            </tr>
-            <tr>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">40 – 49</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;color:#dc2626;">8</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Lower</td>
-            </tr>
-            <tr>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">0 – 39</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;font-weight:700;color:#dc2626;">9</td>
-              <td style="padding:0.5rem 0.6rem;border:1px solid #e2e8f0;vertical-align:middle;">Lowest</td>
-            </tr>
-          </tbody>
-        </table>
+    <div class="report-summary-box">
+      <div class="summary-line">
+        <span class="summary-label">${isMock ? 'AGGREGATE (4 CORE + 2 ELECTIVE)' : 'OVERALL TOTAL SCORE'}</span>
+        <span class="summary-val">: <strong>${escapeHTML(scoreValue)}</strong></span>
       </div>
-    </div>
-  `;
+      <div class="summary-line">
+        <span class="summary-label">CLASS RANK POSITION</span>
+        <span class="summary-val">: <strong>${escapeHTML(data.position)}</strong></span>
+      </div>
+    </div>`;
 
   container.style.display = 'block';
   container.scrollIntoView({ behavior: 'smooth' });

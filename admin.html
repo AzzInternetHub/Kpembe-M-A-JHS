@@ -214,21 +214,24 @@ header {
 .ranking-table-wrapper {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  margin-top: 1rem;
+  margin: 1rem auto 0;
+  max-width: 100%;
   border-radius: 12px;
   border: 1px solid var(--admin-border);
 }
 .ranking-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 900px;
+  min-width: 780px;
+  margin: 0 auto;
   font-size: 0.82rem;
 }
 .ranking-table th,
 .ranking-table td {
   border: 1px solid #cbd5e1;
-  padding: 0.55rem 0.45rem;
+  padding: 0.5rem 0.4rem;
   text-align: center;
+  vertical-align: middle;
   white-space: nowrap;
 }
 .ranking-table th {
@@ -310,8 +313,13 @@ footer {
   margin-top: 2rem;
 }
 
-/* ==================== IMPROVED PRINT STYLES ==================== */
+/* ==================== IMPROVED PRINT STYLES (A4) ==================== */
 @media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
   body * {
     visibility: hidden;
   }
@@ -324,10 +332,12 @@ footer {
   #rankingPrintArea {
     position: absolute;
     left: 0;
+    right: 0;
     top: 0;
     width: 100%;
-    padding: 10mm;
-    margin: 0;
+    max-width: 281mm;
+    padding: 0;
+    margin: 0 auto;
     border: none;
     background: white;
   }
@@ -336,16 +346,31 @@ footer {
     display: none !important;
   }
 
+  .ranking-table-wrapper {
+    overflow: visible !important;
+    border: none !important;
+    margin: 0 auto !important;
+  }
+
   .ranking-table {
     width: 100% !important;
     min-width: 0 !important;
-    font-size: 9pt !important;
+    margin: 0 auto !important;
+    font-size: 8.5pt !important;
+    border-collapse: collapse !important;
   }
 
   .ranking-table th,
   .ranking-table td {
     padding: 4px 3px !important;
     border: 1px solid #999 !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+  }
+
+  .ranking-table td:nth-child(2) {
+    text-align: left !important;
+    white-space: normal !important;
   }
 
   .ranking-table thead {
@@ -976,19 +1001,19 @@ document.getElementById('generateRankingBtn')?.addEventListener('click', async (
 
   const rowsHtml = list.map(item => `
     <tr>
-      <td style="font-weight:700;text-align:center;">${escapeHTML(item.position)}</td>
-      <td style="text-align:left;">${escapeHTML(item.name)}</td>
-      <td style="text-align:center;">${escapeHTML(item.serial)}</td>
-      <td style="text-align:center;">${escapeHTML(item.ENG)}</td>
-      <td style="text-align:center;">${escapeHTML(item.SCI)}</td>
-      <td style="text-align:center;">${escapeHTML(item.MATHS)}</td>
-      <td style="text-align:center;">${escapeHTML(item.SOC)}</td>
-      <td style="text-align:center;">${escapeHTML(item.CAD)}</td>
-      <td style="text-align:center;">${escapeHTML(item.RME)}</td>
-      <td style="text-align:center;">${escapeHTML(item.CAREER)}</td>
-      <td style="text-align:center;">${escapeHTML(item.COMP)}</td>
-      <td style="text-align:center;">${escapeHTML(item.GONJA)}</td>
-      <td style="font-weight:700;text-align:center;">${escapeHTML(item.average)}</td>
+      <td style="font-weight:700;text-align:center;vertical-align:middle;">${escapeHTML(item.position)}</td>
+      <td style="text-align:left;vertical-align:middle;">${escapeHTML(item.name)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.serial)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.ENG)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.SCI)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.MATHS)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.SOC)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.CAD)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.RME)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.CAREER)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.COMP)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.GONJA)}</td>
+      <td style="font-weight:700;text-align:center;vertical-align:middle;">${escapeHTML(item.average)}</td>
     </tr>`).join('');
 
   printArea.innerHTML = `
@@ -1020,7 +1045,7 @@ document.getElementById('generateRankingBtn')?.addEventListener('click', async (
         <tbody>${rowsHtml}</tbody>
       </table>
     </div>
-    <p style="margin-top:1rem;font-size:0.78rem;color:#64748b;">
+    <p style="margin-top:1rem;font-size:0.78rem;color:#64748b;text-align:center;">
       ${isMock
         ? 'Ranking based on 4 Best Core + 2 Best Elective grades (lower Aggregate is better).'
         : 'Ranking based on total of all 9 subjects (out of 900).'}

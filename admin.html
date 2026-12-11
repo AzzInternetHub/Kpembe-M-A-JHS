@@ -325,7 +325,6 @@ footer {
   margin-top: 2rem;
 }
 
-/* ==================== IMPROVED PRINT STYLES (A4) ==================== */
 @media print {
   @page {
     size: A4 landscape;
@@ -486,7 +485,7 @@ footer {
 
     <div class="form-group">
       <label style="font-size:0.8rem; font-weight:700; color:#64748b;">Password</label>
-      <input type="password" id="adminPasswordInput" placeholder="Enter admin password" 
+      <input type="password" id="adminPasswordInput" placeholder="Enter admin password"
              style="width:100%; padding:0.9rem 1rem; border:1.5px solid #e2e8f0; border-radius:12px; font-size:1rem; margin-top:0.4rem;">
     </div>
 
@@ -527,7 +526,7 @@ footer {
   <section class="admin-card">
     <h3 id="formSectionTitle">Upload Student Examination Results</h3>
     <p style="color:var(--admin-text-muted);font-size:0.88rem;margin-bottom:1.2rem;">
-      Mock Examinations are graded out of 100%. Other classes use 30% Class + 70% Exam.
+      Mock Examinations are graded out of 100% (4 Best Core + 2 Best Elective). JHS 1–3 use 30% Class + 70% Exam raw scores.
     </p>
 
     <form id="uploadResultsForm">
@@ -558,6 +557,18 @@ footer {
           <label>Academic Year</label>
           <input type="text" id="adminYear" placeholder="2025/2026" required>
         </div>
+        <div class="form-group">
+          <label>Term (Optional)</label>
+          <input type="text" id="adminTerm" placeholder="e.g. 3">
+        </div>
+        <div class="form-group">
+          <label>Next Term Begins (Optional)</label>
+          <input type="text" id="adminNextTerm" placeholder="e.g. 11/09/2026">
+        </div>
+        <div class="form-group">
+          <label>Report Date (Optional)</label>
+          <input type="text" id="adminReportDate" placeholder="e.g. 26/07/2026">
+        </div>
       </div>
 
       <div style="margin:1rem 0;padding:0.8rem;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;color:#9a3412;font-size:0.8rem;">
@@ -579,6 +590,48 @@ footer {
           <input type="number" class="sub-ca" placeholder="0-30" max="30" min="0" required>
           <input type="number" class="sub-exam" placeholder="0-70" max="70" min="0" required>
           <div></div>
+        </div>
+      </div>
+
+      <h4 style="margin:1.5rem 0 0.8rem;color:var(--primary-orange);font-size:0.95rem;">
+        Report Card Details (Optional — leave any blank if not applicable)
+      </h4>
+
+      <div class="grid">
+        <div class="form-group">
+          <label>Attendance (Optional)</label>
+          <input type="text" id="adminAttendance" placeholder="e.g. 55">
+        </div>
+        <div class="form-group">
+          <label>Out Of (Optional)</label>
+          <input type="text" id="adminAttendanceOutOf" placeholder="e.g. 55">
+        </div>
+        <div class="form-group">
+          <label>Promoted To (Optional)</label>
+          <input type="text" id="adminPromotedTo" placeholder="e.g. JHS 2">
+        </div>
+        <div class="form-group">
+          <label>Conduct (Optional)</label>
+          <input type="text" id="adminConduct" placeholder="e.g. Respectful and Humble">
+        </div>
+        <div class="form-group">
+          <label>Attitude (Optional)</label>
+          <input type="text" id="adminAttitude" placeholder="e.g. Hardworking and very Dependable">
+        </div>
+        <div class="form-group">
+          <label>Interest (Optional)</label>
+          <input type="text" id="adminInterest" placeholder="e.g. Reading and Artwork">
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="form-group">
+          <label>Class Teacher's Remarks (Optional)</label>
+          <input type="text" id="adminTeacherRemark" placeholder="e.g. Keep it up">
+        </div>
+        <div class="form-group">
+          <label>Head Teacher's Remark (Optional)</label>
+          <input type="text" id="adminHeadRemark" placeholder="e.g. Continue to work hard to maintain improvement">
         </div>
       </div>
 
@@ -923,6 +976,20 @@ document.getElementById('uploadResultsForm')?.addEventListener('submit', async (
     if (title) subjects.push({ title, ca: isMock ? 0 : ca, exam, score: isMock ? exam : undefined });
   });
 
+  const meta = {
+    term: document.getElementById('adminTerm').value.trim(),
+    nextTerm: document.getElementById('adminNextTerm').value.trim(),
+    reportDate: document.getElementById('adminReportDate').value.trim(),
+    attendance: document.getElementById('adminAttendance').value.trim(),
+    attendanceOutOf: document.getElementById('adminAttendanceOutOf').value.trim(),
+    promotedTo: document.getElementById('adminPromotedTo').value.trim(),
+    conduct: document.getElementById('adminConduct').value.trim(),
+    attitude: document.getElementById('adminAttitude').value.trim(),
+    interest: document.getElementById('adminInterest').value.trim(),
+    teacherRemark: document.getElementById('adminTeacherRemark').value.trim(),
+    headRemark: document.getElementById('adminHeadRemark').value.trim()
+  };
+
   const payload = {
     action: editSerial ? 'editResult' : 'uploadResults',
     serial: document.getElementById('adminSerial').value.trim(),
@@ -931,6 +998,7 @@ document.getElementById('uploadResultsForm')?.addEventListener('submit', async (
     className: document.getElementById('adminClass').value,
     year: document.getElementById('adminYear').value.trim(),
     subjects,
+    meta,
     editSerial
   };
 
@@ -990,6 +1058,20 @@ window.populateResultEdit = function(r) {
   document.getElementById('adminDob').value = r.dob;
   document.getElementById('adminClass').value = r.className;
   document.getElementById('adminYear').value = r.year || '';
+
+  const m = r.meta || {};
+  document.getElementById('adminTerm').value = m.term || '';
+  document.getElementById('adminNextTerm').value = m.nextTerm || '';
+  document.getElementById('adminReportDate').value = m.reportDate || '';
+  document.getElementById('adminAttendance').value = m.attendance || '';
+  document.getElementById('adminAttendanceOutOf').value = m.attendanceOutOf || '';
+  document.getElementById('adminPromotedTo').value = m.promotedTo || '';
+  document.getElementById('adminConduct').value = m.conduct || '';
+  document.getElementById('adminAttitude').value = m.attitude || '';
+  document.getElementById('adminInterest').value = m.interest || '';
+  document.getElementById('adminTeacherRemark').value = m.teacherRemark || '';
+  document.getElementById('adminHeadRemark').value = m.headRemark || '';
+
   document.getElementById('formSectionTitle').innerText = 'Edit Student Results';
   document.getElementById('submitResultsBtn').querySelector('.btn-text').innerText = 'Save Changes';
   document.getElementById('cancelEditBtn').style.display = 'inline-block';

@@ -159,7 +159,7 @@ function initSMSSignup() {
   });
 }
 
-/* ====================== PDF DOWNLOAD (MOBILE-FRIENDLY) ====================== */
+/* ====================== PDF DOWNLOAD (MOBILE-FRIENDLY + FIXED) ====================== */
 function initPDFDownload() {
   const pdfBtn = document.getElementById('downloadPdfBtn');
   if (!pdfBtn) return;
@@ -177,30 +177,39 @@ function initPDFDownload() {
     pdfBtn.disabled = true;
 
     let clone = null;
+    let timeoutId = null;
 
     try {
-      // Remove any leftover clone from a previous failed attempt
+      // Clean any previous failed clone
       const existingClone = document.getElementById('temp-pdf-clone');
       if (existingClone) existingClone.remove();
 
-      // Create a clean clone optimized for A4, positioned out of document flow
+      // Detect mobile / iOS for safer settings
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
+      const scale = isMobile ? 1.5 : 2;
+      const pdfWidth = 794; // ~A4 width at 96dpi
+
+      // Create clean clone
       clone = element.cloneNode(true);
       clone.id = 'temp-pdf-clone';
 
-      clone.querySelectorAll('.no-print, #downloadPdfBtn').forEach(el => {
+      // Hide non-print elements
+      clone.querySelectorAll('.no-print, #downloadPdfBtn, .btn').forEach(el => {
         el.style.display = 'none';
       });
 
+      // Force clean printable styles
       clone.style.cssText = `
         display: block !important;
         position: fixed !important;
         top: 0 !important;
-        left: 0 !important;
+        left: -9999px !important;
         z-index: -9999 !important;
         pointer-events: none !important;
-        width: 734px !important;
-        max-width: 734px !important;
-        padding: 16px !important;
+        width: ${pdfWidth}px !important;
+        max-width: ${pdfWidth}px !important;
+        min-height: 1123px !important;
+        padding: 20px !important;
         margin: 0 !important;
         background: #ffffff !important;
         color: #000000 !important;
@@ -208,58 +217,60 @@ function initPDFDownload() {
         border: none !important;
         border-radius: 0 !important;
         box-shadow: none !important;
-        font-size: 10.5px !important;
-        line-height: 1.3 !important;
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+        overflow: visible !important;
       `;
 
-      // Make the table fit and center/middle-align cleanly
+      // Table optimization
       const table = clone.querySelector('#resultsTable');
       if (table) {
         table.style.cssText = `
           width: 100% !important;
           min-width: 0 !important;
           margin: 0 auto !important;
-          font-size: 9.5px !important;
+          font-size: 10px !important;
           border-collapse: collapse !important;
           table-layout: fixed !important;
         `;
 
         table.querySelectorAll('th, td').forEach(cell => {
           if (cell.parentElement.classList.contains('subject-group-row')) {
-            cell.style.padding = '4px 6px';
-            cell.style.fontSize = '9.5px';
+            cell.style.padding = '5px 6px';
+            cell.style.fontSize = '10px';
             cell.style.textAlign = 'left';
             cell.style.verticalAlign = 'middle';
+            cell.style.fontWeight = '700';
           } else {
-            cell.style.padding = '3.5px 4px';
-            cell.style.fontSize = '9.5px';
+            cell.style.padding = '4px 5px';
+            cell.style.fontSize = '10px';
             cell.style.verticalAlign = 'middle';
-            const isFirstCol = cell.cellIndex === 0;
-            cell.style.textAlign = isFirstCol ? 'left' : 'center';
+            cell.style.textAlign = (cell.cellIndex === 0) ? 'left' : 'center';
             cell.style.whiteSpace = 'normal';
+            cell.style.wordBreak = 'break-word';
           }
         });
       }
 
-      // Make header compact for A4
+      // Compact header
       const header = clone.querySelector('.results-header');
       if (header) {
-        header.style.marginBottom = '6px';
+        header.style.marginBottom = '8px';
         header.querySelectorAll('h2').forEach(el => {
-          el.style.fontSize = '15px';
-          el.style.margin = '0 0 2px';
+          el.style.fontSize = '16px';
+          el.style.margin = '0 0 3px';
         });
         header.querySelectorAll('p').forEach(el => {
-          el.style.fontSize = '9.5px';
+          el.style.fontSize = '10px';
           el.style.margin = '1px 0';
         });
         header.querySelectorAll('.report-title').forEach(el => {
-          el.style.fontSize = '12px';
-          el.style.margin = '4px 0 0';
+          el.style.fontSize = '13px';
+          el.style.margin = '5px 0 0';
         });
       }
 
-      // Force everything visible inside the clone
+      // Force everything visible
       clone.querySelectorAll('*').forEach(el => {
         if (!el.classList.contains('no-print') && el.id !== 'downloadPdfBtn') {
           el.style.visibility = 'visible';
@@ -270,21 +281,25 @@ function initPDFDownload() {
 
       document.body.appendChild(clone);
 
+      // Force browser to calculate layout
+      clone.offsetHeight;
+
       const opt = {
         margin:       [8, 8, 8, 8],
         filename:     `Kpembe_JHS_Result_${Date.now()}.pdf`,
-        image:        { type: 'jpeg', quality: 0.98 },
+        image:        { type: 'jpeg', quality: 0.95 },
         html2canvas:  {
-          scale: 2,
+          scale: scale,
           useCORS: true,
           allowTaint: true,
           logging: false,
           letterRendering: true,
-          scrollY: 0,
-          scrollX: 0,
           backgroundColor: '#ffffff',
-          windowWidth: 734,
-          width: 734
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: pdfWidth,
+          width: pdfWidth,
+          foreignObjectRendering: false
         },
         jsPDF:        {
           unit: 'mm',
@@ -294,16 +309,25 @@ function initPDFDownload() {
         },
         pagebreak:    {
           mode: ['css', 'legacy'],
-          avoid: ['.results-header', 'tr', '#summaryDetails', '.report-signature', '.key-to-grades']
+          avoid: ['.results-header', 'tr', '#summaryDetails', '.report-signature', '.key-to-grades', '.report-summary-box']
         }
       };
 
-      await html2pdf().set(opt).from(clone).save();
+      // Timeout so button never stays stuck forever (especially on iOS)
+      const pdfPromise = html2pdf().set(opt).from(clone).save();
+      const timeoutPromise = new Promise((_, reject) => {
+        timeoutId = setTimeout(() => {
+          reject(new Error('PDF generation timed out. Please try again or use screenshot.'));
+        }, isMobile ? 25000 : 18000);
+      });
+
+      await Promise.race([pdfPromise, timeoutPromise]);
 
     } catch (err) {
       console.error('PDF Generation Error:', err);
-      alert('Could not generate PDF properly on this device.\n\nPlease try again or take a screenshot of the results.');
+      alert('Could not generate PDF on this device.\n\nPlease try again, or take a screenshot of the results.');
     } finally {
+      if (timeoutId) clearTimeout(timeoutId);
       if (clone && clone.parentNode) {
         clone.parentNode.removeChild(clone);
       }

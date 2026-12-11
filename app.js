@@ -166,7 +166,7 @@ function initPDFDownload() {
 
   pdfBtn.addEventListener('click', async () => {
     const element = document.getElementById('reportContainer') || document.getElementById('pdfContent');
-    
+
     if (!element || element.style.display === 'none') {
       alert('Please check a result first before downloading.');
       return;
@@ -176,25 +176,38 @@ function initPDFDownload() {
     pdfBtn.innerHTML = '<span class="spinner"></span> Generating PDF...';
     pdfBtn.disabled = true;
 
+    let clone = null;
+
     try {
-      // Create a clean clone optimized for A4
-      const clone = element.cloneNode(true);
+      // Remove any leftover clone from a previous failed attempt
+      const existingClone = document.getElementById('temp-pdf-clone');
+      if (existingClone) existingClone.remove();
+
+      // Create a clean clone optimized for A4, positioned out of document flow
+      clone = element.cloneNode(true);
       clone.id = 'temp-pdf-clone';
 
       clone.querySelectorAll('.no-print, #downloadPdfBtn').forEach(el => {
         el.style.display = 'none';
       });
-      
-      // Force A4-friendly layout
+
       clone.style.cssText = `
         display: block !important;
-        width: 190mm !important;
-        max-width: 190mm !important;
-        padding: 5mm !important;
-        margin: 0 auto !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        z-index: -9999 !important;
+        pointer-events: none !important;
+        width: 734px !important;
+        max-width: 734px !important;
+        padding: 16px !important;
+        margin: 0 !important;
         background: #ffffff !important;
         color: #000000 !important;
         box-sizing: border-box !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
         font-size: 10.5px !important;
         line-height: 1.3 !important;
       `;
@@ -208,8 +221,9 @@ function initPDFDownload() {
           margin: 0 auto !important;
           font-size: 9.5px !important;
           border-collapse: collapse !important;
+          table-layout: fixed !important;
         `;
-        
+
         table.querySelectorAll('th, td').forEach(cell => {
           if (cell.parentElement.classList.contains('subject-group-row')) {
             cell.style.padding = '4px 6px';
@@ -222,7 +236,7 @@ function initPDFDownload() {
             cell.style.verticalAlign = 'middle';
             const isFirstCol = cell.cellIndex === 0;
             cell.style.textAlign = isFirstCol ? 'left' : 'center';
-            cell.style.whiteSpace = isFirstCol ? 'normal' : 'nowrap';
+            cell.style.whiteSpace = 'normal';
           }
         });
       }
@@ -245,7 +259,7 @@ function initPDFDownload() {
         });
       }
 
-      // Force everything visible
+      // Force everything visible inside the clone
       clone.querySelectorAll('*').forEach(el => {
         if (!el.classList.contains('no-print') && el.id !== 'downloadPdfBtn') {
           el.style.visibility = 'visible';
@@ -254,15 +268,14 @@ function initPDFDownload() {
         }
       });
 
-      // Temporarily add to body
       document.body.appendChild(clone);
 
       const opt = {
-        margin:       [6, 6, 6, 6],
+        margin:       [8, 8, 8, 8],
         filename:     `Kpembe_JHS_Result_${Date.now()}.pdf`,
         image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { 
-          scale: 2.2,
+        html2canvas:  {
+          scale: 2,
           useCORS: true,
           allowTaint: true,
           logging: false,
@@ -270,31 +283,30 @@ function initPDFDownload() {
           scrollY: 0,
           scrollX: 0,
           backgroundColor: '#ffffff',
-          windowWidth: 794,
-          width: 794
+          windowWidth: 734,
+          width: 734
         },
-        jsPDF:        { 
-          unit: 'mm', 
-          format: 'a4', 
+        jsPDF:        {
+          unit: 'mm',
+          format: 'a4',
           orientation: 'portrait',
           compress: true
         },
-        pagebreak:    { 
-          mode: ['css', 'legacy'], 
-          avoid: ['.results-header', 'tr', '#summaryDetails', '.report-signature', '.key-to-grades'] 
+        pagebreak:    {
+          mode: ['css', 'legacy'],
+          avoid: ['.results-header', 'tr', '#summaryDetails', '.report-signature', '.key-to-grades']
         }
       };
 
       await html2pdf().set(opt).from(clone).save();
 
-      // Clean up
-      document.body.removeChild(clone);
-      pdfBtn.innerHTML = originalText;
-      pdfBtn.disabled = false;
-
     } catch (err) {
       console.error('PDF Generation Error:', err);
       alert('Could not generate PDF properly on this device.\n\nPlease try again or take a screenshot of the results.');
+    } finally {
+      if (clone && clone.parentNode) {
+        clone.parentNode.removeChild(clone);
+      }
       pdfBtn.innerHTML = originalText;
       pdfBtn.disabled = false;
     }

@@ -5,7 +5,9 @@
  * - Multiple images support (comma-separated)
  * - News always sorted newest first
  * - Fast loading with cache + parallel requests
- * - Official Ghanaian Terminal Report Card layout
+ * - Kpembe D/A-style Pupil's Report Card layout
+ * - Mock Examinations: Grades (1-9) & 4 Best Core + 2 Best Elective Aggregate
+ * - JHS 1-3: Cumulative raw scores & per-subject Position
  * - Mobile-friendly PDF download (native print on phones)
  */
 
@@ -35,7 +37,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSMSSignup();
   initPDFDownload();
 
-  // Parallel loading for speed
   Promise.allSettled([
     loadStaffData(),
     loadNewsData()
@@ -180,20 +181,11 @@ function initPDFDownload() {
 
     try {
       if (isMobile) {
-        // ===== MOBILE: Use native Print → Save as PDF (most reliable) =====
         const originalTheme = document.documentElement.getAttribute('data-theme');
         document.documentElement.setAttribute('data-theme', 'light');
-        
-        // Scroll the report into view
         element.scrollIntoView({ behavior: 'instant', block: 'start' });
-
-        // Small delay so the browser can settle
         await new Promise(resolve => setTimeout(resolve, 300));
-
-        // Trigger native print dialog
         window.print();
-
-        // Restore theme after print dialog closes
         setTimeout(() => {
           if (originalTheme) {
             document.documentElement.setAttribute('data-theme', originalTheme);
@@ -201,16 +193,11 @@ function initPDFDownload() {
             document.documentElement.removeAttribute('data-theme');
           }
         }, 1000);
-
       } else {
-        // ===== DESKTOP: Try html2pdf first =====
         await generatePDFWithHtml2Pdf(element);
       }
-
     } catch (err) {
       console.error('PDF Error:', err);
-      
-      // Final fallback for everyone
       alert('Opening print dialog...\n\nOn your phone: choose "Save as PDF" or "Print to PDF".');
       window.print();
     } finally {
@@ -220,16 +207,13 @@ function initPDFDownload() {
   });
 }
 
-/* Helper function used only on desktop */
 async function generatePDFWithHtml2Pdf(element) {
-  // Clean any previous clone
   const existingClone = document.getElementById('temp-pdf-clone');
   if (existingClone) existingClone.remove();
 
   const clone = element.cloneNode(true);
   clone.id = 'temp-pdf-clone';
 
-  // Hide buttons
   clone.querySelectorAll('.no-print, #downloadPdfBtn, .btn').forEach(el => {
     el.style.display = 'none';
   });
@@ -242,7 +226,7 @@ async function generatePDFWithHtml2Pdf(element) {
     z-index: -9999 !important;
     width: 794px !important;
     max-width: 794px !important;
-    padding: 20px !important;
+    padding: 16px !important;
     margin: 0 !important;
     background: #ffffff !important;
     color: #000000 !important;
@@ -250,10 +234,10 @@ async function generatePDFWithHtml2Pdf(element) {
   `;
 
   document.body.appendChild(clone);
-  clone.offsetHeight; // force reflow
+  clone.offsetHeight;
 
   const opt = {
-    margin: [8, 8, 8, 8],
+    margin: [6, 6, 6, 6],
     filename: `Kpembe_JHS_Result_${Date.now()}.pdf`,
     image: { type: 'jpeg', quality: 0.95 },
     html2canvas: {
@@ -275,8 +259,6 @@ async function generatePDFWithHtml2Pdf(element) {
   };
 
   await html2pdf().set(opt).from(clone).save();
-  
-  // Clean up
   if (clone.parentNode) clone.parentNode.removeChild(clone);
 }
 
@@ -366,30 +348,58 @@ function displayResults(data) {
   const detailsDiv = document.getElementById('studentDetails');
   const tbody = document.querySelector('#resultsTable tbody');
   const summaryDiv = document.getElementById('summaryDetails');
+  const rankOrGradeCol = document.getElementById('rankOrGradeCol');
+  const keyToGradesEl = document.getElementById('keyToGrades');
   if (!container || !detailsDiv || !tbody || !summaryDiv) return;
 
   const isMock = (data.className || '').toLowerCase().includes('mock');
-  const scoreLabel = isMock ? 'AGGREGATE' : 'TOTAL SCORE';
+  const meta = data.meta || {};
   const scoreValue = data.average || data.totalScore || '';
 
   container.style.background = '#ffffff';
   container.style.color = '#0f172a';
   container.style.borderRadius = '12px';
 
+  if (rankOrGradeCol) {
+    rankOrGradeCol.textContent = isMock ? 'Grade' : 'Position';
+  }
+  if (keyToGradesEl) {
+    keyToGradesEl.style.display = isMock ? 'block' : 'none';
+  }
+
+  const dotted = (val) => val ? escapeHTML(val) : '&nbsp;';
+
   detailsDiv.innerHTML = `
-    <div class="student-meta-grid">
-      <div class="meta-col">
-        <div class="meta-row"><span class="meta-label">NAME</span><span class="meta-val">: ${escapeHTML(data.name)}</span></div>
-        <div class="meta-row"><span class="meta-label">ADMISSION NO.</span><span class="meta-val">: ${escapeHTML(data.serial)}</span></div>
-        <div class="meta-row"><span class="meta-label">DATE OF BIRTH</span><span class="meta-val">: ${escapeHTML(data.dob)}</span></div>
+    <div class="kpembe-meta-lines">
+      <div class="dotted-row">
+        <span class="dotted-field grow-1">
+          <span class="field-lbl">Name of Student:</span>
+          <span class="field-dots">${escapeHTML(data.name)}</span>
+        </span>
       </div>
-      <div class="meta-col">
-        <div class="meta-row"><span class="meta-label">CLASS</span><span class="meta-val">: ${escapeHTML(data.className)}</span></div>
-        <div class="meta-row"><span class="meta-label">ACADEMIC YEAR</span><span class="meta-val">: ${escapeHTML(data.year || '2025/2026')}</span></div>
-        <div class="meta-row"><span class="meta-label">${scoreLabel}</span><span class="meta-val">: ${escapeHTML(scoreValue)}${isMock ? '' : ' / 900'}</span></div>
+      <div class="dotted-row">
+        <span class="dotted-field">
+          <span class="field-lbl">Class:</span>
+          <span class="field-dots">${escapeHTML(data.className)}</span>
+        </span>
+        <span class="dotted-field">
+          <span class="field-lbl">Year:</span>
+          <span class="field-dots">${escapeHTML(data.year || '')}</span>
+        </span>
+        <span class="dotted-field">
+          <span class="field-lbl">Term:</span>
+          <span class="field-dots">${dotted(meta.term)}</span>
+        </span>
       </div>
-      <div class="meta-col">
-        <div class="meta-row"><span class="meta-label">POSITION</span><span class="meta-val">: <strong>${escapeHTML(data.position)}</strong></span></div>
+      <div class="dotted-row">
+        <span class="dotted-field grow-1">
+          <span class="field-lbl">Next Term Begins:</span>
+          <span class="field-dots">${dotted(meta.nextTerm)}</span>
+        </span>
+        <span class="dotted-field">
+          <span class="field-lbl">Date:</span>
+          <span class="field-dots">${dotted(meta.reportDate)}</span>
+        </span>
       </div>
     </div>`;
 
@@ -397,45 +407,101 @@ function displayResults(data) {
   if (subjects.length > 0) {
     const coreSubjects = subjects.filter(s => isCoreSubjectTitle(s.title));
     const electiveSubjects = subjects.filter(s => !isCoreSubjectTitle(s.title));
+    const orderedSubjects = coreSubjects.concat(electiveSubjects);
 
-    const renderSubjectRow = (sub) => `
-      <tr>
-        <td style="text-align:left;vertical-align:middle;font-weight:500;">${escapeHTML(sub.title)}</td>
-        <td style="text-align:center;vertical-align:middle;">${escapeHTML(sub.ca === '' || sub.ca == null ? '-' : sub.ca)}</td>
-        <td style="text-align:center;vertical-align:middle;">${escapeHTML(sub.exam)}</td>
-        <td style="text-align:center;vertical-align:middle;font-weight:700;">${escapeHTML(sub.total)}</td>
-        <td style="text-align:center;vertical-align:middle;font-weight:700;">${escapeHTML(sub.grade)}</td>
-        <td style="text-align:center;vertical-align:middle;">${escapeHTML(sub.remark || '')}</td>
-      </tr>`;
+    tbody.innerHTML = orderedSubjects.map(sub => {
+      const fifthCol = isMock
+        ? escapeHTML(sub.grade)
+        : escapeHTML(sub.subjectPosition || '-');
+      const remarkText = isMock
+        ? (sub.remark || '')
+        : (sub.rawRemark || getRawScoreRemark(sub.total));
 
-    let rowsHTML = '';
-    if (coreSubjects.length > 0) {
-      rowsHTML += `<tr class="subject-group-row"><td colspan="6">CORE</td></tr>`;
-      rowsHTML += coreSubjects.map(renderSubjectRow).join('');
-    }
-    if (electiveSubjects.length > 0) {
-      rowsHTML += `<tr class="subject-group-row"><td colspan="6">ELECTIVE</td></tr>`;
-      rowsHTML += electiveSubjects.map(renderSubjectRow).join('');
-    }
-    tbody.innerHTML = rowsHTML;
+      return `
+        <tr>
+          <td class="sub-name-cell">${escapeHTML(sub.title)}</td>
+          <td>${escapeHTML(sub.ca === '' || sub.ca == null ? '-' : sub.ca)}</td>
+          <td>${escapeHTML(sub.exam)}</td>
+          <td style="font-weight:700;">${escapeHTML(sub.total)}</td>
+          <td style="font-weight:700;">${fifthCol}</td>
+          <td class="remark-cell">${escapeHTML(remarkText)}</td>
+        </tr>`;
+    }).join('');
   } else {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;vertical-align:middle;">No subject results found.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">No subject results found.</td></tr>`;
   }
 
+  const summaryBanner = isMock
+    ? `<div class="report-score-strip">
+         <span><strong>Aggregate (4 Best Core + 2 Best Elective):</strong> ${escapeHTML(scoreValue)}</span>
+         <span><strong>Position:</strong> ${escapeHTML(data.position)}</span>
+       </div>`
+    : `<div class="report-score-strip">
+         <span><strong>Total Score:</strong> ${escapeHTML(data.totalScore || scoreValue)}</span>
+         <span><strong>Class Position:</strong> ${escapeHTML(data.position)}</span>
+       </div>`;
+
   summaryDiv.innerHTML = `
-    <div class="report-summary-box">
-      <div class="summary-line">
-        <span class="summary-label">${isMock ? 'AGGREGATE (4 CORE + 2 ELECTIVE)' : 'OVERALL TOTAL SCORE'}</span>
-        <span class="summary-val">: <strong>${escapeHTML(scoreValue)}</strong></span>
+    ${summaryBanner}
+    <div class="kpembe-bottom-lines">
+      <div class="dotted-row">
+        <span class="dotted-field">
+          <span class="field-lbl">Attendance:</span>
+          <span class="field-dots">${dotted(meta.attendance)}</span>
+        </span>
+        <span class="dotted-field">
+          <span class="field-lbl">Out of:</span>
+          <span class="field-dots">${dotted(meta.attendanceOutOf)}</span>
+        </span>
+        <span class="dotted-field grow-1">
+          <span class="field-lbl">Promoted to:</span>
+          <span class="field-dots">${dotted(meta.promotedTo)}</span>
+        </span>
       </div>
-      <div class="summary-line">
-        <span class="summary-label">CLASS RANK POSITION</span>
-        <span class="summary-val">: <strong>${escapeHTML(data.position)}</strong></span>
+      <div class="dotted-row">
+        <span class="dotted-field grow-1">
+          <span class="field-lbl">Conduct:</span>
+          <span class="field-dots">${dotted(meta.conduct)}</span>
+        </span>
+      </div>
+      <div class="dotted-row">
+        <span class="dotted-field grow-1">
+          <span class="field-lbl">Attitude:</span>
+          <span class="field-dots">${dotted(meta.attitude)}</span>
+        </span>
+      </div>
+      <div class="dotted-row">
+        <span class="dotted-field grow-1">
+          <span class="field-lbl">Interest:</span>
+          <span class="field-dots">${dotted(meta.interest)}</span>
+        </span>
+      </div>
+      <div class="dotted-row">
+        <span class="dotted-field grow-1">
+          <span class="field-lbl">Class Teacher's Remarks:</span>
+          <span class="field-dots">${dotted(meta.teacherRemark)}</span>
+        </span>
+      </div>
+      <div class="dotted-row">
+        <span class="dotted-field grow-1">
+          <span class="field-lbl">Head Teacher's Remark:</span>
+          <span class="field-dots">${dotted(meta.headRemark)}</span>
+        </span>
       </div>
     </div>`;
 
   container.style.display = 'block';
   container.scrollIntoView({ behavior: 'smooth' });
+}
+
+function getRawScoreRemark(total) {
+  const t = parseFloat(total) || 0;
+  if (t >= 80) return 'EXCELLENT';
+  if (t >= 70) return 'V. GOOD';
+  if (t >= 60) return 'GOOD';
+  if (t >= 50) return 'CREDIT';
+  if (t >= 40) return 'PASS';
+  return 'WEAK';
 }
 
 function escapeHTML(value) {

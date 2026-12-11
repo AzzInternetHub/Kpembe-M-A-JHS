@@ -6,7 +6,7 @@
  * - News always sorted newest first
  * - Fast loading with cache + parallel requests
  * - Official Ghanaian Terminal Report Card layout
- * - Mobile-friendly PDF download (full table visible on A4)
+ * - Mobile-friendly PDF download (native print on phones)
  */
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbyt1DpRBeydHqc1pjXTTqEvTi-Hryzl7ijp1k9P1aSEWdWbP-LmBc2QeXrMjOki7el0rQ/exec';
@@ -159,7 +159,7 @@ function initSMSSignup() {
   });
 }
 
-/* ====================== PDF DOWNLOAD (MOBILE-FRIENDLY + FIXED) ====================== */
+/* ====================== PDF DOWNLOAD (RELIABLE MOBILE VERSION) ====================== */
 function initPDFDownload() {
   const pdfBtn = document.getElementById('downloadPdfBtn');
   if (!pdfBtn) return;
@@ -173,168 +173,111 @@ function initPDFDownload() {
     }
 
     const originalText = pdfBtn.innerHTML;
-    pdfBtn.innerHTML = '<span class="spinner"></span> Generating PDF...';
+    pdfBtn.innerHTML = '<span class="spinner"></span> Preparing...';
     pdfBtn.disabled = true;
 
-    let clone = null;
-    let timeoutId = null;
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
 
     try {
-      // Clean any previous failed clone
-      const existingClone = document.getElementById('temp-pdf-clone');
-      if (existingClone) existingClone.remove();
+      if (isMobile) {
+        // ===== MOBILE: Use native Print → Save as PDF (most reliable) =====
+        const originalTheme = document.documentElement.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', 'light');
+        
+        // Scroll the report into view
+        element.scrollIntoView({ behavior: 'instant', block: 'start' });
 
-      // Detect mobile / iOS for safer settings
-      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
-      const scale = isMobile ? 1.5 : 2;
-      const pdfWidth = 794; // ~A4 width at 96dpi
+        // Small delay so the browser can settle
+        await new Promise(resolve => setTimeout(resolve, 300));
 
-      // Create clean clone
-      clone = element.cloneNode(true);
-      clone.id = 'temp-pdf-clone';
+        // Trigger native print dialog
+        window.print();
 
-      // Hide non-print elements
-      clone.querySelectorAll('.no-print, #downloadPdfBtn, .btn').forEach(el => {
-        el.style.display = 'none';
-      });
-
-      // Force clean printable styles
-      clone.style.cssText = `
-        display: block !important;
-        position: fixed !important;
-        top: 0 !important;
-        left: -9999px !important;
-        z-index: -9999 !important;
-        pointer-events: none !important;
-        width: ${pdfWidth}px !important;
-        max-width: ${pdfWidth}px !important;
-        min-height: 1123px !important;
-        padding: 20px !important;
-        margin: 0 !important;
-        background: #ffffff !important;
-        color: #000000 !important;
-        box-sizing: border-box !important;
-        border: none !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        font-size: 11px !important;
-        line-height: 1.35 !important;
-        overflow: visible !important;
-      `;
-
-      // Table optimization
-      const table = clone.querySelector('#resultsTable');
-      if (table) {
-        table.style.cssText = `
-          width: 100% !important;
-          min-width: 0 !important;
-          margin: 0 auto !important;
-          font-size: 10px !important;
-          border-collapse: collapse !important;
-          table-layout: fixed !important;
-        `;
-
-        table.querySelectorAll('th, td').forEach(cell => {
-          if (cell.parentElement.classList.contains('subject-group-row')) {
-            cell.style.padding = '5px 6px';
-            cell.style.fontSize = '10px';
-            cell.style.textAlign = 'left';
-            cell.style.verticalAlign = 'middle';
-            cell.style.fontWeight = '700';
+        // Restore theme after print dialog closes
+        setTimeout(() => {
+          if (originalTheme) {
+            document.documentElement.setAttribute('data-theme', originalTheme);
           } else {
-            cell.style.padding = '4px 5px';
-            cell.style.fontSize = '10px';
-            cell.style.verticalAlign = 'middle';
-            cell.style.textAlign = (cell.cellIndex === 0) ? 'left' : 'center';
-            cell.style.whiteSpace = 'normal';
-            cell.style.wordBreak = 'break-word';
+            document.documentElement.removeAttribute('data-theme');
           }
-        });
+        }, 1000);
+
+      } else {
+        // ===== DESKTOP: Try html2pdf first =====
+        await generatePDFWithHtml2Pdf(element);
       }
-
-      // Compact header
-      const header = clone.querySelector('.results-header');
-      if (header) {
-        header.style.marginBottom = '8px';
-        header.querySelectorAll('h2').forEach(el => {
-          el.style.fontSize = '16px';
-          el.style.margin = '0 0 3px';
-        });
-        header.querySelectorAll('p').forEach(el => {
-          el.style.fontSize = '10px';
-          el.style.margin = '1px 0';
-        });
-        header.querySelectorAll('.report-title').forEach(el => {
-          el.style.fontSize = '13px';
-          el.style.margin = '5px 0 0';
-        });
-      }
-
-      // Force everything visible
-      clone.querySelectorAll('*').forEach(el => {
-        if (!el.classList.contains('no-print') && el.id !== 'downloadPdfBtn') {
-          el.style.visibility = 'visible';
-          el.style.opacity = '1';
-          el.style.overflow = 'visible';
-        }
-      });
-
-      document.body.appendChild(clone);
-
-      // Force browser to calculate layout
-      clone.offsetHeight;
-
-      const opt = {
-        margin:       [8, 8, 8, 8],
-        filename:     `Kpembe_JHS_Result_${Date.now()}.pdf`,
-        image:        { type: 'jpeg', quality: 0.95 },
-        html2canvas:  {
-          scale: scale,
-          useCORS: true,
-          allowTaint: true,
-          logging: false,
-          letterRendering: true,
-          backgroundColor: '#ffffff',
-          scrollX: 0,
-          scrollY: 0,
-          windowWidth: pdfWidth,
-          width: pdfWidth,
-          foreignObjectRendering: false
-        },
-        jsPDF:        {
-          unit: 'mm',
-          format: 'a4',
-          orientation: 'portrait',
-          compress: true
-        },
-        pagebreak:    {
-          mode: ['css', 'legacy'],
-          avoid: ['.results-header', 'tr', '#summaryDetails', '.report-signature', '.key-to-grades', '.report-summary-box']
-        }
-      };
-
-      // Timeout so button never stays stuck forever (especially on iOS)
-      const pdfPromise = html2pdf().set(opt).from(clone).save();
-      const timeoutPromise = new Promise((_, reject) => {
-        timeoutId = setTimeout(() => {
-          reject(new Error('PDF generation timed out. Please try again or use screenshot.'));
-        }, isMobile ? 25000 : 18000);
-      });
-
-      await Promise.race([pdfPromise, timeoutPromise]);
 
     } catch (err) {
-      console.error('PDF Generation Error:', err);
-      alert('Could not generate PDF on this device.\n\nPlease try again, or take a screenshot of the results.');
+      console.error('PDF Error:', err);
+      
+      // Final fallback for everyone
+      alert('Opening print dialog...\n\nOn your phone: choose "Save as PDF" or "Print to PDF".');
+      window.print();
     } finally {
-      if (timeoutId) clearTimeout(timeoutId);
-      if (clone && clone.parentNode) {
-        clone.parentNode.removeChild(clone);
-      }
       pdfBtn.innerHTML = originalText;
       pdfBtn.disabled = false;
     }
   });
+}
+
+/* Helper function used only on desktop */
+async function generatePDFWithHtml2Pdf(element) {
+  // Clean any previous clone
+  const existingClone = document.getElementById('temp-pdf-clone');
+  if (existingClone) existingClone.remove();
+
+  const clone = element.cloneNode(true);
+  clone.id = 'temp-pdf-clone';
+
+  // Hide buttons
+  clone.querySelectorAll('.no-print, #downloadPdfBtn, .btn').forEach(el => {
+    el.style.display = 'none';
+  });
+
+  clone.style.cssText = `
+    display: block !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: -9999px !important;
+    z-index: -9999 !important;
+    width: 794px !important;
+    max-width: 794px !important;
+    padding: 20px !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-sizing: border-box !important;
+  `;
+
+  document.body.appendChild(clone);
+  clone.offsetHeight; // force reflow
+
+  const opt = {
+    margin: [8, 8, 8, 8],
+    filename: `Kpembe_JHS_Result_${Date.now()}.pdf`,
+    image: { type: 'jpeg', quality: 0.95 },
+    html2canvas: {
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      logging: false,
+      backgroundColor: '#ffffff',
+      windowWidth: 794,
+      width: 794,
+      foreignObjectRendering: false
+    },
+    jsPDF: {
+      unit: 'mm',
+      format: 'a4',
+      orientation: 'portrait',
+      compress: true
+    }
+  };
+
+  await html2pdf().set(opt).from(clone).save();
+  
+  // Clean up
+  if (clone.parentNode) clone.parentNode.removeChild(clone);
 }
 
 /* ====================== THEME ====================== */

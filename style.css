@@ -51,6 +51,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   background-color: var(--light-bg);
   background-image: linear-gradient(rgba(248, 250, 252, 0.35), rgba(248, 250, 252, 0.35)), url('background.png');
@@ -202,7 +208,7 @@ header {
 /* 5. CARDS & GRID */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.25rem;
 }
 
@@ -213,6 +219,7 @@ header {
   box-shadow: var(--shadow-sm);
   border: 1px solid var(--glass-border);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
+  max-width: 100%;
 }
 
 .card:hover {
@@ -366,6 +373,7 @@ header {
 /* 8. OFFICIAL TERMINAL REPORT CARD LAYOUT */
 .results-card {
   margin: 1.5rem auto 0;
+  width: 100%;
   max-width: 210mm;
   padding: 1.4rem;
   background: #ffffff;
@@ -780,6 +788,16 @@ footer strong {
 
 /* 15. RESPONSIVE BREAKPOINTS */
 @media (max-width: 768px) {
+  header {
+    padding: 0.7rem 1rem;
+  }
+  main.container {
+    padding: 0 0.6rem;
+    margin: 1rem auto;
+  }
+  .card {
+    padding: 1rem;
+  }
   .desktop-nav {
     display: none;
   }
@@ -795,11 +813,64 @@ footer strong {
   .hero p {
     font-size: 0.95rem;
   }
+  .results-card {
+    padding: 0.75rem;
+    margin-top: 1rem;
+  }
+  .report-top-header {
+    gap: 0.6rem;
+  }
+  .report-logo {
+    height: 46px;
+    width: 46px;
+  }
+  .report-school-info h2 {
+    font-size: 0.95rem;
+  }
+  .report-school-info p {
+    font-size: 0.68rem;
+  }
+  .report-title {
+    font-size: 0.9rem;
+  }
+  .student-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding: 0.6rem 0.7rem;
+    font-size: 0.75rem;
+  }
+  .meta-label {
+    min-width: 95px;
+  }
+  .summary-label {
+    min-width: auto;
+  }
+  .report-summary-box {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.76rem;
+  }
   .grades-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 0.72rem;
   }
   footer {
     padding-bottom: 85px;
+  }
+}
+
+@media (max-width: 600px) {
+  #resultsTable th,
+  #resultsTable td {
+    padding: 0.35rem 0.2rem;
+    font-size: 0.7rem;
+  }
+  #resultsTable th:first-child,
+  #resultsTable td:first-child {
+    padding-left: 0.4rem;
+  }
+  #resultsTable tr.subject-group-row td {
+    font-size: 0.7rem;
+    padding: 0.28rem 0.4rem;
   }
 }
 
@@ -812,13 +883,18 @@ footer strong {
     margin: 8mm;
   }
 
+  html,
   body {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
     background: white !important;
     background-image: none !important;
     color: black !important;
     font-size: 10.5pt !important;
     margin: 0 !important;
     padding: 0 !important;
+    overflow: visible !important;
   }
 
   header,
@@ -836,6 +912,7 @@ footer strong {
   }
 
   main.container {
+    display: block !important;
     max-width: 100% !important;
     margin: 0 auto !important;
     padding: 0 !important;
@@ -922,7 +999,15 @@ footer strong {
   }
 }
 
-/* Extra help for PDF generation on mobile */
+/* Off-screen fixed A4 clone for clean PDF generation without breaking mobile layout */
+#temp-pdf-clone {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: -9999 !important;
+  pointer-events: none !important;
+}
+
 #temp-pdf-clone .student-meta-grid {
   grid-template-columns: repeat(3, 1fr) !important;
   font-size: 8.5px !important;

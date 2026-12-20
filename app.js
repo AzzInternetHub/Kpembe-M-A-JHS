@@ -8,7 +8,7 @@
  * - Kpembe D/A-style Pupil's Report Card layout
  * - Mock Examinations: Grades (1-9) & 4 Best Core + 2 Best Elective Aggregate
  * - JHS 1-3: Cumulative raw scores & per-subject Position
- * - Mobile-friendly PDF download (native print on phones)
+ * - Universal Print / Save as PDF support (PC, Laptop, Android, iOS)
  */
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbyt1DpRBeydHqc1pjXTTqEvTi-Hryzl7ijp1k9P1aSEWdWbP-LmBc2QeXrMjOki7el0rQ/exec';
@@ -160,106 +160,38 @@ function initSMSSignup() {
   });
 }
 
-/* ====================== PDF DOWNLOAD (RELIABLE MOBILE VERSION) ====================== */
+/* ====================== PRINT / DOWNLOAD PDF (ALL DEVICES) ====================== */
 function initPDFDownload() {
   const pdfBtn = document.getElementById('downloadPdfBtn');
   if (!pdfBtn) return;
 
-  pdfBtn.addEventListener('click', async () => {
+  pdfBtn.addEventListener('click', () => {
     const element = document.getElementById('reportContainer') || document.getElementById('pdfContent');
 
     if (!element || element.style.display === 'none') {
-      alert('Please check a result first before downloading.');
+      alert('Please check a result first before printing or downloading.');
       return;
     }
 
-    const originalText = pdfBtn.innerHTML;
-    pdfBtn.innerHTML = '<span class="spinner"></span> Preparing...';
-    pdfBtn.disabled = true;
-
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
-
-    try {
-      if (isMobile) {
-        const originalTheme = document.documentElement.getAttribute('data-theme');
-        document.documentElement.setAttribute('data-theme', 'light');
-        element.scrollIntoView({ behavior: 'instant', block: 'start' });
-        await new Promise(resolve => setTimeout(resolve, 300));
-        window.print();
-        setTimeout(() => {
-          if (originalTheme) {
-            document.documentElement.setAttribute('data-theme', originalTheme);
-          } else {
-            document.documentElement.removeAttribute('data-theme');
-          }
-        }, 1000);
+    const originalTheme = document.documentElement.getAttribute('data-theme');
+    const restoreTheme = () => {
+      if (originalTheme) {
+        document.documentElement.setAttribute('data-theme', originalTheme);
       } else {
-        await generatePDFWithHtml2Pdf(element);
+        document.documentElement.removeAttribute('data-theme');
       }
-    } catch (err) {
-      console.error('PDF Error:', err);
-      alert('Opening print dialog...\n\nOn your phone: choose "Save as PDF" or "Print to PDF".');
+    };
+
+    document.documentElement.setAttribute('data-theme', 'light');
+    element.scrollIntoView({ behavior: 'instant', block: 'start' });
+
+    window.addEventListener('afterprint', restoreTheme, { once: true });
+
+    setTimeout(() => {
       window.print();
-    } finally {
-      pdfBtn.innerHTML = originalText;
-      pdfBtn.disabled = false;
-    }
+      setTimeout(restoreTheme, 1200);
+    }, 150);
   });
-}
-
-async function generatePDFWithHtml2Pdf(element) {
-  const existingClone = document.getElementById('temp-pdf-clone');
-  if (existingClone) existingClone.remove();
-
-  const clone = element.cloneNode(true);
-  clone.id = 'temp-pdf-clone';
-
-  clone.querySelectorAll('.no-print, #downloadPdfBtn, .btn').forEach(el => {
-    el.style.display = 'none';
-  });
-
-  clone.style.cssText = `
-    display: block !important;
-    position: fixed !important;
-    top: 0 !important;
-    left: -9999px !important;
-    z-index: -9999 !important;
-    width: 794px !important;
-    max-width: 794px !important;
-    padding: 16px !important;
-    margin: 0 !important;
-    background: #ffffff !important;
-    color: #000000 !important;
-    box-sizing: border-box !important;
-  `;
-
-  document.body.appendChild(clone);
-  clone.offsetHeight;
-
-  const opt = {
-    margin: [6, 6, 6, 6],
-    filename: `Kpembe_JHS_Result_${Date.now()}.pdf`,
-    image: { type: 'jpeg', quality: 0.95 },
-    html2canvas: {
-      scale: 2,
-      useCORS: true,
-      allowTaint: true,
-      logging: false,
-      backgroundColor: '#ffffff',
-      windowWidth: 794,
-      width: 794,
-      foreignObjectRendering: false
-    },
-    jsPDF: {
-      unit: 'mm',
-      format: 'a4',
-      orientation: 'portrait',
-      compress: true
-    }
-  };
-
-  await html2pdf().set(opt).from(clone).save();
-  if (clone.parentNode) clone.parentNode.removeChild(clone);
 }
 
 /* ====================== THEME ====================== */

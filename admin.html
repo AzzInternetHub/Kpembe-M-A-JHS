@@ -259,6 +259,50 @@ header {
 .ranking-header h3 { font-size: 1rem; font-weight: 700; margin: 0.4rem 0; }
 .ranking-header p { font-size: 0.85rem; color: var(--admin-text-muted); margin: 0.15rem 0; }
 
+/* Batch Report Card Preview Styles */
+.batch-report-page {
+  margin-bottom: 1.75rem;
+}
+.batch-report-page:last-child {
+  margin-bottom: 0;
+}
+.batch-report-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.batch-report-table th,
+.batch-report-table td {
+  padding: 0.46rem 0.42rem;
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid #334155;
+  font-size: 0.82rem;
+  color: #111827;
+}
+.batch-report-table thead tr:first-child th { border-top: none; }
+.batch-report-table th:first-child,
+.batch-report-table td:first-child { border-left: none; }
+.batch-report-table th:last-child,
+.batch-report-table td:last-child { border-right: none; }
+.batch-report-table tbody tr:last-child td { border-bottom: none; }
+.batch-report-table th {
+  background: #f8fafc;
+  font-weight: 800;
+  font-size: 0.76rem;
+  line-height: 1.25;
+}
+.batch-report-table td.sub-name-cell,
+.batch-report-table th:first-child {
+  text-align: left;
+  padding-left: 0.65rem;
+  font-weight: 700;
+}
+.batch-report-table td.remark-cell {
+  text-align: left;
+  padding-left: 0.5rem;
+  font-weight: 600;
+}
+
 .sms-admin-hero {
   background: linear-gradient(135deg, #e65100, #0f172a);
   color: #fff;
@@ -325,12 +369,17 @@ footer {
   margin-top: 2rem;
 }
 
-@media print {
-  @page {
-    size: A4 landscape;
-    margin: 8mm;
-  }
+/* ==================== PRINT STYLES ==================== */
+@page rankingLandscape {
+  size: A4 landscape;
+  margin: 8mm;
+}
+@page batchPortrait {
+  size: A4 portrait;
+  margin: 6mm;
+}
 
+@media print {
   html,
   body {
     display: block !important;
@@ -341,6 +390,8 @@ footer {
     margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   header,
@@ -351,11 +402,7 @@ footer {
   #tab-staff,
   #tab-news,
   #tab-sms,
-  #tab-feedback,
-  #tab-results > .admin-card:not(#rankingCard),
-  #rankingCard > h3,
-  #rankingCard > p,
-  #rankingCard > div:not(#rankingPreview) {
+  #tab-feedback {
     display: none !important;
   }
 
@@ -367,20 +414,25 @@ footer {
     padding: 0 !important;
   }
 
-  #rankingCard {
+  /* ---- MODE 1: RANKING SHEET (A4 LANDSCAPE) ---- */
+  body:not(.printing-batch-reports) #tab-results > .admin-card:not(#rankingCard),
+  body:not(.printing-batch-reports) #rankingCard > h3,
+  body:not(.printing-batch-reports) #rankingCard > p,
+  body:not(.printing-batch-reports) #rankingCard > div:not(#rankingPreview) {
+    display: none !important;
+  }
+  body:not(.printing-batch-reports) #rankingCard {
+    page: rankingLandscape;
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
     margin: 0 !important;
     background: #fff !important;
   }
-
-  #rankingPreview {
+  body:not(.printing-batch-reports) #rankingPreview {
     margin-top: 0 !important;
   }
-
-  #rankingPrintArea {
-    position: static !important;
+  body:not(.printing-batch-reports) #rankingPrintArea {
     width: 100% !important;
     max-width: 281mm !important;
     padding: 0 !important;
@@ -388,13 +440,11 @@ footer {
     border: none !important;
     background: #fff !important;
   }
-
   .ranking-table-wrapper {
     overflow: visible !important;
     border: none !important;
     margin: 0 auto !important;
   }
-
   .ranking-table {
     width: 100% !important;
     min-width: 0 !important;
@@ -402,7 +452,6 @@ footer {
     font-size: 8.5pt !important;
     border-collapse: collapse !important;
   }
-
   .ranking-table th,
   .ranking-table td {
     padding: 4px 3px !important;
@@ -410,22 +459,114 @@ footer {
     text-align: center !important;
     vertical-align: middle !important;
   }
-
   .ranking-table td:nth-child(2) {
     text-align: left !important;
     white-space: normal !important;
   }
+  .ranking-table thead { display: table-header-group; }
+  .ranking-table tr { page-break-inside: avoid; }
+  .ranking-header { page-break-after: avoid; }
 
-  .ranking-table thead {
-    display: table-header-group;
+  /* ---- MODE 2: BATCH CLASS REPORT CARDS (1 FULL A4 PORTRAIT PAGE EACH) ---- */
+  body.printing-batch-reports #tab-results > .admin-card:not(#batchReportsCard),
+  body.printing-batch-reports #batchReportsCard > h3,
+  body.printing-batch-reports #batchReportsCard > p,
+  body.printing-batch-reports #batchReportsCard > div:not(#batchReportsPreview) {
+    display: none !important;
   }
-
-  .ranking-table tr {
-    page-break-inside: avoid;
+  body.printing-batch-reports #batchReportsCard {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
   }
-
-  .ranking-header {
-    page-break-after: avoid;
+  body.printing-batch-reports #batchReportsPreview {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.printing-batch-reports .batch-report-page {
+    page: batchPortrait;
+    margin: 0 !important;
+    padding: 0 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  body.printing-batch-reports .batch-report-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  body.printing-batch-reports .kpembe-report-frame {
+    border: 2.5px solid #000000 !important;
+    border-radius: 18px !important;
+    padding: 9mm 11mm 7mm !important;
+    height: 280mm !important;
+    max-height: 282mm !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    background: #ffffff !important;
+  }
+  body.printing-batch-reports .batch-report-table th {
+    padding: 6px 5px !important;
+    font-size: 8.5pt !important;
+    background: #f1f5f9 !important;
+    border: 1px solid #333 !important;
+  }
+  body.printing-batch-reports .batch-report-table td {
+    padding: 7.5px 6px !important;
+    font-size: 9.5pt !important;
+    border: 1px solid #333 !important;
+  }
+  body.printing-batch-reports .batch-report-table td.sub-name-cell,
+  body.printing-batch-reports .batch-report-table th:first-child,
+  body.printing-batch-reports .batch-report-table td.remark-cell {
+    text-align: left !important;
+    padding-left: 8px !important;
+  }
+  body.printing-batch-reports .report-logo {
+    height: 54px !important;
+    width: 54px !important;
+  }
+  body.printing-batch-reports .report-school-info h2 {
+    font-size: 16.5pt !important;
+  }
+  body.printing-batch-reports .report-school-info p {
+    font-size: 9pt !important;
+  }
+  body.printing-batch-reports .pupil-report-badge {
+    background: #1f2937 !important;
+    color: #fff !important;
+    font-size: 9.5pt !important;
+    padding: 4px 22px !important;
+  }
+  body.printing-batch-reports .kpembe-meta-lines {
+    font-size: 9.5pt !important;
+    gap: 4mm !important;
+  }
+  body.printing-batch-reports .kpembe-bottom-lines {
+    font-size: 9.2pt !important;
+    gap: 4.5mm !important;
+  }
+  body.printing-batch-reports .report-score-strip {
+    padding: 6px 10px !important;
+    font-size: 9.5pt !important;
+  }
+  body.printing-batch-reports .report-signature {
+    margin-top: 6mm !important;
+  }
+  body.printing-batch-reports .signature-line {
+    height: 12mm !important;
+  }
+  body.printing-batch-reports .key-to-grades-compact {
+    margin-top: 2.5mm !important;
+    padding-top: 2mm !important;
+    font-size: 7pt !important;
   }
 }
 
@@ -658,6 +799,33 @@ footer {
     <div id="searchRecordResult"></div>
   </section>
 
+  <!-- MASTER BATCH PRINT ALL CLASS REPORT CARDS -->
+  <section id="batchReportsCard" class="admin-card">
+    <h3>Print All Class Report Cards (Single Combined PDF)</h3>
+    <p style="color:var(--admin-text-muted);font-size:0.88rem;margin-bottom:1rem;">
+      Load every student in a class and print or save all their report cards into one PDF — <strong>1 full A4 page per student</strong>.
+    </p>
+
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:flex-end;">
+      <div class="form-group" style="flex:1;min-width:160px;margin:0;">
+        <label>Class / Examination</label>
+        <select id="batchReportClass">
+          <option value="JHS 1">JHS 1</option>
+          <option value="JHS 2">JHS 2</option>
+          <option value="JHS 3">JHS 3</option>
+          <option value="Mock Examinations">Mock Examinations</option>
+        </select>
+      </div>
+      <button type="button" id="loadBatchReportsBtn" class="btn">Load All Report Cards</button>
+      <button type="button" id="printBatchReportsBtn" class="btn no-print" style="background:#0f172a;display:none;">Print All as PDF</button>
+    </div>
+
+    <div id="batchReportsCount" class="no-print" style="margin-top:0.85rem;font-size:0.85rem;color:var(--admin-text-muted);display:none;"></div>
+    <div id="batchReportsPreview" style="display:none;margin-top:1.25rem;">
+      <div id="batchReportsArea"></div>
+    </div>
+  </section>
+
   <!-- RANKING SHEET -->
   <section id="rankingCard" class="admin-card">
     <h3>Order of Merit / Ranking Sheet</h3>
@@ -873,6 +1041,28 @@ let loadedNewsData = [];
 let loadedSubscribers = [];
 
 const LOGIN_KEY = 'kpembe_admin_session';
+
+const CORE_SUBJECT_KEYS = [
+  'english', 'english language', 'eng',
+  'science', 'integrated science', 'sci',
+  'mathematics', 'maths', 'math',
+  'social studies', 'social', 'soc'
+];
+
+function isCoreSubjectTitle(title) {
+  const t = String(title || '').trim().toLowerCase();
+  return CORE_SUBJECT_KEYS.some(c => t.indexOf(c) !== -1 || c.indexOf(t) !== -1);
+}
+
+function getRawScoreRemark(total) {
+  const t = parseFloat(total) || 0;
+  if (t >= 80) return 'EXCELLENT';
+  if (t >= 70) return 'V. GOOD';
+  if (t >= 60) return 'GOOD';
+  if (t >= 50) return 'CREDIT';
+  if (t >= 40) return 'PASS';
+  return 'WEAK';
+}
 
 function checkAdminSession() {
   const session = sessionStorage.getItem(LOGIN_KEY);
@@ -1101,6 +1291,216 @@ window.deleteResult = async function(serial, className) {
   } else alert(res.message || 'Failed');
 };
 
+/* ========== BATCH PRINT ALL CLASS REPORT CARDS ========== */
+function buildSingleReportCardHTML(data) {
+  const isMock = (data.className || '').toLowerCase().includes('mock');
+  const meta = data.meta || {};
+  const scoreValue = data.average || data.totalScore || '';
+  const dotted = (val) => val ? escapeHTML(val) : '&nbsp;';
+
+  const subjects = Array.isArray(data.subjects) ? data.subjects : [];
+  const ordered = subjects.filter(s => isCoreSubjectTitle(s.title))
+    .concat(subjects.filter(s => !isCoreSubjectTitle(s.title)));
+
+  const rowsHtml = ordered.length > 0
+    ? ordered.map(sub => {
+        const fifthCol = isMock ? escapeHTML(sub.grade) : escapeHTML(sub.subjectPosition || '-');
+        const remarkText = isMock ? (sub.remark || '') : (sub.rawRemark || getRawScoreRemark(sub.total));
+        return `
+          <tr>
+            <td class="sub-name-cell">${escapeHTML(sub.title)}</td>
+            <td>${escapeHTML(sub.ca === '' || sub.ca == null ? '-' : sub.ca)}</td>
+            <td>${escapeHTML(sub.exam)}</td>
+            <td style="font-weight:700;">${escapeHTML(sub.total)}</td>
+            <td style="font-weight:700;">${fifthCol}</td>
+            <td class="remark-cell">${escapeHTML(remarkText)}</td>
+          </tr>`;
+      }).join('')
+    : `<tr><td colspan="6" style="text-align:center;">No subject results found.</td></tr>`;
+
+  const scoreStrip = isMock
+    ? `<span><strong>Aggregate (4 Best Core + 2 Best Elective):</strong> ${escapeHTML(scoreValue)}</span>
+       <span><strong>Position:</strong> ${escapeHTML(data.position)}</span>`
+    : `<span><strong>Total Score:</strong> ${escapeHTML(data.totalScore || scoreValue)}</span>
+       <span><strong>Class Position:</strong> ${escapeHTML(data.position)}</span>`;
+
+  const keyHtml = isMock
+    ? `<div class="key-to-grades-compact">
+         <strong>Key to Grades:</strong> 1 (90-100 Highest) &bull; 2 (80-89) &bull; 3 (70-79) &bull; 4 (65-69) &bull; 5 (60-64) &bull; 6 (55-59) &bull; 7 (50-54) &bull; 8 (40-49) &bull; 9 (0-39 Lowest)
+       </div>`
+    : '';
+
+  return `
+    <div class="batch-report-page">
+      <div class="kpembe-report-frame">
+        <div class="results-header">
+          <div class="report-top-header">
+            <img src="logo.png" onerror="this.onerror=null;this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM'" alt="School Logo" class="report-logo">
+            <div class="report-school-info">
+              <h2>KPEMBE M/A J.H.S SCHOOL</h2>
+              <p>Box SL 30 - KPEMBE &bull; SALAGA - EAST GONJA MUNICIPAL</p>
+            </div>
+          </div>
+          <div class="pupil-report-badge">PUPIL'S REPORT CARD</div>
+        </div>
+
+        <div class="kpembe-meta-lines">
+          <div class="dotted-row">
+            <span class="dotted-field grow-1">
+              <span class="field-lbl">Name of Student:</span>
+              <span class="field-dots">${escapeHTML(data.name)}</span>
+            </span>
+          </div>
+          <div class="dotted-row">
+            <span class="dotted-field">
+              <span class="field-lbl">Class:</span>
+              <span class="field-dots">${escapeHTML(data.className)}</span>
+            </span>
+            <span class="dotted-field">
+              <span class="field-lbl">Year:</span>
+              <span class="field-dots">${escapeHTML(data.year || '')}</span>
+            </span>
+            <span class="dotted-field">
+              <span class="field-lbl">Term:</span>
+              <span class="field-dots">${dotted(meta.term)}</span>
+            </span>
+          </div>
+          <div class="dotted-row">
+            <span class="dotted-field grow-1">
+              <span class="field-lbl">Next Term Begins:</span>
+              <span class="field-dots">${dotted(meta.nextTerm)}</span>
+            </span>
+            <span class="dotted-field">
+              <span class="field-lbl">Date:</span>
+              <span class="field-dots">${dotted(meta.reportDate)}</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="report-box">
+          <div class="table-responsive">
+            <table class="batch-report-table">
+              <thead>
+                <tr>
+                  <th>SUBJECTS</th>
+                  <th>Class<br>Score<br>30%</th>
+                  <th>Exams<br>Score<br>70%</th>
+                  <th>Total<br>Score<br>100%</th>
+                  <th>${isMock ? 'Grade' : 'Position'}</th>
+                  <th>Remarks (specific area of<br>Strengths and / or Weakness)</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="report-score-strip">${scoreStrip}</div>
+          <div class="kpembe-bottom-lines">
+            <div class="dotted-row">
+              <span class="dotted-field">
+                <span class="field-lbl">Attendance:</span>
+                <span class="field-dots">${dotted(meta.attendance)}</span>
+              </span>
+              <span class="dotted-field">
+                <span class="field-lbl">Out of:</span>
+                <span class="field-dots">${dotted(meta.attendanceOutOf)}</span>
+              </span>
+              <span class="dotted-field grow-1">
+                <span class="field-lbl">Promoted to:</span>
+                <span class="field-dots">${dotted(meta.promotedTo)}</span>
+              </span>
+            </div>
+            <div class="dotted-row">
+              <span class="dotted-field grow-1">
+                <span class="field-lbl">Conduct:</span>
+                <span class="field-dots">${dotted(meta.conduct)}</span>
+              </span>
+            </div>
+            <div class="dotted-row">
+              <span class="dotted-field grow-1">
+                <span class="field-lbl">Attitude:</span>
+                <span class="field-dots">${dotted(meta.attitude)}</span>
+              </span>
+            </div>
+            <div class="dotted-row">
+              <span class="dotted-field grow-1">
+                <span class="field-lbl">Interest:</span>
+                <span class="field-dots">${dotted(meta.interest)}</span>
+              </span>
+            </div>
+            <div class="dotted-row">
+              <span class="dotted-field grow-1">
+                <span class="field-lbl">Class Teacher's Remarks:</span>
+                <span class="field-dots">${dotted(meta.teacherRemark)}</span>
+              </span>
+            </div>
+            <div class="dotted-row">
+              <span class="dotted-field grow-1">
+                <span class="field-lbl">Head Teacher's Remark:</span>
+                <span class="field-dots">${dotted(meta.headRemark)}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="report-signature">
+            <div class="signature-block">
+              <div class="signature-line"></div>
+              <p>Headteacher's Signature &amp; Stamp</p>
+            </div>
+          </div>
+          ${keyHtml}
+        </div>
+      </div>
+    </div>`;
+}
+
+document.getElementById('loadBatchReportsBtn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('loadBatchReportsBtn');
+  const printBtn = document.getElementById('printBatchReportsBtn');
+  const countEl = document.getElementById('batchReportsCount');
+  const preview = document.getElementById('batchReportsPreview');
+  const area = document.getElementById('batchReportsArea');
+  const className = document.getElementById('batchReportClass').value;
+
+  setAdminLoading(btn, true, 'Loading reports...');
+  const res = await postData({ action: 'getClassReports', className });
+  setAdminLoading(btn, false, 'Load All Report Cards');
+
+  if (res.status !== 'success') {
+    alert(res.message || 'Unable to load class report cards.');
+    return;
+  }
+
+  const list = res.data || [];
+  if (!list.length) {
+    area.innerHTML = '<p style="color:#64748b;">No student results found for this class.</p>';
+    countEl.style.display = 'none';
+    printBtn.style.display = 'none';
+    preview.style.display = 'block';
+    return;
+  }
+
+  area.innerHTML = list.map(buildSingleReportCardHTML).join('');
+  countEl.textContent = `Loaded ${list.length} report card${list.length === 1 ? '' : 's'} for ${className}. Click "Print All as PDF" to export all pages together.`;
+  countEl.style.display = 'block';
+  preview.style.display = 'block';
+  printBtn.style.display = 'inline-flex';
+});
+
+document.getElementById('printBatchReportsBtn')?.addEventListener('click', () => {
+  const cleanup = () => document.body.classList.remove('printing-batch-reports');
+  document.body.classList.add('printing-batch-reports');
+  window.addEventListener('afterprint', cleanup, { once: true });
+  setTimeout(() => {
+    window.print();
+    setTimeout(cleanup, 1200);
+  }, 150);
+});
+
 /* ========== RANKING ========== */
 document.getElementById('generateRankingBtn')?.addEventListener('click', async () => {
   const btn = document.getElementById('generateRankingBtn');
@@ -1182,7 +1582,10 @@ document.getElementById('generateRankingBtn')?.addEventListener('click', async (
   printBtn.style.display = 'inline-flex';
 });
 
-document.getElementById('printRankingBtn')?.addEventListener('click', () => window.print());
+document.getElementById('printRankingBtn')?.addEventListener('click', () => {
+  document.body.classList.remove('printing-batch-reports');
+  window.print();
+});
 
 /* ========== STAFF ========== */
 async function fetchStaffList() {

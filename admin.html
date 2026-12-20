@@ -266,6 +266,18 @@ header {
 .batch-report-page:last-child {
   margin-bottom: 0;
 }
+/* Centered Stacked Report Header (Logo on top) */
+.report-top-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+}
+.report-school-info {
+  text-align: center;
+}
 .batch-report-table {
   width: 100%;
   border-collapse: collapse;
@@ -523,15 +535,24 @@ footer {
     margin-bottom: 2.5mm !important;
   }
   body.printing-batch-reports .report-top-header {
-    gap: 8px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 2mm !important;
     margin-bottom: 1.5mm !important;
   }
+  body.printing-batch-reports .report-school-info {
+    text-align: center !important;
+  }
   body.printing-batch-reports .report-logo {
-    height: 44px !important;
-    width: 44px !important;
+    height: 46px !important;
+    width: 46px !important;
+    margin: 0 auto !important;
   }
   body.printing-batch-reports .report-school-info h2 {
-    font-size: 14.5pt !important;
+    font-size: 13.5pt !important;
     line-height: 1.15 !important;
     margin: 0 !important;
   }
@@ -1375,7 +1396,7 @@ function buildSingleReportCardHTML(data) {
           <div class="report-top-header">
             <img src="logo.png" onerror="this.onerror=null;this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM'" alt="School Logo" class="report-logo">
             <div class="report-school-info">
-              <h2>KPEMBE M/A J.H.S SCHOOL</h2>
+              <h2>KPEMBE M/A JUNIOR HIGH SCHOOL</h2>
               <p>Box SL 30 - KPEMBE &bull; SALAGA - EAST GONJA MUNICIPAL</p>
             </div>
           </div>

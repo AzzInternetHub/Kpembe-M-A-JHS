@@ -3,7 +3,8 @@
  * KPEMBE M/A JHS FRONTEND ENGINE & PWA CONTROLLER
  * ============================================================================
  * - Multiple images support (comma-separated)
- * - News always sorted newest first
+ * - News always sorted newest first (date + ID timestamp fallback)
+ * - Magazine-style news feed with Read More / Show Less
  * - Fast loading with cache + parallel requests
  * - Kpembe D/A-style Pupil's Report Card layout
  * - Mock Examinations: Grades (1-9) & 4 Best Core + 2 Best Elective Aggregate
@@ -292,12 +293,8 @@ function displayResults(data) {
   container.style.color = '#0f172a';
   container.style.borderRadius = '12px';
 
-  if (rankOrGradeCol) {
-    rankOrGradeCol.textContent = isMock ? 'Grade' : 'Position';
-  }
-  if (keyToGradesEl) {
-    keyToGradesEl.style.display = isMock ? 'block' : 'none';
-  }
+  if (rankOrGradeCol) rankOrGradeCol.textContent = isMock ? 'Grade' : 'Position';
+  if (keyToGradesEl) keyToGradesEl.style.display = isMock ? 'block' : 'none';
 
   const dotted = (val) => val ? escapeHTML(val) : '&nbsp;';
 
@@ -342,12 +339,8 @@ function displayResults(data) {
     const orderedSubjects = coreSubjects.concat(electiveSubjects);
 
     tbody.innerHTML = orderedSubjects.map(sub => {
-      const fifthCol = isMock
-        ? escapeHTML(sub.grade)
-        : escapeHTML(sub.subjectPosition || '-');
-      const remarkText = isMock
-        ? (sub.remark || '')
-        : (sub.rawRemark || getRawScoreRemark(sub.total));
+      const fifthCol = isMock ? escapeHTML(sub.grade) : escapeHTML(sub.subjectPosition || '-');
+      const remarkText = isMock ? (sub.remark || '') : (sub.rawRemark || getRawScoreRemark(sub.total));
 
       return `
         <tr>
@@ -497,13 +490,13 @@ function renderStaff(data) {
         <img src="${escapeHTML(stf.PhotoURL || '')}" alt="${escapeHTML(stf.Name || '')}" class="zoomable staff-avatar">
         <span class="view-badge">🔍 Click to view</span>
       </div>
-      <h4 style="margin-top:0.8rem;font-size:1.05rem;font-weight:700;">${escapeHTML(stf.Name || '')}</h4>
-      <p style="font-size:0.8rem;color:var(--muted-text);">${escapeHTML(stf.Email || '')}</p>
-      <p style="margin-top:0.5rem;font-size:0.85rem;">${escapeHTML(stf.Bio || '')}</p>
+      <h4 style="margin-top:0.85rem;font-size:1.08rem;font-weight:800;">${escapeHTML(stf.Name || '')}</h4>
+      <p style="font-size:0.8rem;color:var(--primary-orange);font-weight:600;">${escapeHTML(stf.Email || '')}</p>
+      <p style="margin-top:0.5rem;font-size:0.88rem;">${escapeHTML(stf.Bio || '')}</p>
     </div>`).join('');
 }
 
-/* ====================== NEWS (NEWEST FIRST + MULTI IMAGE) ====================== */
+/* ====================== NEWS (MOST RECENT FIRST + MAGAZINE LAYOUT) ====================== */
 async function loadNewsData() {
   const grid = document.getElementById('newsGrid');
   if (!grid) return;
@@ -520,6 +513,24 @@ async function loadNewsData() {
   } catch (err) { console.error('News Loading Error:', err); }
 }
 
+function getNewsTimestamp(item, fallbackIndex) {
+  const rawDate = item.Date || item.date || '';
+  const parsedDate = rawDate ? new Date(rawDate).getTime() : NaN;
+  if (!isNaN(parsedDate) && parsedDate > 0) return parsedDate;
+
+  const idMatch = String(item.ID || item.id || '').match(/(\d{10,})/);
+  if (idMatch) return Number(idMatch[1]);
+
+  return fallbackIndex;
+}
+
+function formatReadableDate(rawDate) {
+  if (!rawDate) return '';
+  const d = new Date(rawDate);
+  if (isNaN(d.getTime())) return String(rawDate);
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
 function renderNews(data) {
   const grid = document.getElementById('newsGrid');
   if (!grid) return;
@@ -529,48 +540,66 @@ function renderNews(data) {
     return;
   }
 
-  const sorted = [...data].sort((a, b) => {
-    const dA = new Date(a.Date || a.date || 0);
-    const dB = new Date(b.Date || b.date || 0);
-    return dB - dA;
-  });
+  const sorted = data
+    .map((item, idx) => ({ item, ts: getNewsTimestamp(item, idx), idx }))
+    .sort((a, b) => (b.ts - a.ts) || (b.idx - a.idx))
+    .map(entry => entry.item);
 
-  grid.innerHTML = sorted.map(item => {
+  grid.innerHTML = sorted.map((item, index) => {
+    const isLatest = index === 0;
     const imageUrls = String(item.ImageURL || '')
       .split(',')
       .map(u => u.trim())
       .filter(u => u.length > 0);
 
-    let imageHTML = '';
-
+    let mediaHTML = '';
     if (imageUrls.length === 1) {
-      imageHTML = `
-        <div class="img-preview-container" style="position:relative;margin-bottom:0.8rem;cursor:pointer;">
-          <img src="${escapeHTML(imageUrls[0])}" class="zoomable" loading="lazy" decoding="async"
-               style="width:100%;height:160px;object-fit:cover;border-radius:var(--radius-sm);display:block;">
-          <span class="view-badge">🔍 Click to view</span>
+      mediaHTML = `
+        <div class="news-card-media img-preview-container" title="Click to view full image">
+          <img src="${escapeHTML(imageUrls[0])}" class="zoomable" loading="lazy" decoding="async" alt="${escapeHTML(item.Title || 'School news')}">
+          <span class="view-badge">🔍 View photo</span>
         </div>`;
     } else if (imageUrls.length > 1) {
-      imageHTML = `
-        <div class="news-gallery" style="display:flex;gap:0.6rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding-bottom:0.4rem;margin-bottom:0.8rem;">
-          ${imageUrls.map(url => `
-            <div class="img-preview-container" style="flex:0 0 auto;width:220px;position:relative;cursor:pointer;scroll-snap-align:start;">
-              <img src="${escapeHTML(url)}" class="zoomable" loading="lazy" decoding="async"
-                   style="width:100%;height:150px;object-fit:cover;border-radius:var(--radius-sm);display:block;">
-              <span class="view-badge">🔍</span>
-            </div>`).join('')}
-        </div>
-        <p style="font-size:0.75rem;color:var(--muted-text);margin-top:-0.4rem;margin-bottom:0.6rem;">← Swipe to see more photos →</p>`;
+      mediaHTML = `
+        <div>
+          <div class="news-card-gallery">
+            ${imageUrls.map(url => `
+              <div class="news-gallery-item img-preview-container">
+                <img src="${escapeHTML(url)}" class="zoomable" loading="lazy" decoding="async" alt="${escapeHTML(item.Title || 'School news photo')}">
+                <span class="view-badge">🔍</span>
+              </div>`).join('')}
+          </div>
+          <p class="news-gallery-hint">← Swipe to browse ${imageUrls.length} photos →</p>
+        </div>`;
     }
 
+    const content = String(item.Content || '');
+    const isLong = content.length > (isLatest ? 320 : 210);
+    const readableDate = formatReadableDate(item.Date || item.date);
+
     return `
-      <div class="card">
-        ${imageHTML}
-        <h4>${escapeHTML(item.Title || '')}</h4>
-        <small style="color:var(--muted-text);">${escapeHTML(item.Date || '')}</small>
-        <p style="margin-top:0.5rem;font-size:0.9rem;">${escapeHTML(item.Content || '')}</p>
-      </div>`;
+      <article class="news-card ${isLatest ? 'news-card-featured' : ''}">
+        ${mediaHTML}
+        <div class="news-card-body">
+          <div class="news-meta-row">
+            ${isLatest ? '<span class="news-badge-latest">Latest</span>' : ''}
+            ${readableDate ? `<span class="news-date-pill">${escapeHTML(readableDate)}</span>` : ''}
+          </div>
+          <h4 class="news-headline">${escapeHTML(item.Title || '')}</h4>
+          <p class="news-copy ${isLong ? 'is-clamped' : ''}">${escapeHTML(content)}</p>
+          ${isLong ? '<button type="button" class="news-read-more">Read more →</button>' : ''}
+        </div>
+      </article>`;
   }).join('');
+
+  grid.querySelectorAll('.news-read-more').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const copy = btn.previousElementSibling;
+      if (!copy) return;
+      const expanded = !copy.classList.toggle('is-clamped');
+      btn.textContent = expanded ? 'Show less ↑' : 'Read more →';
+    });
+  });
 }
 
 /* ====================== CACHE ====================== */

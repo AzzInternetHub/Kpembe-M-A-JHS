@@ -635,7 +635,7 @@ header {
   background: var(--surface);
 }
 
-/* KPEMBE D/A PUPIL'S REPORT CARD */
+/* KPEMBE M/A JUNIOR HIGH SCHOOL PUPIL'S REPORT CARD */
 .results-card {
   margin: 1.65rem auto 0;
   width: 100%;
@@ -658,10 +658,26 @@ header {
 }
 
 .results-header { text-align: center; margin-bottom: 0.55rem; }
-.report-top-header { display: flex; align-items: center; justify-content: center; gap: 0.8rem; margin-bottom: 0.25rem; }
-.report-logo { height: 50px; width: 50px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-.report-school-info h2 { font-size: 1.45rem; color: #111827; font-weight: 900; letter-spacing: 0.02em; margin: 0; line-height: 1.12; }
-.report-school-info p { font-size: 0.8rem; color: #111827; margin: 0.1rem 0 0; font-weight: 700; }
+.report-top-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+  margin-bottom: 0.3rem;
+}
+.report-school-info { text-align: center; }
+.report-logo {
+  height: 54px;
+  width: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+.report-school-info h2 { font-size: 1.35rem; color: #111827; font-weight: 900; letter-spacing: 0.02em; margin: 0; line-height: 1.15; }
+.report-school-info p { font-size: 0.8rem; color: #111827; margin: 0.12rem 0 0; font-weight: 700; }
 
 .pupil-report-badge {
   display: inline-block;
@@ -857,8 +873,8 @@ footer strong { color: var(--primary-orange); }
   #newsGrid { grid-template-columns: 1fr; gap: 1.15rem; }
   .results-card { padding: 0.55rem; margin-top: 1rem; }
   .kpembe-report-frame { padding: 10px; border-radius: 16px; }
-  .report-logo { height: 36px; width: 36px; }
-  .report-school-info h2 { font-size: 0.98rem; }
+  .report-logo { height: 44px; width: 44px; }
+  .report-school-info h2 { font-size: 0.95rem; }
   .report-school-info p { font-size: 0.65rem; }
   .pupil-report-badge { font-size: 0.72rem; padding: 0.16rem 0.9rem; }
   .kpembe-meta-lines, .kpembe-bottom-lines { font-size: 0.74rem; gap: 0.34rem; }
@@ -875,8 +891,6 @@ footer strong { color: var(--primary-orange); }
 
 /* ================================================================
    PRINT STYLES – GUARANTEED 1 SINGLE A4 PORTRAIT PAGE (ALL DEVICES)
-   Total natural height ~225-235mm -> fits safely inside A4 on iOS,
-   Android, Chrome, Safari, Edge, and Firefox without EVER splitting!
 ================================================================ */
 @media print {
   @page {
@@ -943,9 +957,19 @@ footer strong { color: var(--primary-orange); }
   }
 
   .results-header { margin-bottom: 2.5mm !important; }
-  .report-logo { height: 44px !important; width: 44px !important; }
-  .report-school-info h2 { font-size: 14.5pt !important; line-height: 1.1 !important; }
-  .report-school-info p { font-size: 8pt !important; }
+  .report-top-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 2mm !important;
+    margin-bottom: 1.5mm !important;
+  }
+  .report-school-info { text-align: center !important; }
+  .report-logo { height: 46px !important; width: 46px !important; margin: 0 auto !important; }
+  .report-school-info h2 { font-size: 13.5pt !important; line-height: 1.15 !important; margin: 0 !important; }
+  .report-school-info p { font-size: 8pt !important; margin: 1px 0 0 !important; }
   .pupil-report-badge {
     background: #1f2937 !important;
     color: #ffffff !important;

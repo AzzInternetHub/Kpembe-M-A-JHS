@@ -376,7 +376,7 @@ footer {
 }
 @page batchPortrait {
   size: A4 portrait;
-  margin: 6mm;
+  margin: 7mm 8mm;
 }
 
 @media print {
@@ -467,7 +467,7 @@ footer {
   .ranking-table tr { page-break-inside: avoid; }
   .ranking-header { page-break-after: avoid; }
 
-  /* ---- MODE 2: BATCH CLASS REPORT CARDS (1 FULL A4 PORTRAIT PAGE EACH) ---- */
+  /* ---- MODE 2: BATCH CLASS REPORT CARDS (STRICTLY 1 A4 PORTRAIT PAGE EACH) ---- */
   body.printing-batch-reports #tab-results > .admin-card:not(#batchReportsCard),
   body.printing-batch-reports #batchReportsCard > h3,
   body.printing-batch-reports #batchReportsCard > p,
@@ -481,15 +481,20 @@ footer {
     margin: 0 !important;
     background: #fff !important;
   }
-  body.printing-batch-reports #batchReportsPreview {
+  body.printing-batch-reports #batchReportsPreview,
+  body.printing-batch-reports #batchReportsArea {
     display: block !important;
     margin: 0 !important;
     padding: 0 !important;
   }
   body.printing-batch-reports .batch-report-page {
     page: batchPortrait;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
+    box-sizing: border-box !important;
     page-break-after: always !important;
     break-after: page !important;
     page-break-inside: avoid !important;
@@ -500,73 +505,106 @@ footer {
     break-after: auto !important;
   }
   body.printing-batch-reports .kpembe-report-frame {
-    border: 2.5px solid #000000 !important;
-    border-radius: 18px !important;
-    padding: 9mm 11mm 7mm !important;
-    height: 280mm !important;
-    max-height: 282mm !important;
-    overflow: hidden !important;
+    border: 2px solid #000000 !important;
+    border-radius: 14px !important;
+    padding: 5.5mm 8mm 4.5mm !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
     box-sizing: border-box !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
+    display: block !important;
     background: #ffffff !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  body.printing-batch-reports .results-header {
+    margin-bottom: 2.5mm !important;
+  }
+  body.printing-batch-reports .report-top-header {
+    gap: 8px !important;
+    margin-bottom: 1.5mm !important;
+  }
+  body.printing-batch-reports .report-logo {
+    height: 44px !important;
+    width: 44px !important;
+  }
+  body.printing-batch-reports .report-school-info h2 {
+    font-size: 14.5pt !important;
+    line-height: 1.15 !important;
+    margin: 0 !important;
+  }
+  body.printing-batch-reports .report-school-info p {
+    font-size: 8pt !important;
+    margin: 1px 0 0 !important;
+  }
+  body.printing-batch-reports .pupil-report-badge {
+    background: #1f2937 !important;
+    color: #fff !important;
+    font-size: 8.5pt !important;
+    padding: 3px 18px !important;
+    margin: 1.5mm auto 0 !important;
+  }
+  body.printing-batch-reports .kpembe-meta-lines {
+    font-size: 9pt !important;
+    line-height: 1.25 !important;
+    gap: 2.2mm !important;
+    margin-bottom: 2.5mm !important;
+  }
+  body.printing-batch-reports .report-box {
+    margin: 0 !important;
+  }
+  body.printing-batch-reports .table-responsive {
+    overflow: visible !important;
   }
   body.printing-batch-reports .batch-report-table th {
-    padding: 6px 5px !important;
-    font-size: 8.5pt !important;
+    padding: 4px 4px !important;
+    font-size: 7.8pt !important;
+    line-height: 1.2 !important;
     background: #f1f5f9 !important;
     border: 1px solid #333 !important;
   }
   body.printing-batch-reports .batch-report-table td {
-    padding: 7.5px 6px !important;
-    font-size: 9.5pt !important;
+    padding: 4.5px 5px !important;
+    font-size: 8.8pt !important;
+    line-height: 1.2 !important;
     border: 1px solid #333 !important;
   }
   body.printing-batch-reports .batch-report-table td.sub-name-cell,
   body.printing-batch-reports .batch-report-table th:first-child,
   body.printing-batch-reports .batch-report-table td.remark-cell {
     text-align: left !important;
-    padding-left: 8px !important;
-  }
-  body.printing-batch-reports .report-logo {
-    height: 54px !important;
-    width: 54px !important;
-  }
-  body.printing-batch-reports .report-school-info h2 {
-    font-size: 16.5pt !important;
-  }
-  body.printing-batch-reports .report-school-info p {
-    font-size: 9pt !important;
-  }
-  body.printing-batch-reports .pupil-report-badge {
-    background: #1f2937 !important;
-    color: #fff !important;
-    font-size: 9.5pt !important;
-    padding: 4px 22px !important;
-  }
-  body.printing-batch-reports .kpembe-meta-lines {
-    font-size: 9.5pt !important;
-    gap: 4mm !important;
-  }
-  body.printing-batch-reports .kpembe-bottom-lines {
-    font-size: 9.2pt !important;
-    gap: 4.5mm !important;
+    padding-left: 7px !important;
   }
   body.printing-batch-reports .report-score-strip {
-    padding: 6px 10px !important;
-    font-size: 9.5pt !important;
+    margin: 2.5mm 0 2mm !important;
+    padding: 4px 8px !important;
+    font-size: 8.8pt !important;
+  }
+  body.printing-batch-reports .kpembe-bottom-lines {
+    font-size: 8.8pt !important;
+    line-height: 1.28 !important;
+    gap: 2.4mm !important;
+    margin-top: 1.5mm !important;
+  }
+  body.printing-batch-reports .field-dots {
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
   }
   body.printing-batch-reports .report-signature {
-    margin-top: 6mm !important;
+    margin-top: 4mm !important;
+    margin-bottom: 1.5mm !important;
   }
   body.printing-batch-reports .signature-line {
-    height: 12mm !important;
+    height: 10mm !important;
   }
   body.printing-batch-reports .key-to-grades-compact {
-    margin-top: 2.5mm !important;
-    padding-top: 2mm !important;
-    font-size: 7pt !important;
+    margin-top: 2mm !important;
+    padding-top: 1.5mm !important;
+    font-size: 6.5pt !important;
+    line-height: 1.2 !important;
   }
 }
 

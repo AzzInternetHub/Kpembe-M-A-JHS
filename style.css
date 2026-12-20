@@ -1,54 +1,66 @@
 /* ==========================================================================
-   KPEMBE M/A JHS - COMPLETE CSS DESIGN SYSTEM
+   KPEMBE M/A JHS - SLEEK HD DESIGN SYSTEM
    ========================================================================== */
 
 /* 1. ROOT VARIABLES & THEMES */
 :root {
   --primary-orange: #E65100;
+  --primary-orange-deep: #BF360C;
   --secondary-orange: #FF7043;
-  --light-orange: #FFF3E0;
+  --light-orange: rgba(230, 81, 0, 0.08);
   --dark-text: #0F172A;
   --muted-text: #64748B;
-  --light-bg: #F8FAFC;
-  --card-bg: rgba(255, 255, 255, 0.94);
-  --glass-bg: rgba(255, 255, 255, 0.88);
-  --glass-border: rgba(226, 232, 240, 0.85);
-  --input-bg: rgba(248, 250, 252, 0.8);
-  --input-border: #E2E8F0;
-  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.03);
-  --shadow-md: 0 12px 30px -5px rgba(230, 81, 0, 0.12), 0 8px 15px -6px rgba(0, 0, 0, 0.04);
+  --light-bg: #F4F7FB;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(226, 232, 240, 0.9);
+  --input-bg: rgba(248, 250, 252, 0.92);
+  --input-border: #CBD5E1;
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 18px 40px -12px rgba(15, 23, 42, 0.14), 0 6px 16px -6px rgba(230, 81, 0, 0.12);
+  --shadow-lg: 0 24px 60px -15px rgba(15, 23, 42, 0.22);
   --radius-sm: 12px;
-  --radius-md: 18px;
-  --radius-lg: 24px;
-  --footer-bg: #0F172A;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --footer-bg: #0B1120;
   --footer-text: #CBD5E1;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
   --primary-orange: #FF7043;
+  --primary-orange-deep: #E65100;
   --secondary-orange: #FF8A65;
-  --light-orange: #3E2723;
-  --dark-text: #F1F5F9;
+  --light-orange: rgba(255, 112, 67, 0.16);
+  --dark-text: #F8FAFC;
   --muted-text: #94A3B8;
-  --light-bg: #090D16;
-  --card-bg: rgba(15, 23, 42, 0.92);
-  --glass-bg: rgba(15, 23, 42, 0.88);
-  --glass-border: rgba(51, 65, 85, 0.8);
-  --input-bg: rgba(30, 41, 59, 0.8);
+  --light-bg: #060A13;
+  --card-bg: rgba(15, 23, 42, 0.88);
+  --glass-bg: rgba(9, 14, 26, 0.84);
+  --glass-border: rgba(51, 65, 85, 0.72);
+  --input-bg: rgba(30, 41, 59, 0.82);
   --input-border: #334155;
-  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 12px 30px -5px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 18px 40px -12px rgba(0, 0, 0, 0.62);
+  --shadow-lg: 0 28px 65px -15px rgba(0, 0, 0, 0.75);
   --footer-bg: #030712;
   --footer-text: #94A3B8;
 }
 
-/* 2. BASE STYLES */
+/* 2. BASE & HD RENDERING */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 html,
@@ -57,43 +69,68 @@ body {
   overflow-x: hidden;
 }
 
+/* Sleek Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.38);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 81, 0, 0.65);
+}
+
 body {
   background-color: var(--light-bg);
-  background-image: linear-gradient(rgba(248, 250, 252, 0.35), rgba(248, 250, 252, 0.35)), url('background.png');
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(230, 81, 0, 0.08), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(15, 23, 42, 0.07), transparent 40%),
+    linear-gradient(rgba(244, 247, 251, 0.68), rgba(244, 247, 251, 0.78)),
+    url('background.png');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
   background-repeat: no-repeat;
   color: var(--dark-text);
-  line-height: 1.6;
+  line-height: 1.62;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
 }
 
 [data-theme="dark"] body {
-  background-image: linear-gradient(rgba(9, 13, 22, 0.85), rgba(9, 13, 22, 0.85)), url('background.png');
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(255, 112, 67, 0.14), transparent 42%),
+    radial-gradient(circle at 85% 18%, rgba(30, 41, 59, 0.35), transparent 45%),
+    linear-gradient(rgba(6, 10, 19, 0.88), rgba(6, 10, 19, 0.92)),
+    url('background.png');
 }
 
 main.container {
   flex: 1 0 auto;
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 0 1rem;
+  max-width: 1140px;
+  margin: 1.75rem auto;
+  padding: 0 1.15rem;
   width: 100%;
 }
 
-/* 3. HEADER & NAVIGATION */
+/* 3. HEADER & GLASS NAVIGATION */
 header {
   background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
   position: sticky;
   top: 0;
   z-index: 1000;
   border-bottom: 1px solid var(--glass-border);
-  padding: 0.8rem 1.5rem;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
+  padding: 0.8rem 1.75rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -102,7 +139,7 @@ header {
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.85rem;
 }
 
 .school-logo {
@@ -110,21 +147,29 @@ header {
   width: 48px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid white;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(230, 81, 0, 0.22);
   cursor: pointer;
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.school-logo:hover {
+  transform: scale(1.06) rotate(2deg);
 }
 
 .brand-text h1 {
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   color: var(--primary-orange);
-  font-weight: 800;
-  line-height: 1.2;
+  font-weight: 850;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
 }
 
 .brand-text p {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-style: italic;
   color: var(--muted-text);
+  letter-spacing: 0.01em;
 }
 
 .header-right {
@@ -136,19 +181,23 @@ header {
 .desktop-nav ul {
   display: flex;
   list-style: none;
-  gap: 0.4rem;
+  gap: 0.35rem;
+  background: rgba(100, 116, 139, 0.08);
+  padding: 0.28rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
 }
 
 .nav-tab {
   background: none;
   border: none;
-  padding: 0.55rem 1.1rem;
+  padding: 0.52rem 1.05rem;
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--muted-text);
-  border-radius: 20px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.25s var(--ease-smooth);
 }
 
 .nav-tab:hover {
@@ -157,74 +206,103 @@ header {
 }
 
 .nav-tab.active {
-  color: white;
-  background: var(--primary-orange);
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+  box-shadow: 0 4px 12px rgba(230, 81, 0, 0.28);
 }
 
 .theme-toggle-btn {
   background: var(--input-bg);
   border: 1px solid var(--glass-border);
   color: var(--dark-text);
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   font-size: 1.1rem;
-  transition: all 0.25s ease;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.28s var(--ease-smooth);
 }
 
 .theme-toggle-btn:hover {
-  transform: scale(1.08);
+  transform: translateY(-1px) scale(1.06);
+  border-color: var(--primary-orange);
 }
 
-/* 4. HERO & SECTIONS */
+/* 4. HERO SECTION */
 .hero {
   position: relative;
-  background: linear-gradient(135deg, rgba(230, 81, 0, 0.88), rgba(15, 23, 42, 0.88)), url('background.png');
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(230, 81, 0, 0.88), rgba(15, 23, 42, 0.92)), url('background.png');
   background-size: cover;
   background-position: center;
-  color: white;
-  padding: 4.5rem 1.8rem;
+  color: #ffffff;
+  padding: 5.2rem 2rem;
   text-align: center;
   border-radius: var(--radius-lg);
-  margin-top: 1rem;
-  box-shadow: var(--shadow-md);
+  margin-top: 0.75rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.16), transparent 45%);
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
 }
 
 .hero h2 {
-  font-size: 2.3rem;
-  font-weight: 800;
-  margin-bottom: 0.5rem;
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  margin-bottom: 0.65rem;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.22);
 }
 
 .hero p {
-  font-size: 1.1rem;
-  margin-bottom: 1.8rem;
+  font-size: 1.12rem;
+  opacity: 0.92;
+  margin-bottom: 2rem;
+  letter-spacing: 0.01em;
 }
 
-/* 5. CARDS & GRID */
+/* 5. CARDS & SLEEK GRID */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 1.35rem;
 }
 
 .card {
   background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-radius: var(--radius-md);
-  padding: 1.8rem;
+  padding: 1.75rem;
   box-shadow: var(--shadow-sm);
   border: 1px solid var(--glass-border);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth);
   max-width: 100%;
+  overflow: hidden;
 }
 
 .card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   box-shadow: var(--shadow-md);
+  border-color: rgba(230, 81, 0, 0.28);
 }
 
 .interactive-card {
@@ -233,22 +311,73 @@ header {
 
 .card h3 {
   color: var(--primary-orange);
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-  font-weight: 700;
+  font-size: 1.24rem;
+  margin-bottom: 0.45rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.card h4 {
+  color: var(--dark-text);
+  font-weight: 750;
+  letter-spacing: -0.01em;
 }
 
 .card p {
   color: var(--muted-text);
-  font-size: 0.92rem;
+  font-size: 0.93rem;
 }
 
 .card-link {
-  display: inline-block;
-  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 1.05rem;
   font-weight: 700;
   font-size: 0.88rem;
   color: var(--primary-orange);
+  transition: gap 0.25s var(--ease-smooth);
+}
+
+.interactive-card:hover .card-link {
+  gap: 0.55rem;
+}
+
+/* News & Gallery Sleek Presentation */
+#newsGrid .card {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+#newsGrid .card img.zoomable {
+  height: 195px !important;
+  border-radius: 14px !important;
+  transition: transform 0.45s var(--ease-smooth);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+}
+
+#newsGrid .img-preview-container:hover img.zoomable {
+  transform: scale(1.035);
+}
+
+#newsGrid .img-preview-container {
+  overflow: hidden;
+  border-radius: 14px;
+  display: block;
+}
+
+.news-gallery {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+#newsGrid .card small {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-weight: 600;
+  font-size: 0.76rem;
+  color: var(--primary-orange) !important;
 }
 
 /* 6. STAFF DIRECTORY & IMAGE PREVIEW BADGES */
@@ -259,67 +388,140 @@ header {
 }
 
 .staff-avatar {
-  width: 95px;
-  height: 95px;
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #4caf50;
+  border: 3px solid var(--primary-orange);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
   display: block;
   margin: 0 auto;
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.img-preview-container:hover .staff-avatar {
+  transform: scale(1.05);
 }
 
 .view-badge {
   position: absolute;
-  bottom: -4px;
+  bottom: 6px;
   left: 50%;
   transform: translateX(-50%);
-  background: #1e293b;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(6px);
   color: #ffffff;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  padding: 2px 10px;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  padding: 3px 11px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
   pointer-events: none;
   white-space: nowrap;
 }
 
 .click-hint-banner {
   font-size: 0.8rem;
-  color: var(--muted-text);
+  color: var(--dark-text);
   background: var(--light-orange);
-  padding: 0.35rem 0.85rem;
-  border-radius: 20px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  border: 1px solid var(--glass-border);
+  gap: 0.35rem;
+  border: 1px solid rgba(230, 81, 0, 0.18);
+}
+
+/* SMS Signup Hero & Consent Polish */
+.sms-signup-hero {
+  background: linear-gradient(135deg, var(--primary-orange), #0F172A);
+  color: #ffffff;
+  padding: 2.4rem 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+.sms-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.7rem;
+}
+.sms-signup-hero h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 850;
+  margin-bottom: 0.4rem;
+}
+.sms-signup-hero p {
+  opacity: 0.9;
+  font-size: 0.96rem;
+}
+.sms-consent-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background: var(--light-orange);
+  border: 1px solid rgba(230, 81, 0, 0.2);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--dark-text);
+}
+.sms-benefits-grid {
+  margin-top: 1.35rem;
+}
+.sms-feature-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Skeleton Shimmer */
+.skeleton-card {
+  height: 220px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, rgba(226,232,240,0.45) 25%, rgba(241,245,249,0.85) 50%, rgba(226,232,240,0.45) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
 /* 7. FORMS, BUTTONS & ANIMATED LOADING SPINNER */
 .btn {
-  background-color: var(--primary-orange);
-  color: white;
-  padding: 0.8rem 1.6rem;
+  background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+  color: #ffffff;
+  padding: 0.82rem 1.7rem;
   border: none;
-  border-radius: 30px;
+  border-radius: 999px;
   font-weight: 700;
   font-size: 0.95rem;
+  letter-spacing: 0.01em;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+  box-shadow: 0 6px 18px rgba(230, 81, 0, 0.25);
+  transition: transform 0.22s var(--ease-smooth), box-shadow 0.22s var(--ease-smooth), opacity 0.2s ease;
 }
 
 .btn:hover {
-  background-color: var(--secondary-orange);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(230, 81, 0, 0.34);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .btn:disabled {
-  opacity: 0.75;
+  opacity: 0.72;
   cursor: not-allowed;
   transform: none;
 }
@@ -340,27 +542,35 @@ header {
   to { transform: rotate(360deg); }
 }
 
-.form-group {
+.section-header {
   margin-bottom: 1.2rem;
+}
+
+.form-group {
+  margin-bottom: 1.15rem;
 }
 
 .form-group label {
   display: block;
   margin-bottom: 0.4rem;
-  font-weight: 600;
-  font-size: 0.85rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted-text);
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
   width: 100%;
-  padding: 0.85rem 1rem;
+  padding: 0.86rem 1.05rem;
   border: 1.5px solid var(--input-border);
   border-radius: var(--radius-sm);
   background: var(--input-bg);
   color: var(--dark-text);
   font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .form-group input:focus,
@@ -368,24 +578,27 @@ header {
 .form-group textarea:focus {
   outline: none;
   border-color: var(--primary-orange);
+  box-shadow: 0 0 0 4px rgba(230, 81, 0, 0.12);
+  background: var(--card-bg);
 }
 
 /* 8. KPEMBE D/A PUPIL'S REPORT CARD LAYOUT */
 .results-card {
-  margin: 1.5rem auto 0;
+  margin: 1.65rem auto 0;
   width: 100%;
   max-width: 210mm;
-  padding: 1rem;
+  padding: 1.1rem;
   background: #ffffff;
   color: #111827;
   border-radius: var(--radius-md);
   border: 1px solid #cbd5e1;
+  box-shadow: var(--shadow-md);
 }
 
 .kpembe-report-frame {
   border: 2.5px solid #111827;
   border-radius: 22px;
-  padding: 16px 20px;
+  padding: 18px 22px;
   background: #ffffff;
   color: #111827;
   display: flex;
@@ -401,13 +614,13 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
+  gap: 0.85rem;
   margin-bottom: 0.35rem;
 }
 
 .report-logo {
-  height: 52px;
-  width: 52px;
+  height: 54px;
+  width: 54px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
@@ -436,7 +649,7 @@ header {
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  padding: 0.25rem 1.3rem;
+  padding: 0.24rem 1.35rem;
   border-radius: 999px;
   margin-top: 0.25rem;
 }
@@ -445,9 +658,9 @@ header {
 .kpembe-bottom-lines {
   display: flex;
   flex-direction: column;
-  gap: 0.48rem;
+  gap: 0.5rem;
   margin: 0.6rem 0;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   color: #111827;
 }
 
@@ -482,7 +695,7 @@ header {
   padding: 0 0.3rem 2px;
   font-weight: 600;
   color: #0f172a;
-  line-height: 1.4;
+  line-height: 1.38;
   word-break: break-word;
   overflow-wrap: anywhere;
 }
@@ -492,7 +705,7 @@ header {
   border-radius: 14px;
   overflow: hidden;
   background: #ffffff;
-  margin: 0.65rem 0;
+  margin: 0.6rem 0;
 }
 
 .table-responsive {
@@ -511,7 +724,7 @@ header {
 
 #resultsTable th,
 #resultsTable td {
-  padding: 0.48rem 0.45rem;
+  padding: 0.5rem 0.45rem;
   text-align: center;
   vertical-align: middle;
   border: 1px solid #334155;
@@ -595,8 +808,8 @@ header {
 }
 
 .key-to-grades-compact {
-  margin-top: 0.75rem;
-  padding-top: 0.45rem;
+  margin-top: 0.7rem;
+  padding-top: 0.4rem;
   border-top: 1px dashed #cbd5e1;
   text-align: center;
   font-size: 0.68rem;
@@ -608,19 +821,19 @@ header {
 .divider {
   border: none;
   border-top: 1px solid var(--glass-border);
-  margin: 1.2rem 0;
+  margin: 1.35rem 0;
 }
 
 .about-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.2rem;
+  gap: 1.35rem;
   margin-top: 1rem;
 }
 
 .about-grid h4 {
   color: var(--primary-orange);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
   font-size: 1rem;
 }
 
@@ -629,8 +842,8 @@ header {
 }
 
 .styled-list li {
-  margin-bottom: 0.3rem;
-  font-size: 0.9rem;
+  margin-bottom: 0.32rem;
+  font-size: 0.92rem;
   color: var(--muted-text);
 }
 
@@ -643,7 +856,8 @@ header {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.88);
+  background: rgba(6, 10, 19, 0.92);
+  backdrop-filter: blur(8px);
   justify-content: center;
   align-items: center;
   cursor: zoom-out;
@@ -651,15 +865,15 @@ header {
 
 .lightbox img {
   max-width: 90vw;
-  max-height: 80vh;
+  max-height: 82vh;
   border-radius: var(--radius-sm);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
 }
 
 .lightbox-hint {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.8rem;
-  margin-top: 0.8rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.82rem;
+  margin-top: 0.85rem;
   text-align: center;
 }
 
@@ -670,34 +884,33 @@ header {
 
 .tab-content.active {
   display: block;
-  animation: fadeIn 0.3s ease;
+  animation: fadeUp 0.35s var(--ease-smooth);
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 /* 12. PWA FLOATING INSTALL WIDGET */
 .pwa-floating-widget {
   position: fixed;
-  right: 15px;
-  bottom: 85px;
+  right: 16px;
+  bottom: 86px;
   z-index: 2500;
 }
 
 .pwa-widget-content {
-  background: #0f172a;
   background: linear-gradient(135deg, #1e293b, #0f172a);
   color: #ffffff;
-  padding: 0.6rem 0.9rem;
-  border-radius: 30px;
+  padding: 0.6rem 0.95rem;
+  border-radius: 999px;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(8px);
+  gap: 0.65rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
 }
 
 .pwa-widget-text strong {
@@ -709,7 +922,7 @@ header {
 }
 
 .pwa-widget-text p {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: #fb923c;
   font-weight: 600;
 }
@@ -718,8 +931,8 @@ header {
   background: #e65100 !important;
   color: #ffffff !important;
   font-weight: 800 !important;
-  border-radius: 20px !important;
-  padding: 0.35rem 0.8rem !important;
+  border-radius: 999px !important;
+  padding: 0.36rem 0.85rem !important;
   font-size: 0.75rem !important;
 }
 
@@ -739,11 +952,12 @@ header {
   left: 0;
   right: 0;
   background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
   border-top: 1px solid var(--glass-border);
+  box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
   z-index: 1000;
-  padding: 0.4rem 0.5rem;
+  padding: 0.45rem 0.5rem;
   justify-content: space-around;
   align-items: center;
 }
@@ -758,13 +972,15 @@ header {
   color: var(--muted-text);
   font-weight: 600;
   cursor: pointer;
-  padding: 0.3rem 0.6rem;
+  padding: 0.38rem 0.75rem;
   border-radius: 12px;
+  transition: all 0.22s var(--ease-smooth);
 }
 
 .mobile-tab-btn.active {
   color: var(--primary-orange);
   background: var(--light-orange);
+  font-weight: 700;
 }
 
 /* 14. FOOTER */
@@ -772,7 +988,7 @@ footer {
   background: var(--footer-bg);
   color: var(--footer-text);
   text-align: center;
-  padding: 1.8rem 1rem;
+  padding: 2rem 1rem;
   margin-top: auto;
   font-size: 0.85rem;
   border-top: 3px solid var(--primary-orange);
@@ -794,7 +1010,7 @@ footer strong {
 
 .developer-credit {
   font-size: 0.8rem;
-  opacity: 0.9;
+  opacity: 0.88;
 }
 
 /* 15. RESPONSIVE BREAKPOINTS */
@@ -803,11 +1019,11 @@ footer strong {
     padding: 0.7rem 1rem;
   }
   main.container {
-    padding: 0 0.6rem;
+    padding: 0 0.65rem;
     margin: 1rem auto;
   }
   .card {
-    padding: 1rem;
+    padding: 1.05rem;
   }
   .desktop-nav {
     display: none;
@@ -816,20 +1032,17 @@ footer strong {
     display: flex;
   }
   .hero {
-    padding: 3rem 1.2rem;
-  }
-  .hero h2 {
-    font-size: 1.7rem;
+    padding: 3.2rem 1.25rem;
   }
   .hero p {
-    font-size: 0.95rem;
+    font-size: 0.96rem;
   }
   .results-card {
-    padding: 0.65rem;
+    padding: 0.6rem;
     margin-top: 1rem;
   }
   .kpembe-report-frame {
-    padding: 10px 10px;
+    padding: 11px 11px;
     border-radius: 16px;
   }
   .report-top-header {
@@ -864,7 +1077,7 @@ footer strong {
     font-size: 0.7rem;
   }
   footer {
-    padding-bottom: 85px;
+    padding-bottom: 88px;
   }
 }
 
@@ -881,12 +1094,12 @@ footer strong {
 }
 
 /* ================================================================
-   PRINT STYLES – Centered, spacious single A4 portrait page
+   PRINT STYLES – EXACTLY 1 FULL A4 PORTRAIT PAGE (NEVER 2 PAGES)
 ================================================================ */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 10mm;
+    margin: 6mm;
   }
 
   html,
@@ -897,10 +1110,10 @@ footer strong {
     background: #ffffff !important;
     background-image: none !important;
     color: #000000 !important;
-    font-size: 10.5pt !important;
+    font-size: 10pt !important;
     margin: 0 !important;
     padding: 0 !important;
-    overflow: visible !important;
+    overflow: hidden !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -934,7 +1147,7 @@ footer strong {
     display: block !important;
     max-width: 100% !important;
     width: 100% !important;
-    margin: 0 auto !important;
+    margin: 0 !important;
     padding: 0 !important;
   }
 
@@ -943,41 +1156,44 @@ footer strong {
   #reportContainer {
     box-shadow: none !important;
     border: none !important;
+    border-radius: 0 !important;
     width: 100% !important;
-    max-width: 190mm !important;
+    max-width: 198mm !important;
     padding: 0 !important;
     margin: 0 auto !important;
     background: #ffffff !important;
-  }
-
-  #reportContainer {
-    display: block !important;
-    padding-top: 12mm !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
   }
 
   .kpembe-report-frame {
     border: 2.5px solid #000000 !important;
-    border-radius: 20px !important;
-    padding: 10mm 11mm 8mm !important;
-    min-height: 235mm !important;
+    border-radius: 18px !important;
+    padding: 9mm 11mm 7mm !important;
+    height: 280mm !important;
+    max-height: 282mm !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
     background: #ffffff !important;
     page-break-inside: avoid !important;
+    break-inside: avoid !important;
   }
 
   .results-header {
-    margin-bottom: 4mm !important;
+    margin-bottom: 2mm !important;
+    flex-shrink: 0 !important;
   }
 
   .report-logo {
-    height: 56px !important;
-    width: 56px !important;
+    height: 54px !important;
+    width: 54px !important;
   }
 
   .report-school-info h2 {
-    font-size: 16pt !important;
+    font-size: 16.5pt !important;
   }
 
   .report-school-info p {
@@ -988,20 +1204,22 @@ footer strong {
     background: #1f2937 !important;
     color: #ffffff !important;
     font-size: 9.5pt !important;
-    padding: 4px 20px !important;
-    margin-top: 4px !important;
+    padding: 4px 22px !important;
+    margin-top: 3px !important;
   }
 
   .kpembe-meta-lines {
     font-size: 9.5pt !important;
     gap: 4mm !important;
-    margin: 3mm 0 4mm !important;
+    margin: 2mm 0 !important;
+    flex-shrink: 0 !important;
   }
 
   .report-box {
     border: 2px solid #000000 !important;
     border-radius: 12px !important;
-    margin: 2mm 0 4mm !important;
+    margin: 2mm 0 !important;
+    flex-shrink: 0 !important;
   }
 
   .table-responsive {
@@ -1025,7 +1243,7 @@ footer strong {
   }
 
   #resultsTable td {
-    padding: 8px 6px !important;
+    padding: 7.5px 6px !important;
     border: 1px solid #333333 !important;
     text-align: center !important;
     vertical-align: middle !important;
@@ -1040,27 +1258,27 @@ footer strong {
 
   .report-score-strip {
     padding: 6px 10px !important;
-    margin: 2mm 0 4mm !important;
+    margin: 2mm 0 3mm !important;
     font-size: 9.5pt !important;
     background: #f8fafc !important;
     border: 1px solid #94a3b8 !important;
   }
 
   .kpembe-bottom-lines {
-    font-size: 9.5pt !important;
-    gap: 5.5mm !important;
-    margin: 2mm 0 4mm !important;
+    font-size: 9.2pt !important;
+    gap: 4.5mm !important;
+    margin: 2mm 0 !important;
   }
 
   .field-dots {
     border-bottom: 1.5px dotted #000000 !important;
-    line-height: 1.45 !important;
+    line-height: 1.38 !important;
   }
 
   .report-signature {
-    margin-top: 10mm !important;
+    margin-top: 6mm !important;
     padding-right: 4mm !important;
-    page-break-inside: avoid !important;
+    flex-shrink: 0 !important;
   }
 
   .signature-block {
@@ -1068,7 +1286,7 @@ footer strong {
   }
 
   .signature-line {
-    height: 14mm !important;
+    height: 12mm !important;
     border-bottom: 1.5px solid #000000 !important;
   }
 
@@ -1077,18 +1295,10 @@ footer strong {
   }
 
   .key-to-grades-compact {
-    margin-top: 4mm !important;
-    padding-top: 2.5mm !important;
-    font-size: 7.2pt !important;
+    margin-top: 2.5mm !important;
+    padding-top: 2mm !important;
+    font-size: 7pt !important;
     border-top: 1px dashed #64748b !important;
-  }
-
-  .results-header,
-  .kpembe-meta-lines,
-  .kpembe-bottom-lines,
-  .report-score-strip,
-  .report-signature,
-  .key-to-grades-compact {
-    page-break-inside: avoid !important;
+    flex-shrink: 0 !important;
   }
 }

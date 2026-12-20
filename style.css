@@ -385,45 +385,47 @@ header {
 .kpembe-report-frame {
   border: 2.5px solid #111827;
   border-radius: 22px;
-  padding: 14px 16px;
+  padding: 16px 20px;
   background: #ffffff;
   color: #111827;
+  display: flex;
+  flex-direction: column;
 }
 
 .results-header {
   text-align: center;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
 }
 
 .report-top-header {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  margin-bottom: 0.3rem;
+  gap: 0.8rem;
+  margin-bottom: 0.35rem;
 }
 
 .report-logo {
-  height: 46px;
-  width: 46px;
+  height: 52px;
+  width: 52px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
 }
 
 .report-school-info h2 {
-  font-size: 1.45rem;
+  font-size: 1.5rem;
   color: #111827;
   font-weight: 900;
   letter-spacing: 0.02em;
   margin: 0;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .report-school-info p {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: #111827;
-  margin: 0.1rem 0 0;
+  margin: 0.12rem 0 0;
   font-weight: 700;
 }
 
@@ -431,34 +433,34 @@ header {
   display: inline-block;
   background: #1f2937;
   color: #ffffff;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  padding: 0.2rem 1.15rem;
+  padding: 0.25rem 1.3rem;
   border-radius: 999px;
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
 }
 
 .kpembe-meta-lines,
 .kpembe-bottom-lines {
   display: flex;
   flex-direction: column;
-  gap: 0.32rem;
-  margin: 0.45rem 0;
-  font-size: 0.8rem;
+  gap: 0.48rem;
+  margin: 0.6rem 0;
+  font-size: 0.84rem;
   color: #111827;
 }
 
 .dotted-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem 0.9rem;
-  align-items: baseline;
+  gap: 0.45rem 1rem;
+  align-items: flex-end;
 }
 
 .dotted-field {
   display: inline-flex;
-  align-items: baseline;
+  align-items: flex-end;
   gap: 0.35rem;
   min-width: 110px;
 }
@@ -477,9 +479,12 @@ header {
   flex: 1;
   border-bottom: 1.5px dotted #111827;
   min-width: 45px;
-  padding: 0 0.25rem 1px;
+  padding: 0 0.3rem 2px;
   font-weight: 600;
   color: #0f172a;
+  line-height: 1.4;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .report-box {
@@ -487,7 +492,7 @@ header {
   border-radius: 14px;
   overflow: hidden;
   background: #ffffff;
-  margin: 0.45rem 0;
+  margin: 0.65rem 0;
 }
 
 .table-responsive {
@@ -506,11 +511,11 @@ header {
 
 #resultsTable th,
 #resultsTable td {
-  padding: 0.32rem 0.4rem;
+  padding: 0.48rem 0.45rem;
   text-align: center;
   vertical-align: middle;
   border: 1px solid #334155;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: #111827;
 }
 
@@ -533,20 +538,20 @@ header {
   background: #f8fafc;
   color: #111827;
   font-weight: 800;
-  font-size: 0.74rem;
-  line-height: 1.2;
+  font-size: 0.78rem;
+  line-height: 1.25;
 }
 
 #resultsTable td.sub-name-cell,
 #resultsTable th:first-child {
   text-align: left;
-  padding-left: 0.65rem;
+  padding-left: 0.7rem;
   font-weight: 700;
 }
 
 #resultsTable td.remark-cell {
   text-align: left;
-  padding-left: 0.5rem;
+  padding-left: 0.55rem;
   font-weight: 600;
 }
 
@@ -555,23 +560,48 @@ header {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
-  padding: 0.35rem 0.5rem;
-  margin: 0.35rem 0;
+  padding: 0.45rem 0.65rem;
+  margin: 0.45rem 0 0.6rem;
   background: #f8fafc;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: #111827;
 }
 
+.report-signature {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+  padding: 0 0.5rem 0.25rem;
+}
+
+.signature-block {
+  text-align: center;
+  width: 230px;
+}
+
+.signature-line {
+  border-bottom: 1.5px solid #111827;
+  height: 36px;
+  margin-bottom: 0.35rem;
+}
+
+.signature-block p {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: 0.02em;
+}
+
 .key-to-grades-compact {
-  margin-top: 0.5rem;
-  padding-top: 0.35rem;
+  margin-top: 0.75rem;
+  padding-top: 0.45rem;
   border-top: 1px dashed #cbd5e1;
   text-align: center;
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   color: #475569;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 /* 9. ABOUT & CONTENT HELPERS */
@@ -821,7 +851,17 @@ footer strong {
   }
   .kpembe-meta-lines,
   .kpembe-bottom-lines {
-    font-size: 0.72rem;
+    font-size: 0.74rem;
+    gap: 0.35rem;
+  }
+  .signature-block {
+    width: 175px;
+  }
+  .signature-line {
+    height: 28px;
+  }
+  .signature-block p {
+    font-size: 0.7rem;
   }
   footer {
     padding-bottom: 85px;
@@ -831,7 +871,7 @@ footer strong {
 @media (max-width: 600px) {
   #resultsTable th,
   #resultsTable td {
-    padding: 0.28rem 0.2rem;
+    padding: 0.3rem 0.2rem;
     font-size: 0.68rem;
   }
   #resultsTable td.sub-name-cell,
@@ -841,12 +881,12 @@ footer strong {
 }
 
 /* ================================================================
-   PRINT STYLES – Ensures full results fit & center on 1 A4 page
+   PRINT STYLES – Centered, spacious single A4 portrait page
 ================================================================ */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 7mm;
+    margin: 10mm;
   }
 
   html,
@@ -854,13 +894,15 @@ footer strong {
     display: block !important;
     height: auto !important;
     min-height: 0 !important;
-    background: white !important;
+    background: #ffffff !important;
     background-image: none !important;
-    color: black !important;
-    font-size: 10pt !important;
+    color: #000000 !important;
+    font-size: 10.5pt !important;
     margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   header,
@@ -873,13 +915,25 @@ footer strong {
   .btn,
   footer,
   .click-hint-banner,
-  .theme-toggle-btn {
+  .theme-toggle-btn,
+  #homeTab,
+  #newsTab,
+  #staffTab,
+  #smsTab,
+  #aboutTab,
+  #feedbackTab,
+  #lightbox {
     display: none !important;
+  }
+
+  #resultsTab {
+    display: block !important;
   }
 
   main.container {
     display: block !important;
     max-width: 100% !important;
+    width: 100% !important;
     margin: 0 auto !important;
     padding: 0 !important;
   }
@@ -890,28 +944,64 @@ footer strong {
     box-shadow: none !important;
     border: none !important;
     width: 100% !important;
-    max-width: 196mm !important;
+    max-width: 190mm !important;
     padding: 0 !important;
     margin: 0 auto !important;
-    background: white !important;
+    background: #ffffff !important;
+  }
+
+  #reportContainer {
+    display: block !important;
+    padding-top: 12mm !important;
   }
 
   .kpembe-report-frame {
-    border: 2.5px solid #000 !important;
+    border: 2.5px solid #000000 !important;
     border-radius: 20px !important;
-    padding: 12px 15px !important;
+    padding: 10mm 11mm 8mm !important;
+    min-height: 235mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    background: #ffffff !important;
+    page-break-inside: avoid !important;
+  }
+
+  .results-header {
+    margin-bottom: 4mm !important;
+  }
+
+  .report-logo {
+    height: 56px !important;
+    width: 56px !important;
+  }
+
+  .report-school-info h2 {
+    font-size: 16pt !important;
+  }
+
+  .report-school-info p {
+    font-size: 9pt !important;
   }
 
   .pupil-report-badge {
     background: #1f2937 !important;
-    color: #fff !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    color: #ffffff !important;
+    font-size: 9.5pt !important;
+    padding: 4px 20px !important;
+    margin-top: 4px !important;
+  }
+
+  .kpembe-meta-lines {
+    font-size: 9.5pt !important;
+    gap: 4mm !important;
+    margin: 3mm 0 4mm !important;
   }
 
   .report-box {
-    border: 2px solid #000 !important;
+    border: 2px solid #000000 !important;
     border-radius: 12px !important;
+    margin: 2mm 0 4mm !important;
   }
 
   .table-responsive {
@@ -923,14 +1013,20 @@ footer strong {
     width: 100% !important;
     min-width: 0 !important;
     margin: 0 auto !important;
-    font-size: 8.8pt !important;
+    font-size: 9.5pt !important;
     border-collapse: collapse !important;
   }
 
-  #resultsTable th,
+  #resultsTable th {
+    padding: 6px 5px !important;
+    font-size: 8.5pt !important;
+    background: #f1f5f9 !important;
+    border: 1px solid #333333 !important;
+  }
+
   #resultsTable td {
-    padding: 4px 5px !important;
-    border: 1px solid #333 !important;
+    padding: 8px 6px !important;
+    border: 1px solid #333333 !important;
     text-align: center !important;
     vertical-align: middle !important;
   }
@@ -939,55 +1035,60 @@ footer strong {
   #resultsTable th:first-child,
   #resultsTable td.remark-cell {
     text-align: left !important;
+    padding-left: 8px !important;
+  }
+
+  .report-score-strip {
+    padding: 6px 10px !important;
+    margin: 2mm 0 4mm !important;
+    font-size: 9.5pt !important;
+    background: #f8fafc !important;
+    border: 1px solid #94a3b8 !important;
+  }
+
+  .kpembe-bottom-lines {
+    font-size: 9.5pt !important;
+    gap: 5.5mm !important;
+    margin: 2mm 0 4mm !important;
+  }
+
+  .field-dots {
+    border-bottom: 1.5px dotted #000000 !important;
+    line-height: 1.45 !important;
+  }
+
+  .report-signature {
+    margin-top: 10mm !important;
+    padding-right: 4mm !important;
+    page-break-inside: avoid !important;
+  }
+
+  .signature-block {
+    width: 68mm !important;
+  }
+
+  .signature-line {
+    height: 14mm !important;
+    border-bottom: 1.5px solid #000000 !important;
+  }
+
+  .signature-block p {
+    font-size: 8.5pt !important;
+  }
+
+  .key-to-grades-compact {
+    margin-top: 4mm !important;
+    padding-top: 2.5mm !important;
+    font-size: 7.2pt !important;
+    border-top: 1px dashed #64748b !important;
   }
 
   .results-header,
   .kpembe-meta-lines,
   .kpembe-bottom-lines,
   .report-score-strip,
+  .report-signature,
   .key-to-grades-compact {
-    page-break-inside: avoid;
+    page-break-inside: avoid !important;
   }
-}
-
-/* ================================================================
-   OFF-SCREEN CLONE FOR CLEAN PDF GENERATION
-================================================================ */
-#temp-pdf-clone {
-  position: fixed !important;
-  top: 0 !important;
-  left: -9999px !important;
-  z-index: -9999 !important;
-  pointer-events: none !important;
-  background: #ffffff !important;
-  color: #000000 !important;
-  box-sizing: border-box !important;
-}
-
-#temp-pdf-clone .kpembe-report-frame {
-  border: 2.5px solid #111827 !important;
-  border-radius: 20px !important;
-  padding: 12px 16px !important;
-}
-
-#temp-pdf-clone #resultsTable {
-  width: 100% !important;
-  min-width: 0 !important;
-  margin: 0 auto !important;
-}
-
-#temp-pdf-clone #resultsTable th,
-#temp-pdf-clone #resultsTable td {
-  word-break: break-word;
-  white-space: normal !important;
-  font-size: 9.5px !important;
-  padding: 4px 5px !important;
-  text-align: center !important;
-  vertical-align: middle !important;
-}
-
-#temp-pdf-clone #resultsTable th:first-child,
-#temp-pdf-clone #resultsTable td.sub-name-cell,
-#temp-pdf-clone #resultsTable td.remark-cell {
-  text-align: left !important;
 }

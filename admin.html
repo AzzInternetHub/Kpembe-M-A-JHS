@@ -266,7 +266,6 @@ header {
 .batch-report-page:last-child {
   margin-bottom: 0;
 }
-/* Centered Stacked Report Header (Logo on top) */
 .report-top-header {
   display: flex;
   flex-direction: column;
@@ -426,7 +425,6 @@ footer {
     padding: 0 !important;
   }
 
-  /* ---- MODE 1: RANKING SHEET (A4 LANDSCAPE) ---- */
   body:not(.printing-batch-reports) #tab-results > .admin-card:not(#rankingCard),
   body:not(.printing-batch-reports) #rankingCard > h3,
   body:not(.printing-batch-reports) #rankingCard > p,
@@ -479,7 +477,6 @@ footer {
   .ranking-table tr { page-break-inside: avoid; }
   .ranking-header { page-break-after: avoid; }
 
-  /* ---- MODE 2: BATCH CLASS REPORT CARDS (STRICTLY 1 A4 PORTRAIT PAGE EACH) ---- */
   body.printing-batch-reports #tab-results > .admin-card:not(#batchReportsCard),
   body.printing-batch-reports #batchReportsCard > h3,
   body.printing-batch-reports #batchReportsCard > p,
@@ -658,7 +655,6 @@ footer {
 </head>
 <body>
 
-<!-- ==================== ADMIN LOGIN OVERLAY ==================== -->
 <div id="adminLoginOverlay" style="
   position: fixed;
   inset: 0;
@@ -858,7 +854,6 @@ footer {
     <div id="searchRecordResult"></div>
   </section>
 
-  <!-- MASTER BATCH PRINT ALL CLASS REPORT CARDS -->
   <section id="batchReportsCard" class="admin-card">
     <h3>Print All Class Report Cards (Single Combined PDF)</h3>
     <p style="color:var(--admin-text-muted);font-size:0.88rem;margin-bottom:1rem;">
@@ -885,7 +880,6 @@ footer {
     </div>
   </section>
 
-  <!-- RANKING SHEET -->
   <section id="rankingCard" class="admin-card">
     <h3>Order of Merit / Ranking Sheet</h3>
     <p style="color:var(--admin-text-muted);font-size:0.88rem;margin-bottom:1rem;">
@@ -1349,7 +1343,6 @@ window.deleteResult = async function(serial, className) {
   } else alert(res.message || 'Failed');
 };
 
-/* ========== BATCH PRINT ALL CLASS REPORT CARDS ========== */
 function buildSingleReportCardHTML(data) {
   const isMock = (data.className || '').toLowerCase().includes('mock');
   const meta = data.meta || {};
@@ -1559,7 +1552,6 @@ document.getElementById('printBatchReportsBtn')?.addEventListener('click', () =>
   }, 150);
 });
 
-/* ========== RANKING ========== */
 document.getElementById('generateRankingBtn')?.addEventListener('click', async () => {
   const btn = document.getElementById('generateRankingBtn');
   const className = document.getElementById('rankingClass').value;
@@ -1645,7 +1637,6 @@ document.getElementById('printRankingBtn')?.addEventListener('click', () => {
   window.print();
 });
 
-/* ========== STAFF ========== */
 async function fetchStaffList() {
   const container = document.getElementById('staffListContainer');
   container.innerHTML = '<p style="color:#64748b;">Loading...</p>';
@@ -1722,7 +1713,6 @@ window.deleteStaff = async function(id) {
   else alert(res.message || 'Failed');
 };
 
-/* ========== NEWS ========== */
 async function fetchNewsList() {
   const container = document.getElementById('newsListContainer');
   container.innerHTML = '<p style="color:#64748b;">Loading...</p>';
@@ -1805,7 +1795,6 @@ window.deleteNews = async function(id) {
   else alert(res.message || 'Failed');
 };
 
-/* ========== SMS (SMSOnlineGH v5) ========== */
 async function initializeSMSAdmin() {
   await Promise.all([loadSmsSettings(), loadSMSSubscribers(), loadSMSLogs()]);
   updateBulkPreview();
@@ -1993,7 +1982,6 @@ async function loadSMSLogs() {
     </div>`;
 }
 
-/* ========== FEEDBACK ========== */
 document.getElementById('loadComplaintsBtn')?.addEventListener('click', loadComplaints);
 async function loadComplaints() {
   const btn = document.getElementById('loadComplaintsBtn');
@@ -2020,7 +2008,6 @@ async function loadComplaints() {
   }
 }
 
-/* ========== HELPERS ========== */
 function setAdminLoading(button, loading, text) {
   if (!button) return;
   if (loading) {
@@ -2037,8 +2024,10 @@ function setAdminLoading(button, loading, text) {
 }
 
 async function postData(data) {
+  const isSmsSend = data && (data.action === 'sendIndividualSMS' || data.action === 'sendBulkSMS');
+  const timeoutMs = isSmsSend ? 45000 : 25000;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 18000);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(API_URL, {
       method: 'POST',

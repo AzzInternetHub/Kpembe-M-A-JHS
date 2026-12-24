@@ -984,7 +984,7 @@ footer {
 <div id="tab-sms" class="tab-content">
   <div class="sms-admin-hero">
     <h2>SMS Management</h2>
-    <p>Configure Hubtel and send messages to parents, students & teachers</p>
+    <p>Configure SMSOnlineGH and send messages to parents, students & teachers</p>
   </div>
 
   <div class="sms-stat-grid">
@@ -996,18 +996,17 @@ footer {
   </div>
 
   <section class="admin-card">
-    <h3>Hubtel Settings</h3>
-    <form id="hubtelSettingsForm">
+    <h3>SMSOnlineGH Settings</h3>
+    <form id="smsSettingsForm">
       <div class="grid">
-        <div class="form-group"><label>Client ID</label><input type="text" id="hubtelClientId"></div>
-        <div class="form-group"><label>Client Secret</label><input type="password" id="hubtelClientSecret"></div>
-        <div class="form-group"><label>Sender ID</label><input type="text" id="hubtelSenderId"></div>
-        <div class="form-group"><label>API Endpoint</label><input type="text" id="hubtelEndpoint" value="https://smsc.hubtel.com/v1/messages/send"></div>
-        <div class="form-group"><label>Organization</label><input type="text" id="hubtelOrganization"></div>
+        <div class="form-group"><label>API Key</label><input type="password" id="smsApiKey" placeholder="Paste SMSOnlineGH v5 API Key"></div>
+        <div class="form-group"><label>Sender ID</label><input type="text" id="smsSenderId" value="KpembeJHS" maxlength="11"></div>
+        <div class="form-group"><label>API Endpoint</label><input type="text" id="smsEndpoint" value="https://api.smsonlinegh.com/v5/message/sms/send"></div>
+        <div class="form-group"><label>Organization</label><input type="text" id="smsOrganization"></div>
       </div>
       <div style="display:flex;gap:0.7rem;margin-top:1rem;">
-        <button type="submit" id="saveHubtelBtn" class="btn">Save Settings</button>
-        <button type="button" id="testHubtelBtn" class="btn" style="background:#475569;">Test</button>
+        <button type="submit" id="saveSmsBtn" class="btn">Save Settings</button>
+        <button type="button" id="testSmsBtn" class="btn" style="background:#475569;">Test</button>
       </div>
     </form>
   </section>
@@ -1806,44 +1805,42 @@ window.deleteNews = async function(id) {
   else alert(res.message || 'Failed');
 };
 
-/* ========== SMS ========== */
+/* ========== SMS (SMSOnlineGH v5) ========== */
 async function initializeSMSAdmin() {
-  await Promise.all([loadHubtelSettings(), loadSMSSubscribers(), loadSMSLogs()]);
+  await Promise.all([loadSmsSettings(), loadSMSSubscribers(), loadSMSLogs()]);
   updateBulkPreview();
 }
 
-async function loadHubtelSettings() {
-  const res = await postData({ action: 'getHubtelSettings' });
+async function loadSmsSettings() {
+  const res = await postData({ action: 'getSmsSettings' });
   if (res.status !== 'success') return;
   const d = res.data || {};
-  document.getElementById('hubtelClientId').value = d.clientId || '';
-  document.getElementById('hubtelClientSecret').value = d.clientSecret || '';
-  document.getElementById('hubtelSenderId').value = d.senderId || '';
-  document.getElementById('hubtelEndpoint').value = d.apiEndpoint || 'https://smsc.hubtel.com/v1/messages/send';
-  document.getElementById('hubtelOrganization').value = d.organization || '';
+  document.getElementById('smsApiKey').value = d.apiKey || '';
+  document.getElementById('smsSenderId').value = d.senderId || 'KpembeJHS';
+  document.getElementById('smsEndpoint').value = d.apiEndpoint || 'https://api.smsonlinegh.com/v5/message/sms/send';
+  document.getElementById('smsOrganization').value = d.organization || '';
 }
 
-document.getElementById('hubtelSettingsForm')?.addEventListener('submit', async (e) => {
+document.getElementById('smsSettingsForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const btn = document.getElementById('saveHubtelBtn');
+  const btn = document.getElementById('saveSmsBtn');
   setAdminLoading(btn, true, 'Saving...');
   const res = await postData({
-    action: 'saveHubtelSettings',
-    clientId: document.getElementById('hubtelClientId').value.trim(),
-    clientSecret: document.getElementById('hubtelClientSecret').value.trim(),
-    senderId: document.getElementById('hubtelSenderId').value.trim(),
-    apiEndpoint: document.getElementById('hubtelEndpoint').value.trim(),
-    organization: document.getElementById('hubtelOrganization').value.trim()
+    action: 'saveSmsSettings',
+    apiKey: document.getElementById('smsApiKey').value.trim(),
+    senderId: document.getElementById('smsSenderId').value.trim() || 'KpembeJHS',
+    apiEndpoint: document.getElementById('smsEndpoint').value.trim(),
+    organization: document.getElementById('smsOrganization').value.trim()
   });
   setAdminLoading(btn, false, 'Save Settings');
   if (res.status === 'success') alert('Settings saved');
   else alert(res.message || 'Failed');
 });
 
-document.getElementById('testHubtelBtn')?.addEventListener('click', async () => {
-  const btn = document.getElementById('testHubtelBtn');
+document.getElementById('testSmsBtn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('testSmsBtn');
   setAdminLoading(btn, true, 'Testing...');
-  const res = await postData({ action: 'testHubtel' });
+  const res = await postData({ action: 'testSms' });
   setAdminLoading(btn, false, 'Test');
   alert(res.message || 'Done');
 });
